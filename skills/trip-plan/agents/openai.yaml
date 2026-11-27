@@ -1,0 +1,6 @@
+interface:
+  display_name: "Trip plan"
+  short_description: "Day-by-day plan for a destination, with sourced prices"
+  brand_color: "#1f4fb0"
+policy:
+  allow_implicit_invocation: true

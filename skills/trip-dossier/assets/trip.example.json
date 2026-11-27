@@ -1,0 +1,1033 @@
+{
+ "title": "Lubiana via Venezia",
+ "lang": "it",
+ "home_currency": "EUR",
+ "rates": {},
+ "checked": "27/11/2026",
+ "price_rules": "Voli in tariffa Basic con solo zainetto; offerte temporanee incluse dove indicato.",
+ "eyebrow": "Esempio illustrativo · da Bergamo",
+ "sources": [
+  {
+   "id": "ry_vce",
+   "url": "https://www.ryanair.com/it/it/trip/flights/select?adults=1&teens=0&children=0&infants=0&isConnectedFlight=false&discount=0&isReturn=true&promoCode=&dateOut=2026-12-26&dateIn=2026-12-31&originIata=BGY&destinationIata=VCE",
+   "text": "Ryanair, BGY⇄VCE 26/12–31/12: FR1552 13:30 51,99 € (5 posti) e FR2111 17:30 23,31 €; anche FR2112 22:30 45,99 € e FR2978 19:35 19,99 €, letto il 27/11/2026"
+  },
+  {
+   "id": "flix",
+   "url": "https://www.flixbus.it/",
+   "text": "FlixBus (ufficiale), ricerca Venezia ⇄ Lubiana del 27/11/2026: 26/12 aeroporto VCE 17:05 → Lubiana 20:25, 32 € (4 posti); 31/12 Lubiana 09:45 → aeroporto VCE 13:45, 24,49 €"
+  },
+  {
+   "id": "bk_adhoc",
+   "url": "https://www.booking.com/hotel/si/adhoc-hostel.it.html?checkin=2026-12-26&checkout=2026-12-31&group_adults=1&no_rooms=1&selected_currency=EUR",
+   "text": "Booking, AdHoc Hostel Lubiana, letto in camerata da 6, 5 notti: 150 € (136 € con Genius), voto 9,0 su 1.879 recensioni, 27/11/2026"
+  },
+  {
+   "id": "bk_fuzzy",
+   "url": "https://www.booking.com/hotel/si/the-fuzzy-log.it.html?checkin=2026-12-26&checkout=2026-12-31&group_adults=1&no_rooms=1&selected_currency=EUR",
+   "text": "Booking, ibis Styles Ljubljana The Fuzzy Log, cabina privata con letto matrimoniale e bagno in comune, 5 notti: 310 € con «Offerta Black Friday» (436 € senza); 362 € con colazione e cancellazione gratuita, voto 8,5, 27/11/2026"
+  },
+  {
+   "id": "ljcast",
+   "url": "https://www.visitljubljana.com/en/poi/funicular-railway-to-ljubljana-castle/",
+   "text": "Visit Ljubljana (ufficiale): castello + funicolare A/R adulti 19 €"
+  },
+  {
+   "id": "lpp",
+   "url": "https://www.visitljubljana.com/en/visitors/travel-information/getting-around/city-buses/",
+   "text": "Visit Ljubljana (ufficiale): bus LPP 1,50 € a corsa in zona 1; si può pagare con carta Visa/Mastercard, senza cambi gratuiti"
+  },
+  {
+   "id": "ljxmas",
+   "url": "https://ljubljana-slovenia.com/christmas-market",
+   "text": "Guida ljubljana-slovenia.com: mercatino 27/11/2026–3/1/2027 lungo il fiume e nelle piazze; mercatino al castello fino al 6/1"
+  },
+  {
+   "id": "ljdec",
+   "url": "https://www.slovenia.info/en/things-to-do/events/13598-festive-december-in-ljubljana",
+   "text": "Slovenia.info (ente turismo): Dicembre in festa a Lubiana 27/11/2026–15/1/2027"
+  },
+  {
+   "id": "bledc",
+   "url": "https://www.blejski-grad.si/en/plan-your-visit/price-list/",
+   "text": "Castello di Bled (ufficiale): adulti 19 €; da novembre a marzo aperto 8:00–18:00 tutti i giorni"
+  },
+  {
+   "id": "bledbus",
+   "url": "https://www.rome2rio.com/s/Ljubljana-bus-station/Bled",
+   "text": "Rome2rio (aggregatore): bus Arriva Lubiana–Bled ~1h19, 5–6 € a tratta"
+  },
+  {
+   "id": "postj",
+   "url": "https://tickets.postojnska-jama.eu/de/postojnska-jama/events-2.html",
+   "text": "Grotta di Postumia (biglietteria ufficiale): adulti 32,90 €; il presepe vivente in grotta è dal 25 al 30 dicembre"
+  },
+  {
+   "id": "postjn",
+   "url": "https://postojnska-jama.eu/en/tickets/",
+   "text": "Grotta di Postumia (ufficiale): presepe vivente in grotta dal 25 al 30 dicembre"
+  },
+  {
+   "id": "combos",
+   "url": "https://www.ryanair.com/it/it/tariffe-low-cost",
+   "text": "Ryanair, tariffe di sola andata per giorno da 12 aeroporti italiani (BGY, MXP, CIA, NAP, BLQ, PSA, VCE, TRN, BRI, CTA, PMO, VRN), combinate come biglietti separati, 27/11/2026"
+  }
+ ],
+ "photos": {
+  "bled": {
+   "file": "img/bled.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lake_Bled_from_the_Mountain.jpg",
+   "artist": "Canadianhockey91",
+   "license": "CC BY-SA 3.0",
+   "name": "Lago di Bled",
+   "blurb": "Il lago alpino con l'isola e la chiesa dell'Assunta; il giro a piedi è di circa 6 km."
+  },
+  "bledc": {
+   "file": "img/bledc.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Great_Bled_Castle.jpg",
+   "artist": "Gilad Topaz",
+   "license": "CC BY-SA 4.0",
+   "name": "Castello di Bled",
+   "blurb": "Il castello più antico della Slovenia, su una rupe sopra il lago: dalla terrazza si vede il Triglav."
+  },
+  "butchers": {
+   "file": "img/butchers.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Podul_Macelarilor_din_Ljubljana.jpg",
+   "artist": "Cezar Suceveanu",
+   "license": "CC BY-SA 4.0",
+   "name": "Ponte dei Macellai",
+   "blurb": "Passerella moderna sul Ljubljanica, coperta di lucchetti e statue di bronzo."
+  },
+  "dragon": {
+   "file": "img/dragon.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dragons_Bridge,_Ljubljana_2.jpg",
+   "artist": "Thomas Ledl",
+   "license": "CC BY-SA 4.0",
+   "name": "Ponte dei Draghi",
+   "blurb": "Ponte del 1901 con quattro draghi di rame, il simbolo della città."
+  },
+  "ljcastle": {
+   "file": "img/ljcastle.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ljubljanski_grad_in_Grajski_gri%C4%8D.jpg",
+   "artist": "LjGrad",
+   "license": "CC BY-SA 4.0",
+   "name": "Castello di Lubiana",
+   "blurb": "Sulla collina sopra la città vecchia; si sale in un minuto con la funicolare. In dicembre ospita un mercatino nel cortile."
+  },
+  "ljmarket": {
+   "file": "img/ljmarket.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ljubljana_-_Poga%C4%8Darjev_trg_(2008-07).jpg",
+   "artist": "Szeder László",
+   "license": "CC BY-SA 4.0",
+   "name": "Mercato centrale",
+   "blurb": "Mercato all'aperto e loggiati sul fiume progettati da Plečnik; aperto dal lunedì al sabato."
+  },
+  "metelkova": {
+   "file": "img/metelkova.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Metelkova_mesto1.jpg",
+   "artist": "Nincha8",
+   "license": "CC BY-SA 3.0",
+   "name": "Metelkova",
+   "blurb": "Ex caserma austro-ungarica occupata dagli artisti nel 1993, oggi centro culturale alternativo pieno di graffiti."
+  },
+  "nebot": {
+   "file": "img/nebot.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Neboti%C4%8Dnik-3428009.jpg",
+   "artist": "miran_k",
+   "license": "CC0",
+   "name": "Nebotičnik",
+   "blurb": "Il «grattacielo» del 1933, a lungo tra i più alti d'Europa; in cima un caffè con terrazza panoramica."
+  },
+  "nicholas": {
+   "file": "img/nicholas.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:StNicholas-Ljubljana.JPG",
+   "artist": "Žiga",
+   "license": "Public domain",
+   "name": "Cattedrale di San Nicola",
+   "blurb": "Barocca, con le porte in bronzo scolpite per la visita di papa Giovanni Paolo II."
+  },
+  "postojna": {
+   "file": "img/postojna.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Postojna_(22206343750).jpg",
+   "artist": "Ivan Ivankovic from Dubrovnik, Croatia",
+   "license": "CC BY 2.0",
+   "name": "Grotta di Postumia",
+   "blurb": "Si entra con un trenino elettrico in uno dei sistemi carsici più visitati d'Europa; ci vive il proteo, l'«pesce umano»."
+  },
+  "preseren": {
+   "file": "img/preseren.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:View_of_Pre%C5%A1eren_Square_from_the_Ljubljana_Castle_Viewing_Tower,_Ljubljana,_2013.jpg",
+   "artist": "DimiTalen",
+   "license": "CC0",
+   "name": "Piazza Prešeren",
+   "blurb": "Il cuore di Lubiana, con la chiesa francescana rosa e la statua del poeta nazionale France Prešeren."
+  },
+  "tivoli": {
+   "file": "img/tivoli.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ljubljana_(322)_(3896844335).jpg",
+   "artist": "János Korom Dr. from Wien, Austria",
+   "license": "CC BY-SA 2.0",
+   "name": "Parco Tivoli",
+   "blurb": "Il grande parco della città, con il viale Jakopič e le mostre fotografiche all'aperto."
+  },
+  "triple": {
+   "file": "img/triple.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_triple_pont_(Ljubljana)_(9380933958).jpg",
+   "artist": "Jean-Pierre Dalbéra from Paris, France",
+   "license": "CC BY 2.0",
+   "name": "Triplo Ponte",
+   "blurb": "Jože Plečnik aggiunse nel 1932 due passerelle pedonali ai lati del vecchio ponte di pietra."
+  }
+ },
+ "proposals": [
+  {
+   "name": "Lubiana via Venezia",
+   "tag": "volo + FlixBus",
+   "cover": "triple",
+   "eyebrow": "Volo diretto + FlixBus",
+   "dates": [
+    "2026-12-26",
+    "2026-12-31"
+   ],
+   "full_days": 4,
+   "nights": 5,
+   "lede": "Volo diretto per Venezia, FlixBus fino a Lubiana e cinque notti nella capitale slovena con il mercatino di Natale lungo il fiume. Due gite in giornata, al lago di Bled e alla grotta di Postumia, e rientro a Bergamo alle 19:00 del 31: il Capodanno lo passi a casa.",
+   "why": "Lubiana non ha voli diretti da Bergamo, ma la combinazione volo diretto Bergamo–Venezia + FlixBus costa meno di 135 € andata e ritorno, e l'alloggio in queste date costa la metà di Budapest o Praga. È l'unica proposta sotto i 400 € con quattro giorni pieni. Il punto delicato è la coincidenza dell'andata: il bus parte 2 ore dopo l'atterraggio, e i due biglietti sono separati.",
+   "map_svg": "map.svg",
+   "flights_title": "Volo diretto + FlixBus, confrontato con gli scali",
+   "flights": [
+    {
+     "kind": "best",
+     "tag": "Consigliato",
+     "route": "BGY → VCE + FlixBus · FlixBus + VCE → BGY",
+     "detail": "Ryanair FR1552 sab 26/12 13:30→15:00 · FlixBus 17:05→20:25 | FlixBus gio 31/12 09:45→13:45 · Ryanair FR2111 17:30→19:00",
+     "note": "4 giorni interi; margini di 2h05 all'andata e 3h45 al ritorno",
+     "price": 131.79,
+     "src": [
+      "ry_vce",
+      "flix"
+     ]
+    },
+    {
+     "kind": "",
+     "tag": "Ritorno più tardi",
+     "route": "Stessa andata",
+     "detail": "FlixBus 31/12 14:15→17:40 · Ryanair FR2978 19:35→21:05",
+     "note": "Ritorno 3 € più economico ma margine di 1h55 il 31 dicembre: sconsigliato",
+     "price": 136.49,
+     "src": [
+      "ry_vce",
+      "flix"
+     ]
+    },
+    {
+     "kind": "",
+     "tag": "Andata di sera",
+     "route": "BGY → VCE 22:30 + FlixBus notturno",
+     "detail": "Ryanair FR2112 26/12 22:30→23:59 · FlixBus 01:10→05:00 (con cambio)",
+     "note": "Arrivo a Lubiana alle 5 di notte: si risparmia quasi nulla",
+     "price": null,
+     "src": [
+      "ry_vce",
+      "flix"
+     ]
+    },
+    {
+     "kind": "bad",
+     "tag": "Scalo «balordo» migliore",
+     "route": "BGY → TRN → PRG · PRG → CIA → BGY",
+     "detail": "FR2414 26/12 06:40 + FR3672 19:30 (11h a Torino) · FR8472 31/12 06:15 + FR4324 19:25 (11h a Roma)",
+     "note": "Praga con 4 giorni interi a 151,74 €, ma l'ostello più economico costa 205 € e le attese sono lunghe",
+     "price": 151.74,
+     "src": [
+      "combos"
+     ]
+    }
+   ],
+   "flight_notes": [
+    {
+     "title": "Da sapere",
+     "text": "Volo e bus sono biglietti separati: se il volo arriva in ritardo e perdi il FlixBus delle 17:05, FlixBus non ti rimborsa. Ci sono comunque altri bus dall'aeroporto alle 20:20 (32 €) e alle 21:20 (26,99 €), che arrivano a Lubiana prima dell'1. Nel bagaglio Basic Ryanair rientra anche lo zaino per il bus."
+    }
+   ],
+   "extra_tables": [
+    {
+     "title": "Gli scali «balordi» migliori trovati",
+     "text": "Quattro voli Ryanair su biglietti separati, attese 2–20 h, solo voli. [[src:combos]]",
+     "head": [
+      "Meta",
+      "Scali",
+      "Andata",
+      "Ritorno",
+      ">Giorni interi",
+      ">Voli A/R"
+     ],
+     "rows": [
+      [
+       "Praga",
+       "TRN 11h · CIA 11h",
+       "sab 26/12 06:40 → 21:00",
+       "gio 31/12 06:15 → 20:30",
+       4,
+       "151,74 €"
+      ],
+      [
+       "Sofia",
+       "BRI 13h · BLQ 11h di notte",
+       "dom 27/12 06:00 → 23:05",
+       "gio 31/12 18:20 → ven 1/1 07:20",
+       3,
+       "148,05 €"
+      ],
+      [
+       "Dublino",
+       "VRN 8h · NAP 10h",
+       "sab 26/12 06:10 → 17:45",
+       "gio 31/12 06:25 → 22:05",
+       4,
+       "154,96 €"
+      ],
+      [
+       "Barcellona",
+       "TRN 10h · NAP 2h50",
+       "sab 26/12 06:40 → 19:20",
+       "gio 31/12 16:05 → 22:05",
+       4,
+       "157,82 €"
+      ],
+      [
+       "Vienna",
+       "BGY 8h di notte · BGY 10h di notte",
+       "lun 28/12 20:35 → mar 29/12 07:15",
+       "gio 31/12 19:00 → ven 1/1 07:30",
+       2,
+       "176,93 €"
+      ],
+      [
+       "Bratislava",
+       "TRN 10h · CIA 5h",
+       "sab 26/12 06:40 → 19:40",
+       "gio 31/12 13:05 → 20:30",
+       4,
+       "181,41 €"
+      ]
+     ]
+    }
+   ],
+   "stays": [
+    {
+     "name": "AdHoc Hostel",
+     "platform": "Booking",
+     "url": "https://www.booking.com/hotel/si/adhoc-hostel.it.html?checkin=2026-12-26&checkout=2026-12-31&group_adults=1&no_rooms=1&selected_currency=EUR",
+     "lat": 46.04877121,
+     "lng": 14.50578332,
+     "dates": "26/12 – 31/12",
+     "nights": 5,
+     "score": "9,0",
+     "reviews": "1.879 recensioni",
+     "where": "300 m dal centro, sul lungofiume del mercatino; posizione 9,9",
+     "why": "Letto in camerata da 6, il miglior voto tra gli economici; 136 € con Genius",
+     "total": 150,
+     "src": [
+      "bk_adhoc"
+     ]
+    },
+    {
+     "name": "ibis Styles The Fuzzy Log",
+     "platform": "Booking",
+     "url": "https://www.booking.com/hotel/si/the-fuzzy-log.it.html?checkin=2026-12-26&checkout=2026-12-31&group_adults=1&no_rooms=1&selected_currency=EUR",
+     "lat": 46.055704,
+     "lng": 14.507393,
+     "dates": "26/12 – 31/12",
+     "nights": 5,
+     "score": "8,5",
+     "reviews": "4.919 recensioni",
+     "where": "500 m dal centro, 5 min dalla stazione dei bus",
+     "why": "Alternativa privata. Cabina privata con letto matrimoniale e bagno in comune, prezzo Black Friday; porta il totale a ~540 €",
+     "total": 310,
+     "src": [
+      "bk_fuzzy"
+     ]
+    }
+   ],
+   "stay_note": "Black Friday: lo sconto vero che ho trovato è quello del Fuzzy Log (−126 €, valido per soggiorni fino al 31/12/2027). L'AdHoc ha solo lo sconto Genius standard. Con colazione e cancellazione gratuita il Fuzzy Log costa 362 €.",
+   "transport": [
+    {
+     "date": "sab 26/12",
+     "service": "FlixBus",
+     "from": "Aeroporto Venezia, piattaforma A 17:05",
+     "to": "Lubiana 20:25",
+     "duration": "3h20",
+     "price": "32,00 €",
+     "src": [
+      "flix"
+     ]
+    },
+    {
+     "date": "gio 31/12",
+     "service": "FlixBus",
+     "from": "Lubiana 09:45",
+     "to": "Aeroporto Venezia 13:45",
+     "duration": "4h00",
+     "price": "24,49 €",
+     "src": [
+      "flix"
+     ]
+    },
+    {
+     "date": "lun 28/12",
+     "service": "Bus Arriva (andata e ritorno)",
+     "from": "Lubiana, stazione dei bus",
+     "to": "Bled",
+     "duration": "~1h20",
+     "price": "~12 € A/R 📘",
+     "src": [
+      "bledbus"
+     ]
+    },
+    {
+     "date": "mar 29/12",
+     "service": "Treno SŽ (andata e ritorno)",
+     "from": "Ljubljana",
+     "to": "Postojna",
+     "duration": "~1h",
+     "price": "~12 € A/R ✏️",
+     "src": []
+    }
+   ],
+   "city_notes": [
+    "Bus urbani LPP: 1,50 € a corsa; si paga avvicinando la carta Visa/Mastercard al validatore, ma senza cambi gratuiti (per quelli serve la tessera Urbana) [[src:lpp]]",
+    "Il centro storico si gira tutto a piedi: dal tuo ostello a Piazza Prešeren ci sono 5 minuti",
+    "Funicolare per il castello: compresa nel biglietto castello + funicolare da 19 € [[src:ljcast]]",
+    "Bus per Bled dalla stazione dei bus (accanto a quella dei treni): biglietto all'autista o in biglietteria [[src:bledbus]]"
+   ],
+   "days": [
+    {
+     "date": "2026-12-26",
+     "title": "Bergamo → Venezia → Lubiana",
+     "local": "Ljubljana",
+     "intro": "Volo di mezzogiorno, due ore all'aeroporto di Venezia e FlixBus diretto. Arrivo alle 20:25, il tempo di lasciare lo zaino e il mercatino sul fiume è ancora aperto.",
+     "stay": 0,
+     "photos": [
+      "preseren"
+     ],
+     "rows": [
+      {
+       "time": "13:30 → 15:00",
+       "what": "**Volo FR1552** Bergamo → Venezia Marco Polo",
+       "how": "Aereo, 1h30",
+       "cost": {
+        "amount": 51.99,
+        "cur": "EUR",
+        "mark": "✅"
+       },
+       "src": [
+        "ry_vce"
+       ]
+      },
+      {
+       "time": "17:05 → 20:25",
+       "what": "**FlixBus** aeroporto di Venezia, piattaforma A → Lubiana",
+       "how": "Bus, 3h20; arrivo alla stazione dei bus",
+       "cost": {
+        "amount": 32.0,
+        "cur": "EUR",
+        "mark": "✅"
+       },
+       "src": [
+        "flix"
+       ]
+      },
+      {
+       "time": "~20:45",
+       "what": "Check-in all'AdHoc Hostel, Cankarjevo nabrežje 27",
+       "how": "A piedi, ~15 min",
+       "cost": "",
+       "src": []
+      },
+      {
+       "time": "21:00 – 23:00",
+       "what": "**Mercatino di Natale** sul Ljubljanica e Piazza Prešeren",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": [
+        "ljxmas",
+        "ljdec"
+       ]
+      }
+     ],
+     "walk": [
+      {
+       "name": "Stazione dei bus",
+       "note": "davanti alla stazione ferroviaria",
+       "lat": 46.0577,
+       "lng": 14.5106
+      },
+      {
+       "name": "AdHoc Hostel",
+       "note": "sul lungofiume Cankarjevo nabrežje",
+       "lat": 46.0488,
+       "lng": 14.5058
+      },
+      {
+       "name": "Piazza Prešeren",
+       "note": "luci e albero di Natale",
+       "lat": 46.0514,
+       "lng": 14.5061
+      },
+      {
+       "name": "Triplo Ponte",
+       "note": "tre ponti affiancati sul Ljubljanica",
+       "lat": 46.0511,
+       "lng": 14.5063
+      }
+     ],
+     "mode": "walking"
+    },
+    {
+     "date": "2026-12-27",
+     "title": "Città vecchia e castello",
+     "local": "Grad",
+     "intro": "Domenica: il mercato all'aperto è chiuso, quindi è il giorno dei ponti, del castello e dei parchi. Il castello si fa nel primo pomeriggio per vedere il tramonto dalla torre (~16:25).",
+     "stay": 0,
+     "photos": [
+      "triple",
+      "nicholas",
+      "butchers",
+      "dragon",
+      "ljcastle",
+      "nebot",
+      "tivoli"
+     ],
+     "rows": [
+      {
+       "time": "09:30",
+       "what": "**Piazza Prešeren** e **Triplo Ponte**",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": []
+      },
+      {
+       "time": "10:00",
+       "what": "**Cattedrale di San Nicola**",
+       "how": "A piedi",
+       "cost": "n.v.",
+       "src": []
+      },
+      {
+       "time": "10:45",
+       "what": "**Ponte dei Macellai** e **Ponte dei Draghi**",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": []
+      },
+      {
+       "time": "12:00",
+       "what": "**Nebotičnik**: caffè in cima con vista",
+       "how": "A piedi",
+       "cost": "consumazione",
+       "src": []
+      },
+      {
+       "time": "13:00",
+       "what": "**Parco Tivoli** e viale Jakopič",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": []
+      },
+      {
+       "time": "14:30 – 17:00",
+       "what": "**Castello di Lubiana** con funicolare, torre panoramica e mercatino nel cortile",
+       "how": "Funicolare da Krekov trg",
+       "cost": {
+        "amount": 19.0,
+        "cur": "EUR",
+        "mark": "✅"
+       },
+       "src": [
+        "ljcast",
+        "ljxmas"
+       ]
+      },
+      {
+       "time": "18:00",
+       "what": "Cena e vin brulé ai banchi del mercatino",
+       "how": "A piedi",
+       "cost": "cena esclusa",
+       "src": [
+        "ljxmas"
+       ]
+      }
+     ],
+     "walk": [
+      {
+       "name": "Piazza Prešeren",
+       "note": "chiesa francescana dell'Annunciazione",
+       "lat": 46.0514,
+       "lng": 14.5061
+      },
+      {
+       "name": "Triplo Ponte",
+       "note": "le passerelle di Plečnik",
+       "lat": 46.0511,
+       "lng": 14.5063
+      },
+      {
+       "name": "Cattedrale di San Nicola",
+       "note": "porte in bronzo",
+       "lat": 46.0507,
+       "lng": 14.5082
+      },
+      {
+       "name": "Ponte dei Macellai",
+       "note": "lucchetti e statue",
+       "lat": 46.0516,
+       "lng": 14.5085
+      },
+      {
+       "name": "Ponte dei Draghi",
+       "note": "i quattro draghi di rame",
+       "lat": 46.0522,
+       "lng": 14.5103
+      },
+      {
+       "name": "Nebotičnik",
+       "note": "caffè all'ultimo piano",
+       "lat": 46.0524,
+       "lng": 14.5032
+      },
+      {
+       "name": "Parco Tivoli",
+       "note": "viale Jakopič",
+       "lat": 46.0545,
+       "lng": 14.496
+      },
+      {
+       "name": "Funicolare, Krekov trg",
+       "note": "stazione a valle",
+       "lat": 46.0503,
+       "lng": 14.5097
+      },
+      {
+       "name": "Castello di Lubiana",
+       "note": "torre panoramica",
+       "lat": 46.049,
+       "lng": 14.5085
+      }
+     ],
+     "mode": "walking"
+    },
+    {
+     "date": "2026-12-28",
+     "title": "Gita al lago di Bled",
+     "local": "Bled",
+     "intro": "Lunedì mattina in bus fino a Bled (circa 1h20). Il castello è aperto 8–18 anche in inverno, il giro del lago si fa prima del tramonto (~16:25).",
+     "stay": 0,
+     "photos": [
+      "bled",
+      "bledc"
+     ],
+     "rows": [
+      {
+       "time": "08:30 → ~09:50",
+       "what": "**Bus Arriva** Lubiana → Bled",
+       "how": "Bus, ~1h20; orario da controllare su arriva.si",
+       "cost": "~6 € 📘",
+       "src": [
+        "bledbus"
+       ]
+      },
+      {
+       "time": "10:00 – 11:30",
+       "what": "**Castello di Bled** e terrazza sul lago",
+       "how": "A piedi in salita, ~20 min",
+       "cost": {
+        "amount": 19.0,
+        "cur": "EUR",
+        "mark": "✅"
+       },
+       "src": [
+        "bledc"
+       ]
+      },
+      {
+       "time": "11:30 – 14:30",
+       "what": "**Giro del lago** a piedi (~6 km) con vista sull'isola",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": []
+      },
+      {
+       "time": "14:30",
+       "what": "Kremšnita, la torta alla crema di Bled",
+       "how": "A piedi",
+       "cost": "✏️",
+       "src": []
+      },
+      {
+       "time": "16:00 → ~17:20",
+       "what": "Rientro a Lubiana",
+       "how": "Bus Arriva",
+       "cost": "~6 € 📘",
+       "src": [
+        "bledbus"
+       ]
+      },
+      {
+       "time": "19:00",
+       "what": "Metelkova di sera",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": []
+      }
+     ],
+     "walk": [
+      {
+       "name": "Stazione dei bus di Bled",
+       "note": "",
+       "lat": 46.3687,
+       "lng": 14.1143
+      },
+      {
+       "name": "Castello di Bled",
+       "note": "sentiero dalla chiesa di San Martino",
+       "lat": 46.3699,
+       "lng": 14.1004
+      },
+      {
+       "name": "Riva del lago",
+       "note": "camminata in senso antiorario",
+       "lat": 46.364,
+       "lng": 14.095
+      },
+      {
+       "name": "Vista sull'isola",
+       "note": "dalla riva sud-ovest",
+       "lat": 46.3606,
+       "lng": 14.089
+      },
+      {
+       "name": "Bled centro",
+       "note": "kremšnita al caffè vicino al lago",
+       "lat": 46.3664,
+       "lng": 14.1135
+      }
+     ],
+     "mode": "walking"
+    },
+    {
+     "date": "2026-12-29",
+     "title": "Grotta di Postumia",
+     "local": "Postojna",
+     "intro": "Mattina in treno a Postumia (circa un'ora). Fino al 30 dicembre in grotta c'è anche il presepe vivente. Rientro per l'ultima sera sul fiume.",
+     "stay": 0,
+     "photos": [
+      "postojna"
+     ],
+     "rows": [
+      {
+       "time": "08:30 → ~09:30",
+       "what": "**Treno SŽ** Ljubljana → Postojna",
+       "how": "Treno, ~1 h; poi 25 min a piedi alla grotta",
+       "cost": "~6 € ✏️",
+       "src": []
+      },
+      {
+       "time": "10:00 – 11:45",
+       "what": "**Grotta di Postumia**, visita guidata con trenino",
+       "how": "Ingresso con orario prenotato",
+       "cost": {
+        "amount": 32.9,
+        "cur": "EUR",
+        "mark": "✅"
+       },
+       "src": [
+        "postj",
+        "postjn"
+       ]
+      },
+      {
+       "time": "12:00",
+       "what": "Pranzo a Postumia",
+       "how": "",
+       "cost": "pranzo escluso",
+       "src": []
+      },
+      {
+       "time": "13:30 → ~14:30",
+       "what": "Rientro a Lubiana",
+       "how": "Treno",
+       "cost": "~6 € ✏️",
+       "src": []
+      },
+      {
+       "time": "16:00",
+       "what": "Trnovo, Ponte dei Calzolai e Križanke",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": []
+      },
+      {
+       "time": "19:00",
+       "what": "Mercatino e concerto in Kongresni trg",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": [
+        "ljdec"
+       ]
+      }
+     ],
+     "walk": [
+      {
+       "name": "Stazione di Postojna",
+       "note": "",
+       "lat": 45.7753,
+       "lng": 14.2187
+      },
+      {
+       "name": "Grotta di Postumia",
+       "note": "ingresso al parco",
+       "lat": 45.7826,
+       "lng": 14.2036
+      },
+      {
+       "name": "Ponte dei Calzolai",
+       "note": "altro ponte di Plečnik",
+       "lat": 46.048,
+       "lng": 14.5052
+      },
+      {
+       "name": "Križanke",
+       "note": "ex monastero dei Cavalieri teutonici",
+       "lat": 46.0466,
+       "lng": 14.504
+      },
+      {
+       "name": "Kongresni trg",
+       "note": "palco del Dicembre in festa",
+       "lat": 46.05,
+       "lng": 14.5034
+      }
+     ],
+     "mode": "walking"
+    },
+    {
+     "date": "2026-12-30",
+     "title": "Mercato, Plečnik e Metelkova",
+     "local": "Tržnica",
+     "intro": "Ultimo giorno pieno: il mercato centrale è aperto (lun–sab), poi l'architettura di Plečnik e un'ultima sera al mercatino.",
+     "stay": 0,
+     "photos": [
+      "ljmarket",
+      "metelkova"
+     ],
+     "rows": [
+      {
+       "time": "09:00 – 11:00",
+       "what": "**Mercato centrale** e loggiati di Plečnik sul fiume",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": []
+      },
+      {
+       "time": "11:30",
+       "what": "Biblioteca nazionale (esterno) e via Vegova",
+       "how": "A piedi",
+       "cost": "gratis",
+       "src": []
+      },
+      {
+       "time": "14:00",
+       "what": "**Metelkova** di giorno: murales e cortili",
+       "how": "A piedi o bus LPP",
+       "cost": {
+        "amount": 1.5,
+        "cur": "EUR",
+        "mark": "✅"
+       },
+       "src": [
+        "lpp"
+       ]
+      },
+      {
+       "time": "17:00 – 22:00",
+       "what": "Ultima sera al mercatino e cena",
+       "how": "A piedi",
+       "cost": "",
+       "src": [
+        "ljxmas"
+       ]
+      }
+     ],
+     "walk": [
+      {
+       "name": "Mercato centrale",
+       "note": "Vodnikov trg",
+       "lat": 46.051,
+       "lng": 14.5096
+      },
+      {
+       "name": "Loggiati di Plečnik",
+       "note": "sul lungofiume",
+       "lat": 46.0513,
+       "lng": 14.509
+      },
+      {
+       "name": "Biblioteca nazionale",
+       "note": "facciata a mattoni e pietra di Plečnik",
+       "lat": 46.0474,
+       "lng": 14.5036
+      },
+      {
+       "name": "Metelkova",
+       "note": "centro culturale autonomo",
+       "lat": 46.0567,
+       "lng": 14.5165
+      }
+     ],
+     "mode": "walking"
+    },
+    {
+     "date": "2026-12-31",
+     "title": "Lubiana → Venezia → Bergamo",
+     "local": "Venezia",
+     "intro": "FlixBus del mattino per avere quasi 4 ore di margine all'aeroporto, poi volo delle 17:30: a Bergamo alle 19:00, in tempo per il Capodanno.",
+     "stay": null,
+     "photos": [],
+     "rows": [
+      {
+       "time": "09:45 → 13:45",
+       "what": "**FlixBus** Lubiana → aeroporto di Venezia",
+       "how": "Bus, 4h",
+       "cost": {
+        "amount": 24.49,
+        "cur": "EUR",
+        "mark": "✅"
+       },
+       "src": [
+        "flix"
+       ]
+      },
+      {
+       "time": "17:30 → 19:00",
+       "what": "**Volo FR2111** Venezia → Bergamo",
+       "how": "Aereo, 1h30",
+       "cost": {
+        "amount": 23.31,
+        "cur": "EUR",
+        "mark": "✅"
+       },
+       "src": [
+        "ry_vce"
+       ]
+      }
+     ],
+     "walk": [],
+     "mode": "transit"
+    }
+   ],
+   "budget": [
+    {
+     "item": "Voli A/R Ryanair Basic",
+     "amount": 75.3,
+     "how": "✅ Ryanair, 27/11/2026"
+    },
+    {
+     "item": "FlixBus A/R",
+     "amount": 56.49,
+     "how": "✅ FlixBus, 27/11/2026"
+    },
+    {
+     "item": "Ostello 5 notti, letto in camerata",
+     "amount": 150,
+     "how": "✅ Booking"
+    },
+    {
+     "item": "Castello + funicolare",
+     "amount": 19,
+     "how": "✅ off."
+    },
+    {
+     "item": "Bus per Bled A/R",
+     "amount": 12,
+     "how": "📘 aggregatore"
+    },
+    {
+     "item": "Castello di Bled",
+     "amount": 19,
+     "how": "✅ off."
+    },
+    {
+     "item": "Treno per Postumia A/R",
+     "amount": 12,
+     "how": "✏️"
+    },
+    {
+     "item": "Grotta di Postumia",
+     "amount": 32.9,
+     "how": "✅ off."
+    },
+    {
+     "item": "Bus urbani LPP",
+     "amount": 6,
+     "how": "✏️ 4 corse × 1,50 €"
+    }
+   ],
+   "food_per_day": 30,
+   "book": [
+    {
+     "when": "Subito",
+     "what": "Volo di andata FR1552 (5 posti a 51,99 €) e ritorno FR2111",
+     "where": "ryanair.com"
+    },
+    {
+     "when": "Subito",
+     "what": "FlixBus delle 17:05 del 26/12: restano 4 posti",
+     "where": "flixbus.it"
+    },
+    {
+     "when": "Subito",
+     "what": "Ostello, o il Fuzzy Log se vuoi una privata con lo sconto Black Friday",
+     "where": "Booking"
+    },
+    {
+     "when": "Prima di partire",
+     "what": "Grotta di Postumia con orario",
+     "where": "postojnska-jama.eu"
+    },
+    {
+     "when": "27/12 sera",
+     "what": "Orari bus per Bled del 28/12",
+     "where": "arriva.si"
+    },
+    {
+     "when": "24/12 – 25/12",
+     "what": "Check-in online Ryanair (gratuito)",
+     "where": "app Ryanair"
+    }
+   ],
+   "notes": [
+    {
+     "title": "Documenti",
+     "text": "Paese UE e area Schengen: basta la carta d'identità valida per l'espatrio."
+    },
+    {
+     "title": "Soldi e app",
+     "text": "Euro. Le carte contactless funzionano anche sui bus urbani [[src:lpp]]."
+    },
+    {
+     "title": "Meteo",
+     "text": "Fine dicembre: di solito tra −3 e +4 °C, nebbia frequente a Lubiana e possibile neve a Bled ✏️. Il tramonto è verso le 16:25 ✏️."
+    },
+    {
+     "title": "Chiusure considerate",
+     "text": "Mercato centrale chiuso la domenica (n.v.): per questo è il 30. Castello di Bled aperto tutti i giorni 8–18 [[src:bledc]]. Mercatino di Lubiana fino al 3/1 [[src:ljxmas]]. Presepe vivente a Postumia 25–30/12 [[src:postjn]]."
+    },
+    {
+     "title": "Quanto sono certi i prezzi",
+     "text": "Certi: voli, FlixBus, ostello, castelli, grotta. Da aggregatore: bus per Bled. Stimati ✏️: treno per Postumia, bus urbani. I posti FlixBus all'andata (4) e i voli (5) possono sparire in fretta."
+    }
+   ]
+  }
+ ]
+}

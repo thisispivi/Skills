@@ -1,0 +1,6 @@
+interface:
+  display_name: "Trip dossier"
+  short_description: "Turn trip research into a page, PDF or Markdown"
+  brand_color: "#1f4fb0"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Trip explore"
+  short_description: "Everywhere you can go from your city, with real prices"
+  brand_color: "#1f4fb0"
+policy:
+  allow_implicit_invocation: true

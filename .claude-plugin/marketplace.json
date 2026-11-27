@@ -1,0 +1,16 @@
+{
+  "name": "travel-skills",
+  "owner": {
+    "name": "thisispivi"
+  },
+  "metadata": {
+    "description": "Agent skills that explore and plan trips with real, sourced prices."
+  },
+  "plugins": [
+    {
+      "name": "travel-skills",
+      "source": "./",
+      "description": "Explore and plan trips with real, sourced prices."
+    }
+  ]
+}
