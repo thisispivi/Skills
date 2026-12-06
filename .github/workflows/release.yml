@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/sync.py --zip
-      - run: git diff --exit-code -- skills  # fail if generated copies were not re-synced before tagging
+      - run: git diff --exit-code -- plugins  # fail if generated copies were not re-synced before tagging
       - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

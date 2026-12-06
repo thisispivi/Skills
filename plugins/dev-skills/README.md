@@ -6,8 +6,10 @@ Install:
 
 ```
 /plugin marketplace add thisispivi/Skills
-/plugin install dev-skills@travel-skills
+/plugin install dev-skills@thisispivi
 ```
+
+ChatGPT and Codex: copy the folders in `skills/` to `~/.agents/skills/` (or `.agents/skills/` in a repository), or point `~/.agents/plugins/marketplace.json` at this folder (`plugin.json` is the portable manifest).
 
 ## Skills
 

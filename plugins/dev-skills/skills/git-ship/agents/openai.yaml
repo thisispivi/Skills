@@ -1,0 +1,6 @@
+interface:
+  display_name: "Ship"
+  short_description: "Branch, commit, PR, green CI, merge, only main left"
+  brand_color: "#2f6f4e"
+policy:
+  allow_implicit_invocation: true
