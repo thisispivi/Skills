@@ -41,6 +41,10 @@ They work best with a **browser tool** (most airline and booking pages need a re
 
 For PDF output: `pip install playwright && playwright install chromium`.
 
+## Also in this marketplace
+
+[`dev-skills`](plugins/dev-skills/README.md): engineering workflow skills (git delivery, code quality audit and refactor, runtime validation, dependencies, security audit, docs, UX, repository setup). Install with `/plugin install dev-skills@travel-skills`.
+
 ## Repository layout
 
 ```

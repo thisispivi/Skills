@@ -24,7 +24,7 @@ for sk in skills:
 print("synced:", ", ".join(s.name for s in skills))
 if "--zip" in sys.argv:
     dist = ROOT / "dist"; dist.mkdir(exist_ok=True)
-    for sk in skills:
+    for sk in skills + sorted(p.parent for p in ROOT.glob("plugins/*/skills/*/SKILL.md")):
         z = dist / f"{sk.name}.zip"
         with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as f:
             for p in sk.rglob("*"):
