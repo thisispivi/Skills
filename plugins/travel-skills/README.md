@@ -20,6 +20,7 @@ See an example of the data the dossier is built from: [`trip.example.json`](skil
 - **Numbers you can book on.** Bookable prices are read on the page where you can book them, for your exact dates and travellers — never "typical" prices. Every number has a source, a type (official, platform, press, guide, estimate) and a read time. Anything that couldn't be verified says so. Totals are computed in code.
 - **Creative connections, on your terms.** Direct only, one stop, Skyscanner-style self-transfers with long or overnight layovers, or a direct flight + bus/train. Default rule: either a connecting flight *or* flight + ground transport, never both.
 - **Asks once.** A traveller profile (home airports, bags, stay rules, countries already visited) skips half the questions next time.
+- **Looks like where you're going.** The page and PDF take the destination's colours, a font for its script and a subtle local motif, researched and checked for contrast in light and dark mode.
 - **Pick your token budget.** Markdown output skips photos and maps; the interactive page has everything.
 
 ## Install

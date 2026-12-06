@@ -5,7 +5,8 @@ Usage: python3 check_trip.py trip.json
 
 Errors (must fix): broken source references, unknown currencies, days outside the proposal dates or out of
 order, missing prices on the recommended option, photo files missing, map file missing, research-stage prices
-(🔎) left in, meta-search prices used without a 'fallback' reason.
+(🔎) left in, meta-search prices used without a 'fallback' reason, a country theme that is invalid or fails
+WCAG AA contrast.
 Warnings (fix or mention in the reply): unused sources, costs without a legend mark, tight connections,
 prices read more than 6 hours ago, duplicated walk points.
 Listed at the end: every price taken from a meta-search instead of the operator — say these in the reply.
@@ -111,6 +112,9 @@ except ValueError:
 
 for b in [b for p in T.get("proposals", []) for b in p.get("budget", [])]:
     if b.get("fallback") or "🔎" in str(b.get("mark", "")): meta_check(b, f"budget '{b.get('item')}'")
+if T.get("theme"):
+    import theme as TH  # same folder
+    E += [x + " (the dossier falls back to the neutral style)" for x in TH.problems(T["theme"])]
 for x in E: print("ERROR  ", x)
 for x in W: print("warning", x)
 for x in FB: print("from meta-search:", x)

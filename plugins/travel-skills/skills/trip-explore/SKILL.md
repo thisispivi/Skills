@@ -44,4 +44,4 @@ For the picks, follow **trip-plan** from step 2 onward, reusing everything colle
 
 ## 6. Deliver
 
-Build `trip.json`, run `python3 scripts/check_trip.py trip.json` and fix every error, then render in the chosen format (`outputs.md`; `scripts/render.py`, styles in `assets/style.css`). Final reply: 2–4 lines on the result, an honest list of what could not be verified and why — including every price taken from Google Flights/Skyscanner instead of the operator (`check_trip.py` lists them) — and the main sources. Offer to save new answers to the traveller profile.
+Build `trip.json` (with the main destination's `theme` for HTML/PDF: `outputs.md`, "Country theme"), run `python3 scripts/check_trip.py trip.json` and fix every error, then render in the chosen format (`outputs.md`; `scripts/render.py`, styles in `assets/style.css`). Final reply: 2–4 lines on the result, an honest list of what could not be verified and why — including every price taken from Google Flights/Skyscanner instead of the operator (`check_trip.py` lists them) — and the main sources. Offer to save new answers to the traveller profile.

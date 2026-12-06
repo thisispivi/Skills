@@ -6,6 +6,20 @@
  "checked": "27/11/2026",
  "price_rules": "Voli in tariffa Basic con solo zainetto; offerte temporanee incluse dove indicato.",
  "eyebrow": "Esempio illustrativo · da Bergamo",
+ "theme": {
+  "country": "Slovenia",
+  "note": "Blue and red of the Slovenian flag; diamond motif from Idrija bobbin lace.",
+  "light": {
+   "acc": "#0b4f9c",
+   "warm": "#b3122b",
+   "acc_soft": "#e4ecf7"
+  },
+  "dark": {
+   "acc": "#8fb6ff",
+   "warm": "#ff8f9c"
+  },
+  "pattern": "diamonds"
+ },
  "sources": [
   {
    "id": "ry_vce",

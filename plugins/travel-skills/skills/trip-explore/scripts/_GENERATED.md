@@ -7,3 +7,4 @@ Copied from plugins/travel-skills/scripts by tools/sync.py. Edit the originals t
 - pair_legs.py
 - render.py
 - route_map.py
+- theme.py
