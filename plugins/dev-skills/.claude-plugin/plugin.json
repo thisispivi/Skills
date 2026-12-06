@@ -1,10 +1,21 @@
 {
   "name": "dev-skills",
-  "version": "0.2.0",
-  "description": "Engineering workflow skills: ship changes through branches, Conventional Commits, PRs and green CI; audit and refactor code quality; validate runtime input; review dependencies, docs, security and UX; set up Claude Code for a repository.",
-  "author": { "name": "thisispivi" },
+  "version": "1.0.0",
+  "description": "Engineering skills for any language: research skills that audit code, security and UX or propose features by searching the web for current best practices, and execute skills that refactor, solve issues and PRs, and ship through branches, Conventional Commits, PRs and green CI.",
+  "author": {
+    "name": "thisispivi"
+  },
   "homepage": "https://github.com/thisispivi/Skills",
   "repository": "https://github.com/thisispivi/Skills",
   "license": "MIT",
-  "keywords": ["git", "code-quality", "refactoring", "security", "documentation", "ux", "zod"]
+  "keywords": [
+    "git",
+    "code-quality",
+    "refactoring",
+    "security",
+    "ux",
+    "naming",
+    "architecture",
+    "features"
+  ]
 }

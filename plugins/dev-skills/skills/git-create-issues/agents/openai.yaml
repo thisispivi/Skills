@@ -1,6 +1,0 @@
-interface:
-  display_name: "Create issues"
-  short_description: "One GitHub issue per change, then implement them"
-  brand_color: "#2f6f4e"
-policy:
-  allow_implicit_invocation: true

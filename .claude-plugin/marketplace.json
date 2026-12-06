@@ -10,7 +10,7 @@
     {
       "name": "dev-skills",
       "source": "./plugins/dev-skills",
-      "description": "Ship, audit, refactor, secure and document code bases.",
+      "description": "Audit code, security and UX, propose features, refactor, solve issues and PRs, and ship - for any language.",
       "category": "development"
     },
     {

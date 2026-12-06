@@ -1,0 +1,98 @@
+# Code audit checklist
+
+Language- and framework-neutral. For each area, compare against the repo's own majority convention and the researched standard for its stack. Skip what doesn't apply and say so.
+
+## Structure
+
+**S1 Folder organization**
+- "I'm adding feature X: where do its files go?" Is the answer obvious from the tree?
+- Grouped by feature or by layer? Consistent, or mixed? Matches the framework's documented layout?
+- Depth: too deep (long paths for small things) or too flat (dozens of files in one folder).
+- Junk drawers (`utils`, `helpers`, `common`, `shared`, `misc`) holding unrelated code.
+- Old and new structures side by side doing the same job; root-level clutter.
+
+**S2 Module boundaries and dependency direction**
+- Domain logic importing UI, transport, framework or I/O code.
+- Circular dependencies; internals of one module imported by others.
+- Re-export or barrel files hiding cycles or slowing builds.
+- Infrastructure (HTTP, database, file system, SDK calls) spread inside business logic.
+
+**S3 Architecture fit**
+- Does the overall structure match what the framework expects and what similar projects of this size use? Too much architecture for a small app, or too little for a big one.
+
+**S4 File size and responsibility**
+- Files or classes doing several unrelated jobs; very long functions; files much larger than the repo's norm.
+
+## Naming
+
+Every naming area also checks: one style used consistently, booleans read as questions (`isReady`, `hasAccess`), functions named as verbs, collections plural, no unexplained abbreviations, no names that say something the code doesn't do.
+
+**N1 File and folder names**
+- Casing, singular vs plural folders, suffixes and role markers (`.test`, `_spec`, `.service`, `Controller`), index/entry files.
+- File name matches its main export or content.
+
+**N2 Code identifiers**
+- Variables, functions, methods, classes, types, interfaces, enums, generics, modules: casing per the language's official convention.
+- Prefixes and suffixes the language discourages (Hungarian notation, `I` for interfaces where the language doesn't use it).
+
+**N3 Meaning and domain vocabulary**
+- Vague names: `data`, `info`, `item`, `obj`, `handle`, `process`, `manager`, `helper`, `temp`, `foo`, `x`.
+- Several words for one concept (`user`/`account`/`member`), or one word for several concepts.
+- Names that don't match the business vocabulary used in docs, UI and issues.
+- Misleading names: `getX` that writes, `isX` that returns a non-boolean.
+
+**N4 Names visible outside the code**
+- Constants and enum values, config keys, environment variables, CLI flags.
+- API routes and parameters, response fields, events and message topics.
+- Database tables, columns, indexes, migrations.
+- CSS classes and design tokens, test names, script names.
+- Renaming these changes behaviour for clients: such findings go to `solve-issues`, with the migration path.
+
+## Design and health
+
+**D1 Design patterns**
+Recommend one only for a problem visible in the code:
+- a growing conditional on a type or kind → strategy or a lookup table;
+- third-party SDK calls spread everywhere → one adapter module;
+- construction with many optional parts → builder or an options object;
+- the same step around many handlers → middleware or decorator;
+- scattered state transitions → explicit state machine;
+- data access mixed into handlers → one data-access module.
+
+Also flag patterns the framework already provides (don't hand-build them) and over-engineering to remove: interfaces with one implementation and no reason, factories for plain objects, forwarding wrappers, unused generics, heavyweight dependency injection in small apps, event buses for direct calls.
+
+**D2 Duplicated logic** (same concept, not same shape)
+- Business rules, permission checks, calculations repeated in several places.
+- The same data contract defined several times (type + schema + validator + fixture).
+- Copies with small drift between them (the drift is often a bug).
+- Don't merge code that only looks alike.
+
+**D3 Dead code**
+- Unused files, exports, functions, components, types, constants, styles, dependencies, scripts and configs.
+- Unreachable branches, obsolete feature flags, compatibility code for unsupported versions, commented-out code, debug output, finished TODOs.
+
+**D4 Hardcoded values**
+- Magic numbers and strings in logic (timeouts, limits, status codes, roles, URLs, paths, prices, retries).
+- Environment-dependent values in code instead of config.
+- The same literal in several files instead of one named constant.
+- Credentials, hostnames, IDs in source (→ also a security finding; never print the value).
+- User-facing text scattered in code when the repo has a copy or i18n system.
+
+## Ecosystem and quality
+
+**E1 Hand-rolled code a library covers**
+Order: the language's standard library or platform API → a dependency already installed → a well-maintained, widely adopted package (research.md criteria). Typical: dates and time zones, deep clone/equality, retries and backoff, debounce/throttle, URL and query building, parsing data formats, validation, IDs, slugs, decimal/money math, paths, concurrency limits, caching, sanitizing, crypto, CLI arguments, logging. A few clear lines aren't worth a dependency.
+
+**E2 Dependencies**
+- Unused, missing (imported but undeclared), misplaced (runtime vs dev), duplicated (two libraries for one job, several major versions), deprecated, outdated by a major, vulnerable (and whether the vulnerable path is reachable), unusual licenses.
+
+**E3 Error handling, logging, validation at boundaries**
+- Swallowed errors, catch-log-continue where data can be lost, inconsistent error shapes, missing awaits or unhandled async failures.
+- Logs leaking secrets or personal data; no logs where failures need them.
+- Data crossing a trust boundary (requests, env, config, files, external APIs, storage, messages) used without runtime validation; unsafe casts on external data; more than one validation approach for the same job.
+
+**E4 Guidelines, type safety, tests, docs**
+- Every written rule from the repo's guidelines: followed everywhere? Rules a tool could enforce (→ `repo-setup`). Stale or contradictory guidelines.
+- Type escapes and lint disables without a reason.
+- Risky code (money, auth, permissions, parsing, migrations) without tests; skipped or assertion-free tests; tests coupled to implementation details; fixed sleeps.
+- Docs claims checked against code: commands, paths, env vars, defaults, versions, features, links. Each mismatch: wrong / outdated / intentional simplification / undecided.

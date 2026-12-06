@@ -18,10 +18,18 @@ for plugin in plugins:
     for sk in skills:
         for sub, src in (("references", plugin / "shared"), ("scripts", plugin / "scripts")):
             if not src.is_dir(): continue
-            dst = sk / sub
-            if dst.exists(): shutil.rmtree(dst)
-            shutil.copytree(src, dst)
-            (dst / "_GENERATED.md").write_text(f"Copied from {src.relative_to(ROOT).as_posix()} by tools/sync.py. Edit the originals there.\n")
+            dst = sk / sub; marker = dst / "_GENERATED.md"
+            # remove only what an earlier sync generated, so a skill's own files in the same folder survive
+            if marker.exists():
+                old = [l[2:].strip() for l in marker.read_text().splitlines() if l.startswith("- ")]
+                if not old: shutil.rmtree(dst)  # pre-list marker: the whole folder was generated
+                for name in old:
+                    p = dst / name
+                    if p.is_dir(): shutil.rmtree(p)
+                    elif p.exists(): p.unlink()
+            shutil.copytree(src, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
+            names = sorted(p.name for p in src.iterdir() if p.name != "__pycache__")
+            marker.write_text(f"Copied from {src.relative_to(ROOT).as_posix()} by tools/sync.py. Edit the originals there.\n\n" + "".join(f"- {n}\n" for n in names), newline="\n")
     # travel-skills: the dossier's stylesheet is shared by the other trip skills
     dossier_assets = plugin / "skills" / "trip-dossier" / "assets"
     if dossier_assets.is_dir():
