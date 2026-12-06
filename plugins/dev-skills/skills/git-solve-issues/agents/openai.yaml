@@ -1,6 +1,0 @@
-interface:
-  display_name: "Solve issues"
-  short_description: "Fix open issues one by one, each in its own PR"
-  brand_color: "#2f6f4e"
-policy:
-  allow_implicit_invocation: true

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Check"
-  short_description: "Run the definition of done, compare with the baseline"
-  brand_color: "#2f6f4e"
-policy:
-  allow_implicit_invocation: true

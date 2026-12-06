@@ -4,7 +4,7 @@ All my agent skills in one place, packaged as plugins for Claude Code (and usabl
 
 | Plugin | What it does | Skills |
 |--------|--------------|--------|
-| [`dev-skills`](plugins/dev-skills/README.md) | Engineering workflow: ship through branches, Conventional Commits, PRs and green CI; audit and refactor code; runtime validation; dependencies; security audit; docs; UX; repository setup | 14 |
+| [`dev-skills`](plugins/dev-skills/README.md) | For any language: research skills that audit code, security and UX or propose features from web research, and execute skills that refactor, solve issues and PRs, and ship through branches, PRs and green CI | 9 |
 | [`travel-skills`](plugins/travel-skills/README.md) | Explore and plan trips with real, sourced prices; dossier as page, PDF or Markdown | 3 |
 
 ## Install
@@ -60,4 +60,4 @@ tools/sync.py                     syncs shared files into skills, builds dist/*.
 
 ## Release
 
-Bump `version` in the changed plugins' `plugin.json` files (both the `.claude-plugin/` one and the portable one, where present) and push a tag (`git tag v0.4.0 && git push --tags`). `.github/workflows/release.yml` builds the zips and attaches them to a GitHub release. Claude Code users get the update with `/plugin marketplace update`.
+Bump `version` in the changed plugins' `plugin.json` files (both the `.claude-plugin/` one and the portable one, where present) and push a tag (`git tag v1.0.0 && git push --tags`). `.github/workflows/release.yml` builds the zips and attaches them to a GitHub release. Claude Code users get the update with `/plugin marketplace update`.

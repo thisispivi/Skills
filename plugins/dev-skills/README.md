@@ -1,6 +1,6 @@
 # dev-skills
 
-Engineering workflow skills for Claude Code (and any tool that reads the Agent Skills format). Each skill asks before decisions that are yours to make: behaviour changes, deleting unclear code, new frameworks, merging someone else's code.
+Engineering skills for any language or framework. Nothing is hardcoded: each skill reads what the repo already uses and builds on it.
 
 Install:
 
@@ -11,29 +11,45 @@ Install:
 
 ChatGPT and Codex: copy the folders in `skills/` to `~/.agents/skills/` (or `.agents/skills/` in a repository), or point `~/.agents/plugins/marketplace.json` at this folder (`plugin.json` is the portable manifest).
 
-## Skills
+## Two kinds of skill
 
-| Category | Skill | Use it for |
-|----------|-------|------------|
-| Git | `git-ship` | Branch `kind/short-text` → Conventional Commit (you as only author) → PR → green CI → merge → only `main` left |
-| Git | `git-create-issues` | One issue per thing, no duplicates, then implement them |
-| Git | `git-solve-issues` | Work open issues one by one, each in its own PR |
-| Git | `git-solve-prs` | Review, fix and merge (or close) open PRs, bots included |
-| Quality | `quality-audit` | Read-only: guidelines, organization, duplication, dead code, hardcoding, reinvented code, patterns, best practices researched online |
-| Quality | `quality-refactor` | Apply the audit, preserve behaviour, write down conventions |
-| Quality | `quality-validation` | Zod (or pydantic) at trust boundaries, env config, no unsafe casts |
-| Quality | `quality-deps` | Unused/vulnerable/duplicate deps; pick new libraries with evidence |
-| Quality | `quality-guardrails` | Lint, types, boundaries, pre-commit/pre-push hooks, CI |
-| Security | `security-audit` | Read-only threat model, manual review, scanners, validated findings, report |
-| Docs | `docs-review` | Docs checked against code, rewritten for fast reading |
-| UX | `ux-overhaul` | Whole-app UX, motion system, accessibility, performance, issue by issue |
-| Repo | `repo-check` | Run the definition of done, baseline vs after |
-| Repo | `repo-claude-setup` | Claude Code plugins, project skills and cleanup for a repository |
+**Research skills** detect the stack, search the web for current best practices and the most adopted options, and change no code. They end with a sourced report, ask what to act on, and open issues that carry the decision.
 
-Skills call each other: everything that commits goes through `git-ship`, everything that verifies goes through `repo-check`. Install the whole plugin, not single skills.
+**Execute skills** don't search. They apply what an issue or report decided, using the repo's own tools, and deliver through `ship`. When a decision is missing they ask instead of choosing.
+
+| Skill | Kind | Use it for |
+|-------|------|------------|
+| `code-audit` | Research | Structure, naming, design patterns, duplication, dead code, hardcoded values, hand-rolled code, dependencies, validation, guidelines, tests, docs. Pick from 16 focus areas |
+| `security-audit` | Research | Threat model, manual review, scanners chosen for the stack, validated findings with CWE and CVSS, report |
+| `ux-audit` | Research | Every route in a real browser: UX, motion system, accessibility, interaction performance |
+| `feature-ideas` | Research | New features, ranked by value and effort, backed by similar projects and user demand |
+| `repo-setup` | Research, then apply | Agent plugins and project skills, formatter, linter, hooks, CI |
+| `code-refactor` | Execute | Behaviour-preserving changes: moves, renames, patterns, duplication, dead code, hardcoded values |
+| `solve-issues` | Execute | Turn a list into issues, then fix them one by one: bugs, features, validation, dependencies, docs, UX, security |
+| `solve-prs` | Execute | Review, fix and merge (or close) open PRs, bots included |
+| `ship` | Execute | Run the repo's checks, then branch `kind/short-text` → Conventional Commit (you as only author) → PR → green CI → merge → only `main` left |
+
+Every skill asks before decisions that are yours: behaviour changes, deleting unclear code, new or replaced libraries, conventions that contradict the repo, merging someone else's code.
 
 ## Typical runs
 
-- "Audit the code and fix it" → `quality-audit` → `quality-refactor` → `git-ship`.
-- "Create an issue for each thing and solve them" → `git-create-issues` → `git-solve-issues`.
-- "Security audit" → `security-audit`, then fixes with `quality-refactor`.
+- "Is the folder structure and naming good?" → `code-audit` (preset *Structure and naming*) → `code-refactor` → `ship`.
+- "Security audit" → `security-audit` → `solve-issues`.
+- "Polish the UI" → `ux-audit` → `solve-issues`.
+- "What should I build next?" → `feature-ideas` → `solve-issues`.
+- "Fix the open issues" / "merge the PRs" → `solve-issues` / `solve-prs`.
+
+## Code audit focus areas
+
+| Group | Areas |
+|-------|-------|
+| Structure | folder organization · module boundaries · architecture fit · file responsibility |
+| Naming | file and folder names · code identifiers · domain vocabulary · names visible outside the code |
+| Design and health | design patterns · duplication · dead code · hardcoded values |
+| Ecosystem and quality | hand-rolled code · dependencies · errors, logging, validation · guidelines, types, tests, docs |
+
+Presets: *Structure and naming*, *Cleanup*, *Full audit*, *Custom*. Or name the focus: `/dev-skills:code-audit naming`.
+
+## Layout
+
+`shared/` holds the rules every skill follows (research loop, asking, authorship, issue format, writing). `tools/sync.py` copies them into each skill's `references/`; edit the originals.

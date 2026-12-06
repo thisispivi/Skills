@@ -1,6 +1,6 @@
 # Security review checklist
 
-Adapt to the stack. Mark each area reviewed / not applicable / not reviewed (and why) in `coverage.md`.
+Language-neutral. Map each item to the stack's own APIs, using the research from step 2. Mark each area reviewed / not applicable / not reviewed (and why) in `coverage.md`.
 
 ## Authentication and sessions
 
@@ -22,27 +22,27 @@ Adapt to the stack. Mark each area reviewed / not applicable / not reviewed (and
 
 ## Injection and input handling
 
-- SQL/ORM: raw queries with string concatenation, `sequelize.query`/`literal`, `$where`, `knex.raw`, unsafe `ORDER BY`/column names from input.
+- SQL/ORM: raw queries built by string concatenation, the ORM's raw-query and raw-fragment escape hatches, unsafe `ORDER BY`/column names from input.
 - NoSQL operator injection (`{"$gt": ""}`), LDAP, XPath.
-- Command injection: `exec`, `spawn` with `shell: true`, `subprocess(..., shell=True)`, template strings into shells.
-- Template injection (server-side templates rendering user input), `eval`, `new Function`, `vm`.
+- Command injection: process execution through a shell, user input in command strings or arguments.
+- Template injection (server-side templates rendering user input), dynamic code evaluation of any kind.
 - Path traversal in uploads, downloads, static serving, archive extraction (zip slip).
 - SSRF: URLs fetched from user input, webhooks, image proxies, PDF renderers; internal IP and metadata endpoints (169.254.169.254) blocked; redirects followed safely.
-- Deserialization: `pickle`, `yaml.load`, `node-serialize`, Java/PHP object deserialization.
+- Unsafe deserialization: native object serialization formats and unsafe YAML/XML loaders fed with untrusted data.
 - XML: external entities disabled.
-- Prototype pollution: deep merge of user objects, `__proto__`/`constructor` keys.
+- Object/prototype pollution and mass merge of user objects (special keys such as `__proto__`/`constructor` in dynamic languages).
 - Regular expressions vulnerable to catastrophic backtracking on user input (ReDoS).
-- Runtime validation at boundaries (see `quality-validation`).
+- Runtime validation at every trust boundary.
 
 ## Web
 
-- XSS: `dangerouslySetInnerHTML`, `v-html`, `innerHTML`, unescaped templates, markdown rendering without sanitizing, URLs with `javascript:`.
+- XSS: the framework's raw-HTML escape hatches, direct DOM HTML writes, unescaped templates, markdown rendering without sanitizing, URLs with `javascript:`.
 - CSRF on cookie-authenticated state-changing requests.
 - CORS: no reflected origin with credentials, no `*` with credentials, explicit allowlist.
 - Open redirects in login/logout/`next` parameters.
 - Security headers: CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`/`X-Frame-Options`, HSTS (at the edge).
 - Cache: authenticated responses not cached publicly; cache keys include auth/tenant; no cache poisoning through unkeyed headers.
-- Proxy trust (`trust proxy`) set correctly so IP-based rate limits and `Secure` cookies work.
+- Proxy trust configured correctly so IP-based rate limits and `Secure` cookies work.
 
 ## Business logic
 
@@ -57,14 +57,14 @@ Adapt to the stack. Mark each area reviewed / not applicable / not reviewed (and
 - Secrets in code, configs, Docker layers, CI logs, frontend bundles, Git history.
 - Sensitive data in logs, error messages, URLs, analytics, caches, API responses (over-fetching).
 - Error handlers leaking stack traces or SQL in production.
-- Crypto: no custom crypto, no ECB, no static IVs, `crypto.randomBytes`/`secrets` for tokens (not `Math.random`), constant-time compares for secrets.
+- Crypto: no custom crypto, no ECB, no static IVs, a cryptographically secure random source for tokens (never the general-purpose random function), constant-time compares for secrets.
 - File uploads: type checked by content, size limits, stored outside web root or in object storage with safe names, no execution.
 - Personal data: retention, access scope, encryption at rest where required.
 
 ## Supply chain and CI/CD
 
 - Known vulnerable dependencies and whether the vulnerable code is reachable.
-- Install scripts (`postinstall`) of unfamiliar packages; typosquats; dependency confusion with internal package names.
+- Install-time scripts of unfamiliar packages; typosquats; dependency confusion with internal package names.
 - Lockfile committed and consistent with the manifest.
 - GitHub Actions: `permissions` least privilege, third-party actions pinned by SHA, `pull_request_target` with checkout of untrusted code, script injection via `${{ github.event.* }}` in `run:`, secrets available to forks.
 
