@@ -9,7 +9,7 @@ Read `references/outputs.md` (structure, formats) and `references/verification.m
 
 ## Pick the format
 
-- **Artifact / HTML** → `scripts/render.py --format html` (styles in `assets/style.css`).
+- **Artifact / HTML** → `scripts/render.py --format html` (styles in `assets/style.css`, country theme from `scripts/theme.py`).
 - **PDF** → build the HTML, then `python3 scripts/html_to_pdf.py index.html trip.pdf` (needs Playwright + Chromium; `pip install playwright && playwright install chromium`). No headless browser → build the Markdown and convert with the platform's PDF tool.
 - **Markdown** → `scripts/render.py --format md`. No photos, no map: cheapest in tokens. Without a code tool, write it by hand with the same sections.
 
@@ -23,6 +23,10 @@ Keep the research in one JSON file (`trip.json`, a complete illustrative example
 - `python3 scripts/render.py trip.json --format md --out trip.md`
 
 `render.py` (languages built in: en, it — add more in its `TXT` table) writes every visible string from the JSON in the trip's language, numbers in that language's format, the legend, nav, chooser (when there are several proposals), day cards, checklists, budget totals (computed, not copied) and numbered sources.
+
+## Country theme
+
+HTML and PDF take the destination's look from the `theme` block in `trip.json`: colours, fonts that fit its script, a subtle motif. How to research and fill it: `references/outputs.md`, "Country theme". Re-rendering an old `trip.json` without a theme: research and add one first. `check_trip.py` rejects a theme with invalid colours or poor contrast, and `render.py` then falls back to the neutral style.
 
 ## HTML rules
 

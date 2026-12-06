@@ -38,10 +38,10 @@ Each day: header (number, weekday + date, place and local-script name, tonight's
 
 ## 6. Build, check, deliver
 
-1. Put everything in `trip.json` (example: `assets/trip.example.json`).
+1. Put everything in `trip.json` (example: `assets/trip.example.json`), including the destination's `theme` for HTML/PDF (`references/outputs.md`, "Country theme").
 2. `python3 scripts/check_trip.py trip.json` — fix every error; fix or mention every warning.
 3. Render: `python3 scripts/render.py trip.json --format html|md --out …` (PDF: `scripts/html_to_pdf.py`), or use the trip-dossier skill. Several proposals → one output with a chooser.
-4. HTML: open it at desktop and phone width (no horizontal scroll, photos load, anchors work, dark mode legible).
+4. HTML: open it at desktop and phone width (no horizontal scroll, photos load, anchors work, theme applied and legible in light and dark mode).
 5. Re-read limited offers if hours have passed.
 
 Final reply: 2–4 lines on the result, an honest list of what could **not** be verified and why — including every price taken from a meta-search instead of the operator (`check_trip.py` lists them) — and the main sources. Offer to save new answers to the traveller profile.

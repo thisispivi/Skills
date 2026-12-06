@@ -15,6 +15,8 @@ or, on a flight option, "mark": "✅ Google Flights", "fallback": "…". The rea
 Budget totals are always computed here, never copied from the JSON.
 """
 import argparse, datetime, html, json, os, re, urllib.parse
+import sys
+import theme as TH
 
 ap = argparse.ArgumentParser(); ap.add_argument("trip"); ap.add_argument("--format", choices=["html", "md"], default="html")
 ap.add_argument("--out", required=True); ap.add_argument("--css", default=os.path.join(os.path.dirname(__file__), "..", "assets", "style.css"))
@@ -221,13 +223,19 @@ var st=fromHash();if(!st){try{st=localStorage.getItem(K)}catch(e){}}if(!st&&docu
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var x=document.getElementById(a.getAttribute('href').slice(1));var v=x&&x.closest('.variant');if(v&&v.hidden)show(v.dataset.p,false)});
 }</script>"""
 
+# country theme (optional): applied only when valid, otherwise the neutral style is kept and the reason printed
+THEME = T.get("theme") or {}; THEME_ERR = TH.problems(THEME) if THEME else []
+for x in THEME_ERR: print("theme not applied:", x, file=sys.stderr)
+THEME_CSS = TH.css(THEME) if THEME and not THEME_ERR else ""
+FONTS = ["IBM+Plex+Sans:wght@400;500;600", "IBM+Plex+Sans+Condensed:wght@500;600", "Instrument+Serif"] + (TH.font_families(THEME) if THEME_CSS else [])
+
 def render_html():
     bodies = [h_prop(p, f"p{i+1}") for i, p in enumerate(T["proposals"])]
     many = len(bodies) > 1
     head = (f'<!DOCTYPE html><html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(T["title"])}</title>'
             '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-            '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=Instrument+Serif&display=swap">'
-            f'<style>{open(A.css, encoding="utf-8").read()}</style></head><body>')
+            f'<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={"&family=".join(FONTS)}&display=swap">'
+            f'<style>{open(A.css, encoding="utf-8").read()}{THEME_CSS}</style></head><body>')
     ch = ""
     if many:
         cards = "".join(f'<article class="pick" data-p="{i+1}">' + (f'<img src="{E(PH[p["cover"]]["file"])}" alt="">' if p.get("cover") in PH else "")

@@ -1,6 +1,6 @@
 {
   "name": "travel-skills",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Find and plan trips with real, sourced prices: explore everywhere reachable from your city or plan a known destination, then get an interactive page, PDF or Markdown dossier.",
   "author": { "name": "thisispivi" },
   "homepage": "https://github.com/thisispivi/Skills",
