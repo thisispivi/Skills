@@ -1,21 +1,23 @@
 {
-  "name": "travel-skills",
+  "name": "thisispivi",
   "owner": {
     "name": "thisispivi"
   },
   "metadata": {
-    "description": "Agent skills that explore and plan trips with real, sourced prices."
+    "description": "All of thisispivi's agent skills: engineering workflow and travel planning."
   },
   "plugins": [
     {
-      "name": "travel-skills",
-      "source": "./",
-      "description": "Explore and plan trips with real, sourced prices."
-    },
-    {
       "name": "dev-skills",
       "source": "./plugins/dev-skills",
-      "description": "Ship, audit, refactor, secure and document code bases."
+      "description": "Ship, audit, refactor, secure and document code bases.",
+      "category": "development"
+    },
+    {
+      "name": "travel-skills",
+      "source": "./plugins/travel-skills",
+      "description": "Explore and plan trips with real, sourced prices.",
+      "category": "travel"
     }
   ]
 }
