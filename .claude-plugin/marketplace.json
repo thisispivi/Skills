@@ -11,6 +11,11 @@
       "name": "travel-skills",
       "source": "./",
       "description": "Explore and plan trips with real, sourced prices."
+    },
+    {
+      "name": "dev-skills",
+      "source": "./plugins/dev-skills",
+      "description": "Ship, audit, refactor, secure and document code bases."
     }
   ]
 }

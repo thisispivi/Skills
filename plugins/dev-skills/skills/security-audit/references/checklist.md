@@ -1,0 +1,84 @@
+# Security review checklist
+
+Adapt to the stack. Mark each area reviewed / not applicable / not reviewed (and why) in `coverage.md`.
+
+## Authentication and sessions
+
+- Login, signup, password reset, email change, MFA: bypasses, user enumeration, missing rate limits or lockout.
+- Password storage: argon2id / bcrypt / scrypt with sane cost; no fast hashes, no reversible encryption.
+- JWT/OIDC: signature verified with a fixed algorithm list (no `none`, no HS/RS confusion), `iss`, `aud`, `exp`, `nbf` checked, keys rotated, no secrets in the payload.
+- Refresh tokens: rotation, reuse detection, revocation on logout and password change.
+- Sessions: regenerated on login (fixation), invalidated on logout, idle and absolute timeouts, Redis/session store not exposed.
+- Cookies: `HttpOnly`, `Secure`, `SameSite`, scoped domain and path, `__Host-` prefix where possible.
+
+## Authorization
+
+- Every route, resolver, WebSocket handler, background job and internal API enforces authorization server-side.
+- Ownership checks on every object ID (IDOR/BOLA), including nested resources and bulk endpoints.
+- Role checks centralised and consistent; no client-trusted role or tenant fields.
+- Tenant isolation in every query (missing `tenantId` filter, cross-tenant joins, caches keyed without tenant).
+- Admin and debug endpoints not reachable without admin rights; not enabled in production builds.
+- Mass assignment: writable fields whitelisted (`role`, `isAdmin`, `ownerId`, `price`, `balance` never writable by users).
+
+## Injection and input handling
+
+- SQL/ORM: raw queries with string concatenation, `sequelize.query`/`literal`, `$where`, `knex.raw`, unsafe `ORDER BY`/column names from input.
+- NoSQL operator injection (`{"$gt": ""}`), LDAP, XPath.
+- Command injection: `exec`, `spawn` with `shell: true`, `subprocess(..., shell=True)`, template strings into shells.
+- Template injection (server-side templates rendering user input), `eval`, `new Function`, `vm`.
+- Path traversal in uploads, downloads, static serving, archive extraction (zip slip).
+- SSRF: URLs fetched from user input, webhooks, image proxies, PDF renderers; internal IP and metadata endpoints (169.254.169.254) blocked; redirects followed safely.
+- Deserialization: `pickle`, `yaml.load`, `node-serialize`, Java/PHP object deserialization.
+- XML: external entities disabled.
+- Prototype pollution: deep merge of user objects, `__proto__`/`constructor` keys.
+- Regular expressions vulnerable to catastrophic backtracking on user input (ReDoS).
+- Runtime validation at boundaries (see `quality-validation`).
+
+## Web
+
+- XSS: `dangerouslySetInnerHTML`, `v-html`, `innerHTML`, unescaped templates, markdown rendering without sanitizing, URLs with `javascript:`.
+- CSRF on cookie-authenticated state-changing requests.
+- CORS: no reflected origin with credentials, no `*` with credentials, explicit allowlist.
+- Open redirects in login/logout/`next` parameters.
+- Security headers: CSP, `X-Content-Type-Options`, `Referrer-Policy`, `frame-ancestors`/`X-Frame-Options`, HSTS (at the edge).
+- Cache: authenticated responses not cached publicly; cache keys include auth/tenant; no cache poisoning through unkeyed headers.
+- Proxy trust (`trust proxy`) set correctly so IP-based rate limits and `Secure` cookies work.
+
+## Business logic
+
+- Race conditions on balances, stock, coupons, votes, one-time actions (missing transactions, row locks or unique constraints).
+- Idempotency of payments and webhooks; webhook signatures verified with constant-time compare and timestamp tolerance.
+- State machine skips (paying for an order in the wrong state, reusing an expired token).
+- Client-supplied prices, totals, discounts or quantities trusted by the server; integer overflow, negative values, rounding.
+- Rate limits and quotas on expensive or abusable operations.
+
+## Data and cryptography
+
+- Secrets in code, configs, Docker layers, CI logs, frontend bundles, Git history.
+- Sensitive data in logs, error messages, URLs, analytics, caches, API responses (over-fetching).
+- Error handlers leaking stack traces or SQL in production.
+- Crypto: no custom crypto, no ECB, no static IVs, `crypto.randomBytes`/`secrets` for tokens (not `Math.random`), constant-time compares for secrets.
+- File uploads: type checked by content, size limits, stored outside web root or in object storage with safe names, no execution.
+- Personal data: retention, access scope, encryption at rest where required.
+
+## Supply chain and CI/CD
+
+- Known vulnerable dependencies and whether the vulnerable code is reachable.
+- Install scripts (`postinstall`) of unfamiliar packages; typosquats; dependency confusion with internal package names.
+- Lockfile committed and consistent with the manifest.
+- GitHub Actions: `permissions` least privilege, third-party actions pinned by SHA, `pull_request_target` with checkout of untrusted code, script injection via `${{ github.event.* }}` in `run:`, secrets available to forks.
+
+## Infrastructure
+
+- Docker: non-root user, minimal and pinned base image, no secrets in build args or layers, `.dockerignore`, read-only filesystem where possible, no `--privileged`, no extra capabilities, healthchecks.
+- Compose/Kubernetes: databases, Redis and admin UIs not published on `0.0.0.0`; Redis with auth; network segmentation; resource limits.
+- TLS termination, HTTP→HTTPS redirect, reverse proxy headers and body size limits.
+- Backups: encrypted, access restricted.
+
+## LLM, agents, MCP (if present)
+
+- Prompt injection from user content, retrieved documents, web pages and tool output reaching tool calls.
+- Tool authorization: what the model can do on behalf of whom; destructive tools behind confirmation.
+- Data exfiltration through tool calls, links or rendered markdown images.
+- Tenant isolation in retrieval indexes and conversation memory.
+- Secrets or system prompts exposed to the model or to users.
