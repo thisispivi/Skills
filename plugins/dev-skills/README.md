@@ -9,7 +9,11 @@ Install:
 /plugin install dev-skills@thisispivi
 ```
 
-ChatGPT and Codex: copy the folders in `skills/` to `~/.agents/skills/` (or `.agents/skills/` in a repository), or point `~/.agents/plugins/marketplace.json` at this folder (`plugin.json` is the portable manifest).
+Claude chat (claude.ai, desktop, Cowork): Customize → Plugins → Add → Add marketplace → `thisispivi/Skills`, then install `dev-skills`.
+
+Codex: `$skill-installer install https://github.com/thisispivi/Skills/tree/main/plugins/dev-skills/skills/<skill>` for each skill.
+
+ChatGPT and Codex, by hand: copy the folders in `skills/` to `~/.agents/skills/` (or `.agents/skills/` in a repository), or point `~/.agents/plugins/marketplace.json` at this folder (`plugin.json` is the portable manifest).
 
 ## Two kinds of skill
 

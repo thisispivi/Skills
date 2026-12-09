@@ -25,16 +25,19 @@ See an example of the data the dossier is built from: [`trip.example.json`](skil
 
 ## Install
 
+**Built mainly for Claude Code**, where the skills have a browser to confirm prices on each airline's site and run their scripts. Elsewhere they work with the limits below.
+
 ### Claude
 
 - **Claude Code**: `/plugin marketplace add thisispivi/Skills` then `/plugin install travel-skills@thisispivi`.
-- **Claude apps (claude.ai, desktop, mobile)**: download the zips from the [latest release](https://github.com/thisispivi/Skills/releases/latest) (or build them with `python3 tools/sync.py --zip`) and upload each one as a custom skill in Claude's skills settings.
+- **Claude chat (claude.ai, desktop Chat tab, Cowork)**: no zip needed. Customize → Plugins → Add → Add marketplace → Add from a repository → `thisispivi/Skills`, then install `travel-skills` from Discover. Turn on **Sync automatically** to get new versions. Pick a skill with `/` or `+`, or just ask ("plan my trip to Lisbon"). Chat has no real browser, so prices come from web search and are marked unverified. If the built-in travel planner gets picked instead, turn it off or say "use trip-plan".
+- **Without the marketplace**: download the zips from the [latest release](https://github.com/thisispivi/Skills/releases/latest) (or build them with `python3 tools/sync.py --zip`) and upload each one in Claude's skills settings (turn on code execution first). Re-upload them after each release.
 
 ### ChatGPT and Codex
 
-- **Codex CLI / IDE**: copy the folders in `skills/` to `~/.agents/skills/` (or to `.agents/skills/` in a repository).
+- **Codex CLI / IDE**: no zip needed. Ask Codex `$skill-installer install https://github.com/thisispivi/Skills/tree/main/plugins/travel-skills/skills/trip-plan` (same for `trip-explore` and `trip-dossier`), then restart Codex. Or copy the folders in `skills/` to `~/.agents/skills/` (or to `.agents/skills/` in a repository).
 - **ChatGPT desktop app (personal plugin)**: copy this folder (`plugins/travel-skills`) somewhere, add an entry pointing to it in `~/.agents/plugins/marketplace.json`, restart the app. Its `plugin.json` is the plugin manifest; skills are discovered from `skills/`.
-- **ChatGPT on web and mobile**: skills there come from plugins in the plugin directory; this plugin will be submitted once it's stable.
+- **ChatGPT web and mobile**: Plugins → Skills → Add → Upload from your computer, one zip per skill from the [latest release](https://github.com/thisispivi/Skills/releases/latest). Personal skills don't sync between desktop and web. One-click install will come once the plugin is in ChatGPT's plugin directory.
 
 ### What the skills need from the platform
 
