@@ -2,6 +2,8 @@
 
 All my agent skills in one place, packaged as plugins for Claude Code (and usable in claude.ai, ChatGPT and Codex through the open [Agent Skills](https://agentskills.io) format).
 
+**Built mainly for Claude Code.** There the skills have a real browser and run their scripts. In Claude chat, ChatGPT and Codex they work with limits (see [Install](#install)).
+
 | Plugin | What it does | Skills |
 |--------|--------------|--------|
 | [`dev-skills`](plugins/dev-skills/README.md) | For any language: research skills that audit code, security and UX or propose features from web research, and execute skills that refactor, solve issues and PRs, and ship through branches, PRs and green CI | 9 |
@@ -32,13 +34,21 @@ To have a project offer these plugins to everyone who opens it, add to its `.cla
 }
 ```
 
-### Claude apps (claude.ai, desktop, mobile)
+### Claude chat (claude.ai, desktop Chat tab, Cowork)
 
-Download the skill zips from the [latest release](https://github.com/thisispivi/Skills/releases/latest) and upload each one as a custom skill in Claude's skills settings.
+No zip needed: Customize → Plugins → Add → Add marketplace → Add from a repository → `thisispivi/Skills`, then install the plugins from Discover. Turn on **Sync automatically** to get new versions. The skills work in web chat, the desktop Chat tab and Cowork; pick one with `/` or `+`, or just ask ("plan my trip to Lisbon").
 
-### ChatGPT and Codex
+Chat has no real browser, so the travel skills can't confirm prices on airline sites and use web-search prices marked as unverified. Hooks and sub-agents don't run in chat.
 
-See each plugin's README.
+Without the marketplace: download the skill zips from the [latest release](https://github.com/thisispivi/Skills/releases/latest) and upload each one in Claude's skills settings (turn on code execution first). Re-upload them after each release.
+
+### Codex
+
+No zip needed: ask Codex `$skill-installer install https://github.com/thisispivi/Skills/tree/main/plugins/<plugin>/skills/<skill>` for each skill, then restart Codex.
+
+### ChatGPT
+
+Plugins → Skills → Add → Upload from your computer, one zip per skill from the [latest release](https://github.com/thisispivi/Skills/releases/latest). For the desktop app's personal plugins, see each plugin's README.
 
 ## Layout
 
