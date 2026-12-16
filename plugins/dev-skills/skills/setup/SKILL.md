@@ -52,6 +52,8 @@ Show the full proposed config and the diff against the current effective one (`c
 - shared → `.dev-skills/config.json`, validated (`config validate`); commit it through a small PR on a `chore/<issue>-dev-skills-config` branch linked to a setup issue (recommended), or leave it uncommitted for review;
 - local → `<git-common-dir>/dev-skills/config.local.json`.
 
+Also offer (recommended) one routing line in the repo's agent instructions, in the same PR: "Route requested code changes through `/dev-skills:plan`, or `/dev-skills:solver` when an issue exists, before editing code." Without it, a plain "add X" request is often implemented directly instead of planned.
+
 Re-running setup with nothing new changes nothing.
 
 ## 5. Baseline tooling (as issues)

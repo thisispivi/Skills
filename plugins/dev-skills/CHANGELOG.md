@@ -17,6 +17,8 @@
 - Resumable solver runs; merge gate with head-SHA matching and default-branch verification per merge.
 - `code-audit` gains performance, reliability, test-depth and API-contract areas (20 total).
 - `scripts/devskills.py` config and run-state helper with tests.
+- Routing evals in `evals/` for `claude plugin eval`.
+- `setup` offers a routing line for the repo's agent instructions so plain change requests go through `plan`.
 
 ### Fixed
 

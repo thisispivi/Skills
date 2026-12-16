@@ -115,4 +115,4 @@ Behaviour changes: merges happen in batches after one approval (configurable) in
 
 ## Layout
 
-`shared/` holds the procedures several skills use and `scripts/devskills.py` the config/state helper; `tools/sync.py` copies into each skill only the files it names. Edit the originals. Tests: `python -m unittest discover plugins/dev-skills/tests`. Design notes: [docs/dev-skills-v2-design.md](../../docs/dev-skills-v2-design.md).
+`shared/` holds the procedures several skills use and `scripts/devskills.py` the config/state helper; `tools/sync.py` copies into each skill only the files it names. Edit the originals. Tests: `python -m unittest discover plugins/dev-skills/tests`. Routing evals (spend tokens; `plan-not-solver` runs its own scaffold script): `claude plugin eval plugins/dev-skills --runs 1 --ablation none --scaffold --no-publish`. Design notes: [docs/dev-skills-v2-design.md](../../docs/dev-skills-v2-design.md).
