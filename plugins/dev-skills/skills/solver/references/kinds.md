@@ -21,6 +21,8 @@
 
 **Security**: fix the root cause, add the regression test, never put exploit details in a public PR for a privately reported finding (reference the advisory ID only).
 
-**UI**: fix the shared component, not each usage. Verify in a real browser at the config's `ui_viewports`, keyboard only, with reduced motion when `reduced_motion_check` is on: screenshots inspected, console and network clean, no overflow, overlap or clipped text. No browser → say the UI is unverified; never claim a visual check from source.
+**UI**: fix the shared component, not each usage. Start the app with config `runtime` (`start`, then wait for `ready` at `url`; discover it if `runtime` is null) and verify in a real browser at the config's `ui_viewports`, keyboard only, with reduced motion when `reduced_motion_check` is on: screenshots inspected, console and network clean, no overflow, overlap or clipped text. No browser → say the UI is unverified; never claim a visual check from source.
+
+**Runtime-affecting changes** (Dockerfile, compose, start scripts, ports, health route, deploy config): verify the app still starts and passes `ready` with the config `runtime`, and update `runtime` in `.dev-skills/config.json` in the same PR if it changed.
 
 **Tests and tooling (`type:test`, `type:chore`, `area:ci`)**: never weaken an existing rule to get green; a stricter rule with many existing violations follows the issue's decision (fix now, or warn + follow-up issue).

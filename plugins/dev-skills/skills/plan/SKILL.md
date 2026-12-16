@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Start here before writing code for any requested change in an existing project - add or build a feature, change behaviour, fix a bug properly, refactor, upgrade a dependency. Reads the code and config, researches the specific feature or problem at the installed versions, compares options including keeping the current approach, asks the material questions once, then drafts GitHub issues with decision, scope, acceptance criteria and dependencies, creates them on approval and hands them to solver. Lightweight path for tiny fixes. Changes no code. Use for "add X", "implement Y", "make Z work like W", "plan this feature", "fix this bug properly", "how should we implement…". Not for a brand-new product or repository (use project-creator), broad audits (use the audit skills) or an existing issue number (use solver).
+description: Start here before writing code for any requested change in an existing project - add or build a feature, change behaviour, fix a bug properly, refactor, upgrade a dependency. Reads the code and config, researches the specific feature or problem at the installed versions, compares options including keeping the current approach, asks the material questions once, then drafts GitHub issues with decision, scope, acceptance criteria and dependencies, creates them on approval and hands them to solver. Lightweight path for tiny fixes. Changes no code. Use for "add X", "implement Y", "make Z work like W", "plan this feature", "fix this bug properly", "how should we implement…". Not for a brand-new product or a rebuild of the whole project (use project-creator), broad audits (use the audit skills) or an existing issue number (use solver).
 argument-hint: "<what you want changed>"
 ---
 
@@ -16,7 +16,7 @@ Request: `$ARGUMENTS`
 
 - **Tiny** (typo, one-line obvious fix, no behaviour or API decision): skip research, draft one issue with outcome, change, acceptance criterion and verification; ask "create issue and solve it now?" in one question.
 - **Normal**: continue below.
-- **Actually a new product or app** → `project-creator`. **Actually "what's wrong with the code"** → the matching audit.
+- **Actually a new product or app, or a rebuild of the whole project** → `project-creator`. **Actually "what's wrong with the code"** → the matching audit.
 
 ## 2. Understand
 

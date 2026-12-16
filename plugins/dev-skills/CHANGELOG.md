@@ -18,6 +18,10 @@
 - `code-audit` gains performance, reliability, test-depth and API-contract areas (20 total).
 - `scripts/devskills.py` config and run-state helper with tests.
 - Routing evals in `evals/` for `claude plugin eval`.
+- `project-creator` overhaul mode: rebuild an existing project from its current code, with a researched migration strategy (improve in place, incremental replacement, or rewrite and cut over).
+- `runtime` config key (local start command, URL, readiness check, deploy target), asked once by `setup` and used by `solver`, `pen-test`, `ux-audit` and `repo-audit`.
+- `security-audit` scanner candidates per category (Gitleaks, Semgrep or CodeQL, OSV-Scanner, Trivy, Checkov; ZAP through `pen-test`), checked against the stack each run and asked before installing.
+- OWASP coverage table (Top 10, API Top 10, LLM Top 10) in security-audit and pen-test reports; the current editions are looked up on owasp.org every run.
 - `setup` offers a routing line for the repo's agent instructions so plain change requests go through `plan`.
 
 ### Fixed

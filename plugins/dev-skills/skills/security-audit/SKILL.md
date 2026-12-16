@@ -1,12 +1,12 @@
 ---
 name: security-audit
-description: Read-only source, configuration and supply-chain security assessment of any repository - maps assets, trust boundaries, entry points and roles, builds a STRIDE threat model against OWASP ASVS and API guidance, researches advisories and scanners for the installed stack, runs secret (including Git history), static, dependency, container, IaC and CI scanners locally, reviews authentication, authorization, tenant isolation, injection, web, business logic, data, crypto, CI/CD and AI/agent boundaries, and validates every finding with status, CWE and CVSS when evidence allows. Writes a private redacted report and proposes private advisories or redacted issues for solver. Fixes nothing, never prints secrets. Use for "security audit", "find vulnerabilities", "threat model", "check for secrets", "is this dependency vulnerable". Not for testing a running app - that is the explicit-only /dev-skills:pen-test command, which the user must type with the local origin.
+description: Read-only source, configuration and supply-chain security assessment of any repository - looks up the current OWASP Top 10, API Top 10 and LLM Top 10 every run, maps assets, trust boundaries, entry points and roles into a STRIDE threat model, researches advisories and scanners for the installed stack (candidates Gitleaks, Semgrep or CodeQL, OSV-Scanner, Trivy, Checkov; asks before installing), runs them locally, reviews authentication, authorization, tenant isolation, injection, web, business logic, data, crypto, CI/CD and AI/agent boundaries, and validates every finding with status, CWE and CVSS when evidence allows. Private redacted report with an OWASP coverage table; proposes private advisories or redacted issues for solver. Fixes nothing, never prints secrets. Use for "security audit", "find vulnerabilities", "threat model", "check for secrets", "is this dependency vulnerable". Not for testing a running app - that is the explicit-only /dev-skills:pen-test command, which the user must type.
 argument-hint: "[area or path]"
 ---
 
 # Security audit (read-only)
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md). Report format: [references/report.md](references/report.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md). Report format: [references/report.md](references/report.md). Scanner candidates: [references/tools.md](references/tools.md). OWASP lookup and coverage table: [references/owasp.md](references/owasp.md).
 
 **Reads** code, config, Git history (for secrets), platform alerts, the web. **Runs** local read-only scanners. **Changes** nothing. **Creates** advisories or issues only after approval. **Next** `/dev-skills:solver issues <numbers>`, then `/dev-skills:pen-test` to confirm fixes dynamically if there's a runnable app.
 
@@ -28,7 +28,9 @@ Reports default to `<git-common-dir>/dev-skills/reports/security-<timestamp>/` (
 
 ## 2. Research
 
-research.md for the installed frameworks and versions: official security guidance and pitfalls, advisories for exact versions, the applicable OWASP ASVS level and Top 10/API Top 10 categories (current editions), the maintained scanners per category and rule sets for this stack.
+**OWASP first, every run, before any review or scan.** Look up on owasp.org and genai.owasp.org which edition of each list is current today: Top 10, API Security Top 10, Top 10 for LLM Applications, and ASVS. Follow owasp.md: record each edition, its URL and the date checked, and build the coverage table from those editions.
+
+Then research.md for the installed frameworks and versions: official security guidance and pitfalls, advisories for exact versions, the applicable ASVS level, and the scanners per category (tools.md candidates, checked against this stack and their current releases and advisories).
 
 ## 3. Threat model
 
@@ -36,7 +38,7 @@ STRIDE over the map: assets, attackers (anonymous, user, other tenant, admin, co
 
 ## 4. Scanners
 
-One tool per category, preferring what the repo or platform already runs. Local runs; record version, source, exact command, duration, result count; SARIF/JSON when available.
+One tool per category, preferring what the repo or platform already runs, otherwise from tools.md after checking it fits; ask once before installing. Local runs; record version, source, exact command, duration, result count; SARIF/JSON when available.
 
 | Category | Must cover |
 |----------|------------|
@@ -57,4 +59,4 @@ A secret in history: file, commit and type only; recommend rotation; don't rewri
 
 ## 6. Report and handoff
 
-Files per report.md, redacted. Summary: counts by severity and status, top fixes, coverage limits. Finding IDs `SA-<area>-<slug>`. Then audit.md's handoff with the security channel from issues.md §6 (private advisory recommended for a public repo). Final `git status` unchanged. Never claim the software is secure.
+Files per report.md, redacted, including the OWASP coverage table. Summary: counts by severity and status, top fixes, OWASP categories not reviewed, coverage limits. Finding IDs `SA-<area>-<slug>`. Then audit.md's handoff with the security channel from issues.md §6 (private advisory recommended for a public repo). Final `git status` unchanged. Never claim the software is secure.

@@ -46,8 +46,11 @@ Project conventions stay in `AGENTS.md`/`CLAUDE.md`/`CONTRIBUTING.md`; the confi
 | `releases` | `off` · `ask` | `off` |
 | `optional_skills` | object: `ponytail`, `taste` → `true`/`false` | both `false` |
 | `labels` | object mapping a taxonomy label (`type:bug`) to an existing repo label (`bug`) | `{}` |
+| `runtime` | `null` (not set: discover each run), or an object: `dev` (`native` · `docker` · `compose`), `start` (command that starts the app locally), `url` (local URL only: `localhost`, `127.0.0.1`, `[::1]`, `*.localhost`), `ready` (health path such as `/healthz`, or a command), `deploy` (`none` · `static` · `paas` · `serverless` · `containers` · `vm` · `other`) | `null` |
 
 Unknown keys or values are errors: report the key path and the allowed values, never guess.
+
+`runtime` is a hint, not an authorisation: skills still check that the start command exists in the repo, never put secrets in it, and `pen-test` still needs its own approved scope for every run. If the saved command fails, say so and fall back to discovery instead of editing the config silently.
 
 ## Helper
 

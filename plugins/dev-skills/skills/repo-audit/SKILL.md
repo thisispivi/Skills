@@ -16,7 +16,7 @@ Arguments: `$ARGUMENTS`
 
 1. Scope: all areas, or those named. Detect what the product is (library, app, service, CLI) so only relevant areas apply.
 2. Inventory via audit.md, plus: `gh repo view --json` (visibility, merge settings, auto-delete, security features), rulesets and branch protection, workflows and their triggers and permissions, last 20 base-branch runs (duration, failure rate, flaky reruns), open PR age, stale branches, releases and tags, Dependabot/Renovate config. Note which data the token or plan can't read.
-3. Fresh clone into a scratch folder; follow the README exactly; record where it breaks. Ask first if it would install toolchains.
+3. Fresh clone into a scratch folder; follow the README exactly; record where it breaks. Ask first if it would install toolchains. When config `runtime` is set, check that README, start scripts and deploy files agree with it and that the app reaches `ready`; for `runtime.deploy`, review the matching deployment, health-check and rollback setup in the checklist.
 4. Research current guidance for the platform and stack (GitHub Actions security hardening, the package manager's lockfile and CI install modes, Scorecard checks, SLSA levels relevant to this project's distribution).
 5. Go through the checklist. DORA-style delivery metrics (deploy frequency, lead time, change failure rate, recovery time) only if the repo has the data to measure them; never score individuals.
 6. Report per audit.md: gaps ordered by risk and effort, each with cost/maintenance implications and plan or permission limits. Finding IDs `RA-<area>-<slug>`. Changes that need repository settings become issues whose acceptance criteria include owner-performed steps.

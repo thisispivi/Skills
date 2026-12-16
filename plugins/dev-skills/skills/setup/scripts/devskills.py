@@ -42,6 +42,7 @@ DEFAULTS = {
     "releases": "off",
     "optional_skills": {"ponytail": False, "taste": False},
     "labels": {},
+    "runtime": None,
 }
 
 CHOICES = {
@@ -60,6 +61,10 @@ CHOICES = {
 RANGES = {"batch_size": (1, 10), "retries": (0, 5)}
 OPTIONAL_SKILLS = {"ponytail", "taste"}
 BRANCH_FIELDS = {"type", "issue", "slug"}
+RUNTIME_DEV = ["native", "docker", "compose"]
+RUNTIME_DEPLOY = ["none", "static", "paas", "serverless", "containers", "vm", "other"]
+RUNTIME_KEYS = {"dev", "start", "url", "ready", "deploy"}
+LOCAL_URL = re.compile(r"^https?://(localhost|127\.0\.0\.1|\[::1\]|[a-z0-9-]+\.localhost)(:\d{1,5})?(/\S*)?$")
 VIEWPORT = re.compile(r"^[1-9]\d{1,4}x[1-9]\d{1,4}$")
 BRANCH_NAME = re.compile(r"^(?!/)(?!.*//)(?!.*\.\.)[A-Za-z0-9._/-]+(?<!/)$")
 
@@ -139,11 +144,33 @@ def _check_value(key, value):
         problems = ["optional_skills.%s: unknown skill; allowed: %s" % (k, ", ".join(sorted(OPTIONAL_SKILLS))) for k in value if k not in OPTIONAL_SKILLS]
         problems += ["optional_skills.%s: must be true or false" % k for k, v in value.items() if k in OPTIONAL_SKILLS and not isinstance(v, bool)]
         return problems
+    if key == "runtime":
+        return _check_runtime(value)
     if key == "labels":
         if not isinstance(value, dict) or not all(isinstance(k, str) and isinstance(v, str) and v for k, v in value.items()):
             return ["labels: must map taxonomy labels to existing label names (strings)"]
         return []
     return []
+
+
+def _check_runtime(value):
+    """Return the problems with the runtime object; null means not configured."""
+    if value is None:
+        return []
+    if not isinstance(value, dict):
+        return ["runtime: must be null or an object with dev, start, url, ready, deploy"]
+    problems = ["runtime.%s: unknown key; allowed: %s" % (k, ", ".join(sorted(RUNTIME_KEYS))) for k in value if k not in RUNTIME_KEYS]
+    if value.get("dev") not in RUNTIME_DEV:
+        problems.append("runtime.dev: required, one of %s" % ", ".join(RUNTIME_DEV))
+    if value.get("deploy") not in RUNTIME_DEPLOY:
+        problems.append("runtime.deploy: required, one of %s" % ", ".join(RUNTIME_DEPLOY))
+    for key in ("start", "ready"):
+        if key in value and value[key] is not None and not (isinstance(value[key], str) and value[key].strip()):
+            problems.append("runtime.%s: must be a non-empty command or path, or null" % key)
+    url = value.get("url")
+    if url is not None and not (isinstance(url, str) and LOCAL_URL.match(url)):
+        problems.append("runtime.url: must be a local URL (localhost, 127.0.0.1, [::1] or *.localhost), or null")
+    return problems
 
 
 def parse_set(pairs):

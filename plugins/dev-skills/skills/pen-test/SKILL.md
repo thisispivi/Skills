@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Local pen test (dynamic, authorized)
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Scope and tests: [references/scope.md](references/scope.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Scope and tests: [references/scope.md](references/scope.md). OWASP lookup and coverage table: [references/owasp.md](references/owasp.md).
 
 **Reads** the code and the local target's responses. **Sends** requests only to the approved local origin. **Changes** only disposable test data inside the approved target. **Creates** issues only after approval.
 
@@ -22,11 +22,11 @@ Target: `$ARGUMENTS`
 
 ## 1. Scope (every run)
 
-Fill the scope record in scope.md and get an explicit "yes" to it. Confirm ownership and isolation: the app runs from this repo, binds to loopback or the isolated network, uses a disposable database, and outbound calls to third parties are disabled, mocked or blocked. If no runnable target exists, propose a local fixture (compose file or test server) as an issue and stop.
+Fill the scope record in scope.md and get an explicit "yes" to it. Pre-fill the origin, start command and readiness check from config `runtime` when set (its `url` is already restricted to local hosts); the owner still confirms every field. Confirm ownership and isolation: the app runs from this repo, binds to loopback or the isolated network, uses a disposable database, and outbound calls to third parties are disabled, mocked or blocked. If no runnable target exists, propose a local fixture (compose file or test server) as an issue and stop.
 
 ## 2. Plan the tests
 
-Read the threat model or a recent `security-audit` report if one exists. Map the applicable OWASP WSTG tests and ASVS requirements (current editions, research.md) to the app's routes and roles. Pick maintained tools that fit (for example ZAP baseline for passive web checks, the project's own HTTP test client for negative tests); record versions. Prefer the repo's test framework so checks can become regression tests.
+Read the threat model or a recent `security-audit` report if one exists. **Every run**, look up the current OWASP WSTG and ASVS editions and the current Top 10, API Top 10 and LLM Top 10 on owasp.org and genai.owasp.org (edition, URL, date checked) before choosing tests; map them to the app's routes and roles. No web access → say which editions are unverified. Pick maintained tools that fit (for example ZAP baseline for passive web checks, the project's own HTTP test client for negative tests); record versions. Prefer the repo's test framework so checks can become regression tests.
 
 ## 3. Run, in order
 
@@ -39,4 +39,4 @@ Log every request class, tool and command. Reset the data afterwards per the pla
 
 ## 4. Report and handoff
 
-Report (audit.md location rules; never committed by default): approved scope, environment, tool versions, commands, test cases with pass / fail / unverified, evidence redacted, false positives, cleanup done, what passive vs active vs manual coverage means and what a local test can't show. Finding IDs `PT-<area>-<slug>`. Fixes become issues (security channel per issues.md §6) with a regression test that proves the protection. Re-test fixed items with the same scope and fixtures.
+Report (audit.md location rules; never committed by default): the OWASP coverage table from owasp.md (editions looked up this run; "reviewed" means tested dynamically here, otherwise not applicable or not reviewed), approved scope, environment, tool versions, commands, test cases with pass / fail / unverified, evidence redacted, false positives, cleanup done, what passive vs active vs manual coverage means and what a local test can't show. Finding IDs `PT-<area>-<slug>`. Fixes become issues (security channel per issues.md §6) with a regression test that proves the protection. Re-test fixed items with the same scope and fixtures.

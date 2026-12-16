@@ -8,7 +8,7 @@ Never put secret values, tokens, passwords, keys or personal data in any report 
 - Counts: severity × status (Confirmed / Likely / Potential).
 - Top risks and the most dangerous attack paths.
 - Three to five priority actions.
-- What was not covered.
+- What was not covered, including OWASP categories not reviewed and whether the OWASP editions were verified today.
 
 ## findings.md
 
@@ -21,7 +21,7 @@ One block per finding, ordered by severity then confidence:
 |-------|-------|
 | Severity | High |
 | Status | Confirmed / Likely / Potential / False positive / Not verified |
-| CWE / OWASP | CWE-639 / A01:2021 Broken Access Control |
+| CWE / OWASP | CWE-639 / A01:2025 Broken Access Control (edition looked up this run) |
 | CVSS 4.0 | 8.7 — CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N |
 | Location | `src/orders/orders.controller.ts:42` |
 | Endpoint | `GET /api/orders/:id` |
@@ -41,6 +41,10 @@ One block per finding, ordered by severity then confidence:
 ```
 
 False positives go in a short section at the end with the reason, so nobody re-reports them.
+
+## owasp-coverage.md
+
+The edition line and coverage table from owasp.md: every category of the Top 10, API Top 10 and LLM Top 10 editions looked up this run, each reviewed / not applicable / not reviewed with how or why, linked to finding IDs. The executive summary lists the categories not reviewed.
 
 ## threat-model.md
 

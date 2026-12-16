@@ -47,6 +47,29 @@ class ValidateTest(unittest.TestCase):
         self.assertTrue(devskills.validate({"version": 1, "base_branch": "../main"}))
 
 
+class RuntimeTest(unittest.TestCase):
+    def check(self, runtime):
+        return devskills.validate({"version": 1, "runtime": runtime})
+
+    def test_valid_runtime(self):
+        self.assertEqual(self.check(None), [])
+        self.assertEqual(self.check({"dev": "compose", "start": "docker compose up -d", "url": "http://127.0.0.1:3000",
+                                     "ready": "/healthz", "deploy": "paas"}), [])
+        self.assertEqual(self.check({"dev": "native", "deploy": "none", "url": None}), [])
+
+    def test_url_must_be_local(self):
+        self.assertIn("runtime.url", self.check({"dev": "native", "deploy": "vm", "url": "https://example.com"})[0])
+        self.assertTrue(self.check({"dev": "native", "deploy": "vm", "url": "http://localhost.evil.com"}))
+        self.assertEqual(self.check({"dev": "native", "deploy": "vm", "url": "http://app.localhost:8080/"}), [])
+
+    def test_required_and_unknown_fields(self):
+        text = "\n".join(self.check({"start": "", "port": 3000}))
+        self.assertIn("runtime.port: unknown key", text)
+        self.assertIn("runtime.dev: required", text)
+        self.assertIn("runtime.deploy: required", text)
+        self.assertIn("runtime.start: must be", text)
+
+
 class EffectiveTest(unittest.TestCase):
     def test_precedence_shared_local_run(self):
         config, sources = devskills.effective([

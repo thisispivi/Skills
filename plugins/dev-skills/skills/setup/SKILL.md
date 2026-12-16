@@ -28,6 +28,7 @@ Arguments: `$ARGUMENTS`
 | Policy | rulesets, branch protection, required checks/reviews, merge queue, allowed merge methods, auto-delete branches, issue types, labels, CODEOWNERS |
 | CI | workflows, triggers (`pull_request`, `merge_group`, `push` on base), latest base runs |
 | Stack | runtimes and versions, package manager and lockfiles, monorepo layout, scripts, test/lint/type/format tools, hooks |
+| Runtime | how the app starts locally (dev scripts, `Dockerfile`, compose files, Procfile), its local URL and health route, deploy hints (platform config files, IaC, deploy workflows) |
 | Rules | `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, existing `.dev-skills/` |
 | Agent | enabled plugins and skills at user and project scope (`~/.claude/settings.json`, `.claude/settings.json`, `.claude/skills/`), host capabilities: shell, browser, web, subagents |
 
@@ -40,6 +41,8 @@ Report missing capabilities plainly ("no `gh` auth: issues, PRs and CI gate unav
 ## 2. Recommend a profile
 
 Start from config.md defaults, adjusted by what was found: no CI → `no_ci: pr-only` and a CI-setup issue; required reviews → `merge_approval` can't skip them; squash disabled → the allowed method; existing branch convention → `branch_pattern` matching it; existing labels → `labels` mapping; UI present → `ui_viewports` for the real breakpoints; solo repo vs team.
+
+Runtime: ask **one** question, pre-filled from what was found: "The app runs locally with `<dev>` via `<start>` at `<url>` (ready when `<ready>`), and deploys to `<deploy>`. Correct?" Options: confirm, edit, or "not an app" (library or CLI → `runtime: null`). Start the app once to prove `start`, `url` and `ready` work, if the owner agrees; stop it afterwards.
 
 ## 3. Optional skills
 

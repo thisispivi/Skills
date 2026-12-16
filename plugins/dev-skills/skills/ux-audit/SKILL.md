@@ -21,7 +21,7 @@ Arguments: `$ARGUMENTS`
 
 ## 1. Stack and baseline
 
-research.md §1 for the UI: framework, router, component library, styling and tokens, state, animation tools, test tools, design-system docs, the approved design direction if `docs/` has one. Start the app with the project's dev command and fixture data (never real data or production APIs). Baseline: accessibility scan and lab performance (LCP, INP proxy via interaction traces, CLS, long tasks) on key routes; save numbers with route, viewport and build mode.
+research.md §1 for the UI: framework, router, component library, styling and tokens, state, animation tools, test tools, design-system docs, the approved design direction if `docs/` has one. Start the app with config `runtime` (`start`, wait for `ready` at `url`) or, when it's null, the project's dev command, with fixture data (never real data or production APIs). Baseline: accessibility scan and lab performance (LCP, INP proxy via interaction traces, CLS, long tasks) on key routes; save numbers with route, viewport and build mode.
 
 ## 2. Research
 

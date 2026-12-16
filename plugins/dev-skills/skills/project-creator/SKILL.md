@@ -1,18 +1,22 @@
 ---
 name: project-creator
-description: Design a new product, repository or deliberately new application module from an idea - product discovery (problem, users, workflows, MVP and non-goals, platform, data, integrations, hosting, scale, budget, accessibility, privacy, auth, localization), sourced research and option comparisons for language, framework, architecture, storage, API contracts, auth, UI, validation, i18n, testing, tooling and hosting at current stable versions, a concrete folder tree and naming conventions, 2-3 researched visual directions and a design system for graphical products, threat model, budgets, ADRs for key decisions, and a dependency-ordered bootstrap backlog whose first milestone is a working minimal product. Creates issues on approval and can hand off to solver. Use for "start a new project", "I have an idea for an app", "bootstrap a repo", "what stack should I use for X". Not for changing an existing project (use plan).
+description: Design a new product, repository or module from an idea, or an approved overhaul of an existing project (its current code as the spec, plus a researched migration path - improve in place, replace pieces gradually, or rewrite and cut over). Covers product discovery (users, workflows, MVP, non-goals, platform, data, hosting, budget, auth, privacy, accessibility, localization), sourced option comparisons for language, framework, architecture, storage, contracts, auth, UI, testing, tooling and hosting at current stable versions, a folder tree and naming conventions, 2-3 researched visual directions and a design system for graphical products, threat model, budgets, ADRs, and a dependency-ordered backlog whose first milestone is a working minimal product. Creates issues on approval and hands off to solver. Use for "start a new project", "I have an idea for an app", "rebuild this repo in X", "migrate off Y", "what stack should I use". Not for a focused change to an existing project (use plan).
 argument-hint: "<product idea>"
 ---
 
 # Project creator
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Guides: [references/product.md](references/product.md), [references/stack.md](references/stack.md), [references/design.md](references/design.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Guides: [references/product.md](references/product.md), [references/stack.md](references/stack.md), [references/design.md](references/design.md), [references/overhaul.md](references/overhaul.md).
 
 **Reads** the idea, any inspiration repos the owner names, the web. **Writes** short design docs only after approval (in the new repo's `docs/`). **Creates** issues after approval. **Never** scaffolds, installs dependencies, provisions cloud resources or creates accounts before the backlog is approved. **Next** `/dev-skills:setup` (if the repo is new), then `/dev-skills:solver issues <numbers>`.
 
 Idea: `$ARGUMENTS`
 
-Existing project with no explicit "new module/app" scope → stop and suggest `plan`.
+## Mode
+
+- **New**: no repository yet, or an explicitly new app or module → steps 1–6.
+- **Overhaul**: the owner asks to rebuild, re-platform or rewrite an existing project → [references/overhaul.md](references/overhaul.md) replaces step 1 (the current code is the input), then steps 2–6 with the chosen migration strategy. Confirm the scope in one question first: whole repo or which parts.
+- A focused change to an existing project → suggest `plan` instead.
 
 ## 1. Discover
 
