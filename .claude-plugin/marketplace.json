@@ -10,7 +10,7 @@
     {
       "name": "dev-skills",
       "source": "./plugins/dev-skills",
-      "description": "Audit code, security and UX, propose features, refactor, solve issues and PRs, and ship - for any language.",
+      "description": "Configure a repo once, research and plan changes as approved issues, then ship them as separate PRs through green checks - any language.",
       "category": "development"
     },
     {

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dev-skills",
-  "version": "1.0.0",
-  "description": "Engineering skills for any language: research skills that audit code, security and UX or propose features by searching the web for current best practices, and execute skills that refactor, solve issues and PRs, and ship through branches, Conventional Commits, PRs and green CI.",
+  "version": "2.0.0",
+  "description": "Research, plan and ship software in any language: setup saves repository preferences, research skills (plan, project-creator, code, security, UX and repo audits, local pen-test, feature ideas) turn sourced findings into approved GitHub issues, and one solver implements them as separate PRs merged in safe batches through real green checks.",
   "author": {
     "name": "thisispivi"
   },
@@ -11,12 +11,15 @@
   "license": "MIT",
   "keywords": [
     "git",
+    "github",
+    "issues",
+    "pull-requests",
+    "ci",
     "code-quality",
-    "refactoring",
     "security",
     "ux",
-    "naming",
+    "accessibility",
     "architecture",
-    "features"
+    "refactoring"
   ]
 }

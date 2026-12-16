@@ -1,0 +1,70 @@
+# Repository configuration
+
+`setup` writes it; every other skill reads it. Read-only skills never create it: if it's missing they use the defaults below and say "no saved config, using defaults; run `/dev-skills:setup` to save yours".
+
+## Files
+
+| File | Holds | In Git |
+|------|-------|--------|
+| `.dev-skills/config.json` | Shared, non-secret preferences, approved by the owner | Yes, committed through an issue/PR |
+| `<git-common-dir>/dev-skills/config.local.json` | Personal overrides for this clone | Never (lives inside `.git`) |
+| `<git-common-dir>/dev-skills/runs/<run-id>.json` | Solver run state for `resume` and `status` | Never |
+| `<git-common-dir>/dev-skills/reports/` | Audit reports when the owner wants them inside the clone | Never |
+
+`<git-common-dir>` is `git rev-parse --git-common-dir` (shared by all worktrees). No credentials, tokens, raw scanner output with secrets or personal data in any of these.
+
+Project conventions stay in `AGENTS.md`/`CLAUDE.md`/`CONTRIBUTING.md`; the config never copies them.
+
+## Precedence
+
+1. Platform and repository policy always constrain: permissions, rulesets, branch protection, required checks and reviews, CODEOWNERS, plan limits. Config can't loosen them.
+2. Explicit options the owner gives in this run ("pr-only this time", "batch of 2").
+3. `config.local.json`.
+4. `.dev-skills/config.json`.
+5. Built-in defaults.
+
+## Keys
+
+| Key | Values | Default |
+|-----|--------|---------|
+| `version` | `1` | `1` |
+| `base_branch` | branch name, or `null` = detect the default branch | `null` |
+| `integration` | `batch` · `per-issue` · `pr-only` | `batch` |
+| `batch_size` | 1–10 independent ready items | `4` |
+| `merge_method` | `squash` · `merge` · `rebase` (must be allowed by the repo) | `squash` |
+| `merge_approval` | `per-batch` (ask once) · `per-pr` · `auto` (merge eligible owner PRs without asking; required reviews still apply) | `per-batch` |
+| `branch_cleanup` | `merged-own` (delete branches the run created, after merge and green default branch) · `keep` | `merged-own` |
+| `branch_pattern` | template with `{type}`, `{issue}`, `{slug}` | `{type}/{issue}-{slug}` |
+| `commit_footer` | `refs` (`Refs #N` in commits, `Closes #N` in the PR) · `none` | `refs` |
+| `issue_publish` | `ask` · `routine` (publish routine non-sensitive findings without asking; security never) | `ask` |
+| `no_ci` | `pr-only` · `local-checks` (merge on local checks after explicit approval each batch) | `pr-only` |
+| `failure_policy` | `stop` · `skip-independent` | `skip-independent` |
+| `retries` | 0–5 repair attempts per failing check | `2` |
+| `research_depth` | `quick` · `standard` · `deep` | `standard` |
+| `ui_viewports` | list of `WIDTHxHEIGHT` | `["1440x900", "390x844"]` |
+| `reduced_motion_check` | `true` · `false` | `true` |
+| `releases` | `off` · `ask` | `off` |
+| `optional_skills` | object: `ponytail`, `taste` → `true`/`false` | both `false` |
+| `labels` | object mapping a taxonomy label (`type:bug`) to an existing repo label (`bug`) | `{}` |
+| `runtime` | `null` (not set: discover each run), or an object: `dev` (`native` · `docker` · `compose`), `start` (command that starts the app locally), `url` (local URL only: `localhost`, `127.0.0.1`, `[::1]`, `*.localhost`), `ready` (health path such as `/healthz`, or a command), `deploy` (`none` · `static` · `paas` · `serverless` · `containers` · `vm` · `other`) | `null` |
+
+Unknown keys or values are errors: report the key path and the allowed values, never guess.
+
+`runtime` is a hint, not an authorisation: skills still check that the start command exists in the repo, never put secrets in it, and `pen-test` still needs its own approved scope for every run. If the saved command fails, say so and fall back to discovery instead of editing the config silently.
+
+## Helper
+
+When Python 3.9+ is available, use the bundled script instead of hand-merging:
+
+```bash
+python3 <skill-dir>/scripts/devskills.py config show            # effective config + where each value came from
+python3 <skill-dir>/scripts/devskills.py config validate FILE
+python3 <skill-dir>/scripts/devskills.py config diff FILE       # what FILE changes vs the current effective config
+python3 <skill-dir>/scripts/devskills.py config show --set integration=pr-only
+```
+
+Without Python, apply the table above by hand and say the config was checked manually.
+
+## Schema changes
+
+`version` is bumped only for a breaking change. A file with a higher version than the plugin knows → stop and tell the owner to update the plugin. A lower version → the helper migrates it in memory and `setup` proposes writing the migrated file.

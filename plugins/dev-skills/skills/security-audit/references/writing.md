@@ -21,6 +21,6 @@ Sound like a competent maintainer:
 - no openers like "This document provides…", no closing summaries;
 - no "robust", "seamless", "comprehensive", "leverage", "delve";
 - no forced groups of three, no walls of bold-label bullets, no em-dash chains;
-- comments and docs explain why and constraints, not what the code plainly does.
+- docs explain why and constraints, not what the code plainly does. Code comments follow rules.md (no new inline comments; docstrings and ADRs instead).
 
 If the `humanizer` or `anti-ai-writing` skill is available, run rewritten text through it.

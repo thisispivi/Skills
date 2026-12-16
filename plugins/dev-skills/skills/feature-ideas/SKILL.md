@@ -1,49 +1,35 @@
 ---
 name: feature-ideas
-description: Propose new features for any project - reads what the repo does, who it's for, its existing features, open issues, TODOs and architecture, then always searches the web (similar and competing projects, user requests and complaints in their trackers and forums, ecosystem trends, standards) to find gaps and opportunities, and proposes a chosen number of features ranked by value and effort, each with evidence, sources, fit with the current code and a first implementation outline. Asks what to pursue and opens feature issues for solve-issues. Changes no code. Use for "what features should I add", "ideas for this project", "what are we missing compared to X", "roadmap suggestions".
+description: Propose worthwhile improvements for an existing project - reads what it does and for whom, its features, code, running UI or CLI, open and closed issues and discussions, then always researches similar and competing products, their changelogs and user requests, ecosystem capabilities and standards. Separates confirmed demand, competitor parity, inferred opportunity and speculation; includes a do-nothing option and things to remove or simplify; ranks by value, confidence, effort, risk and fit with evidence, expected outcome and acceptance criteria. Asks which to pursue and creates approved issues for solver. Changes no code. Use for "what features should I add", "what are we missing compared to X", "roadmap ideas", "how can this be more useful". Not for planning one feature you already chose (use plan).
+argument-hint: "[count] [focus]"
 ---
 
 # Feature ideas
 
-Research only: changes no code. Chosen ideas become issues for `solve-issues`.
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md).
 
-Read first: [references/rules.md](references/rules.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md).
+**Reads** the project, its issues, the running app when available, the web. **Changes** no code. **Creates** issues only for chosen ideas. **Next** `/dev-skills:plan` for an idea that needs more design, or `/dev-skills:solver issues <numbers>`.
 
-## 1. Ask the frame
+Arguments: `$ARGUMENTS`
 
-Unless the request already says:
-1. **How many ideas**: 5 · 10 (recommended) · 20.
-2. **Focus** (multi-select): user-facing features · integrations and APIs · developer experience and tooling · performance, reliability and scale · accessibility and internationalization · monetization or growth.
-3. **Constraints**: effort ceiling (small wins only / anything), no new paid services, no new infrastructure, must stay compatible with current users.
+## 1. Frame
+
+Unless given: how many ideas (5 · 10 recommended · 20); focus (multi-select: user-facing features, usability, integrations and APIs, developer experience, performance and reliability, accessibility and i18n, growth); constraints (effort ceiling, no paid services, no new infrastructure, compatibility).
 
 ## 2. Understand the project
 
-- What it does and for whom: README, docs, landing copy, package metadata, UI routes or CLI commands, public API.
-- What already exists: features (from routes, commands, modules, tests), integrations, configuration options.
-- What people already asked for: open and closed issues, discussions, TODO/FIXME comments, changelog direction.
-- Architecture and stack, so every idea is checked against what the code can support.
+Purpose and audience (README, docs, metadata, UI routes, CLI commands, public API); existing features (routes, commands, modules, tests); demand already expressed (issues, discussions, TODOs, changelog direction); architecture limits. Use the running app or CLI when it can start locally.
 
-## 3. Search the web (always)
+## 3. Research (always)
 
-- **Similar and competing projects**: their feature lists, docs and changelogs. What do several of them have that this one doesn't?
-- **User demand**: issues, discussions and forums of those projects, popular feature requests, recurring complaints.
-- **Ecosystem**: new capabilities in this project's framework and platform at current versions that enable something users want; relevant standards and regulations.
-- **Adoption signals**: how common each feature is among comparable projects.
-
-Record URL and date for every source. No idea without at least one external source or a concrete in-repo signal.
+Similar and competing products (features, docs, changelogs), user demand in their trackers and forums, recurring complaints, new platform capabilities at the current versions, relevant standards and regulations. URL and date for every source. Competitor feature counts are not user value.
 
 ## 4. Build the list
 
-For each candidate:
-- **What**: one sentence, from the user's point of view.
-- **Why**: the evidence (external sources, issues, how many comparable projects have it).
-- **Fit**: where it plugs into the current code (modules, files), what it reuses, what's new.
-- **Effort**: S / M / L, with the main risk.
-- **Value**: high / medium / low, and for whom.
-- **Outline**: three to five implementation steps, using the repo's existing stack; a new library only with research.md evidence.
+Per idea: **What** (user's point of view) · **Evidence class** (confirmed demand / parity / inferred / speculative) with sources · **Why now** · **Expected outcome** and how to measure it · **Fit** (modules it touches, what it reuses) · **Effort** and main **risk** · **Value** and for whom · **Confidence** · first acceptance criteria. Also: "do nothing" with its cost, and features to remove or simplify when evidence supports it.
 
-Drop ideas that duplicate existing features, contradict the project's purpose, or break the constraints. Rank by value against effort; mark quick wins.
+Drop gimmicks, duplicates of existing features, paid dependencies without consent and unrelated rewrites. Rank; mark quick wins vs bigger bets.
 
-## 5. Present and hand off
+## 5. Handoff
 
-Show the ranked list as a table (rank, idea, value, effort, evidence count), then the details. Ask which to pursue (multi-select, grouped if long). For the chosen ones, create `feat` issues per [references/issues.md](references/issues.md), each carrying its decision and outline, applied by `solve-issues`.
+Ranked table (rank, idea, evidence class, value, effort, confidence), then details. Ask which to pursue (multi-select). Chosen ideas become `type:enhancement` issues with IDs `FI-<area>-<slug>`; ideas that still need design decisions go to `plan` instead.
