@@ -6,7 +6,7 @@ All my agent skills in one place, packaged as plugins for Claude Code (and usabl
 
 | Plugin | What it does | Skills |
 |--------|--------------|--------|
-| [`dev-skills`](plugins/dev-skills/README.md) | For any language: research skills that audit code, security and UX or propose features from web research, and execute skills that refactor, solve issues and PRs, and ship through branches, PRs and green CI | 9 |
+| [`dev-skills`](plugins/dev-skills/README.md) | For any language: configure a repo once, research and plan changes (audits for code, security, UX and repo health, local pen-test, feature ideas, new-project design) as approved issues, then one solver ships them as separate PRs through green checks | 11 |
 | [`travel-skills`](plugins/travel-skills/README.md) | Explore and plan trips with real, sourced prices; dossier as page, PDF or Markdown | 3 |
 
 ## Install
@@ -59,6 +59,7 @@ plugins/<plugin>/                 one folder per plugin
   skills/<skill>/SKILL.md         the skills
   shared/, scripts/               optional: copied into each skill by tools/sync.py
 tools/sync.py                     syncs shared files into skills, builds dist/*.zip
+tools/check_skills.py             checks every skill's frontmatter and links
 ```
 
 ## Adding a skill or plugin
@@ -66,7 +67,7 @@ tools/sync.py                     syncs shared files into skills, builds dist/*.
 - New skill: `plugins/<plugin>/skills/<skill-name>/SKILL.md` with `name` (same as the folder) and a `description` that says what it does and when to use it.
 - New plugin: `plugins/<name>/.claude-plugin/plugin.json`, then add it to `.claude-plugin/marketplace.json`.
 - Files several skills need: put them in the plugin's `shared/` or `scripts/` and run `python3 tools/sync.py`. Never edit the generated copies (they contain `_GENERATED.md`).
-- Check with `claude plugin validate .` before pushing.
+- Check before pushing: `python3 tools/sync.py`, `python3 tools/check_skills.py`, `claude plugin validate .` and `claude plugin validate plugins/<plugin>`. CI (`.github/workflows/check.yml`) runs the first two and the plugin tests on every PR.
 
 ## Release
 

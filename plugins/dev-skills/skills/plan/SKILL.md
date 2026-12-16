@@ -1,0 +1,43 @@
+---
+name: plan
+description: Turn any requested change in an existing project - a feature, bug, refactor, dependency change or improvement - into researched, approved GitHub issues that solver can execute. Reads the code and config, researches the specific feature or problem at the installed versions, compares options including keeping the current approach, asks the material questions once, then drafts issues with decision, scope, acceptance criteria and dependencies, and creates them on approval. Has a lightweight path for tiny fixes. Changes no code. Use for "add X", "I want Y to work like Z", "plan this feature", "fix this bug properly", "how should we implement…". Not for a brand-new product or repository (use project-creator) or for broad audits (use the audit skills).
+argument-hint: "<what you want changed>"
+---
+
+# Plan
+
+Research and decide; record the decision as issues. Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md).
+
+**Reads** code, config, issues, PRs, the web. **Changes** nothing in the code. **Creates** issues only after approval. **Next** `/dev-skills:solver issues <numbers>`.
+
+Request: `$ARGUMENTS`
+
+## 1. Size it
+
+- **Tiny** (typo, one-line obvious fix, no behaviour or API decision): skip research, draft one issue with outcome, change, acceptance criterion and verification; ask "create issue and solve it now?" in one question.
+- **Normal**: continue below.
+- **Actually a new product or app** → `project-creator`. **Actually "what's wrong with the code"** → the matching audit.
+
+## 2. Understand
+
+- What the owner wants and why; who is affected. Ask only what changes the work.
+- The current code path: entry points, modules involved, existing similar features, tests, public contracts touched. Reproduce bugs and record evidence (`path:line`, revision).
+- Existing issues and PRs on the same topic (issues.md §1): extend or link instead of duplicating.
+
+## 3. Research the specific question
+
+research.md at config `research_depth`: the feature or problem itself at the installed versions (official docs, how mature projects solve it, known pitfalls), not just the stack. For each real decision compare at least two options including the current approach or the standard library. Security, accessibility, migration and performance implications where relevant. Write a research record per decision.
+
+## 4. Decide with the owner
+
+One batch of questions: each decision with the recommended option first, evidence and consequence. Behaviour, API or schema changes, new dependencies and trade-offs are always the owner's. Record the answers.
+
+## 5. Draft issues
+
+Split into independently reviewable, revertible issues (one branch, one PR each); order and dependencies explicit; first slice delivers working value. Each uses the template in issues.md with the approved decision and sources, taxonomy labels, and a finding ID (`PL-<area>-<slug>`). For an initiative of several issues, propose a parent issue or milestone only if it helps.
+
+Show the drafts as a table (title, labels, effort, depends on), then publish per config `issue_publish`.
+
+## 6. Hand off
+
+Ask: stop here (recommended for large plans), or run `/dev-skills:solver issues <numbers>` now with that explicit scope.

@@ -46,7 +46,7 @@ Every naming area also checks: one style used consistently, booleans read as que
 - API routes and parameters, response fields, events and message topics.
 - Database tables, columns, indexes, migrations.
 - CSS classes and design tokens, test names, script names.
-- Renaming these changes behaviour for clients: such findings go to `solve-issues`, with the migration path.
+- Renaming these changes behaviour for clients: such findings are behaviour changes (not `type:refactor`) and need a migration path.
 
 ## Design and health
 
@@ -92,7 +92,28 @@ Order: the language's standard library or platform API → a dependency already 
 - Data crossing a trust boundary (requests, env, config, files, external APIs, storage, messages) used without runtime validation; unsafe casts on external data; more than one validation approach for the same job.
 
 **E4 Guidelines, type safety, tests, docs**
-- Every written rule from the repo's guidelines: followed everywhere? Rules a tool could enforce (→ `repo-setup`). Stale or contradictory guidelines.
+- Every written rule from the repo's guidelines: followed everywhere? Rules a tool could enforce (→ `setup tooling`). Stale or contradictory guidelines.
 - Type escapes and lint disables without a reason.
 - Risky code (money, auth, permissions, parsing, migrations) without tests; skipped or assertion-free tests; tests coupled to implementation details; fixed sleeps.
 - Docs claims checked against code: commands, paths, env vars, defaults, versions, features, links. Each mismatch: wrong / outdated / intentional simplification / undecided.
+
+## Runtime and contracts
+
+**R1 Performance** (measure before proposing; state workload and a before/after target)
+- Unnecessary computation or network calls, N+1 queries, missing or unused indexes, unbounded queries.
+- Rendering and re-render cost, bundle size, startup time, memory or handle leaks, caching that is missing, wrong or unbounded.
+- Profile or benchmark only where it would change the decision; record environment and limits.
+
+**R2 Reliability**
+- Timeouts on every outbound call, bounded retries with backoff, idempotency for retried writes.
+- Cancellation, concurrency and race conditions, transactions, resource cleanup (files, connections, listeners).
+- Failure paths: partial writes, crash in the middle of a job, poison messages.
+
+**R3 Tests in depth**
+- Critical journeys covered end to end; missing regression tests for past bugs (from closed issues).
+- Flaky, over-mocked or assertion-free tests; nondeterministic fixtures; shared state between tests; slow suites.
+- Coverage is a signal, not proof; no arbitrary coverage target.
+
+**R4 API contracts and compatibility**
+- One source of truth for request/response types and schemas; drift between server, client, docs and tests.
+- Breaking changes without versioning or deprecation; inconsistent error format; undocumented public behaviour.

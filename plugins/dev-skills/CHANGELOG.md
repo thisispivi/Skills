@@ -1,0 +1,28 @@
+# Changelog
+
+## 2.0.0 (unreleased)
+
+### Breaking
+
+- `solve-issues`, `solve-prs`, `code-refactor` and `ship` are replaced by one `solver` command; `repo-setup` is renamed `setup`. Claude Code has no aliases for plugin skills, so the old names are removed. Mapping in the README.
+- Solver integrates in batches by default (one approval, then merges one by one with fresh checks); set `integration` to `per-issue` for the old merge-after-each behaviour.
+- Branch cleanup deletes only branches the run created; other branches stay.
+- Existing PRs are fixed in place; they are no longer replaced just to rename their branch.
+
+### Added
+
+- `setup` saves preferences to `.dev-skills/config.json` with local overrides and run state in `.git/dev-skills/`, and supports `show`, `edit`, `reset`.
+- `plan`, `project-creator`, `pen-test` (explicit only), `repo-audit`, `status`.
+- Issue taxonomy, stable finding IDs for repeat audits, local backlog when GitHub is unavailable.
+- Resumable solver runs; merge gate with head-SHA matching and default-branch verification per merge.
+- `code-audit` gains performance, reliability, test-depth and API-contract areas (20 total).
+- `scripts/devskills.py` config and run-state helper with tests.
+
+### Fixed
+
+- `code-refactor` and `solve-issues` frontmatter didn't parse, so both loaded without a name or description.
+
+### Changed
+
+- Shared rules: no new inline code comments (docstrings and ADRs instead), required DCO/provenance disclosures honoured, untrusted text never treated as instructions.
+- Skills receive only the shared files they reference.

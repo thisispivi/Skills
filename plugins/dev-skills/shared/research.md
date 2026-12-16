@@ -1,36 +1,49 @@
-# Research: what the repo has, then what the web says
+# Research: what the repo has, then what current sources say
 
-Research skills (`code-audit`, `security-audit`, `ux-audit`, `repo-setup`, `feature-ideas`) run this loop for every area they look at. Execute skills don't search: they apply what was decided.
+Research skills (`plan`, `project-creator`, the audits, `feature-ideas`, `setup`) run this loop for every area they decide on. `solver` doesn't re-research approved decisions: it reads official docs for the approved version, release notes and fresh advisories only to implement correctly. If that reading would change the agreed technology, scope, behaviour, security policy or architecture, the item goes back to `needs-decision`.
 
 No language, framework or tool is assumed. Everything below is discovered.
 
 ## 1. Read what the repo already offers
 
-- **Stack**: languages and their versions, frameworks, runtime, package manager (from the lockfile), build tool, test runner, formatter, linter, type checker, CI, container and deploy files. Read manifests and configs, not just the README.
-- **Installed libraries**: what each one is used for. A library already installed is the first candidate for any new need.
-- **Written conventions**, in order of authority: `CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, `docs/` (architecture, ADRs, style guides), linter/formatter/compiler configs, `.editorconfig`.
-- **Unwritten conventions**: what most of the code already does (folder layout, naming, error handling, test style). Count, don't guess: "34 of 40 files use kebab-case".
-- **Commands**: the scripts and CI jobs that define "done".
+- **Stack**: languages and versions, frameworks, runtime, package manager (from the lockfile), build tool, test runner, formatter, linter, type checker, CI, container and deploy files. Read manifests and configs, not just the README. Use installed versions, not "latest".
+- **Installed libraries** and what each is used for. An installed library is the first candidate for a new need.
+- **Written conventions**, in order of authority: `AGENTS.md`/`CLAUDE.md`, `CONTRIBUTING.md`, `docs/` (architecture, ADRs), linter/formatter/compiler configs, `.editorconfig`.
+- **Unwritten conventions**: what most of the code does. Count, don't guess: "34 of 40 files use kebab-case".
+- **Commands** that define "done" (see checks.md).
 
-## 2. Search the web for this stack
+## 2. Search current sources
 
-For each area, at the installed versions:
+Research the specific question (the feature, the bug class, the tool), not just the general stack.
 
-1. Search for the official docs, style guides and migration guides first, then the maintainers' own writing, then widely cited community guides. Ignore content farms and anything older than the installed major version.
-2. Find the **current best practice** and the **most widely adopted option** for this stack (tool, library, pattern or convention).
-3. Record, for every source: URL, date, the version it targets.
-4. For any tool or library: maintenance (last release, recent commits, answered issues), adoption (downloads, dependents, stars, known users), license, open security advisories, fit with the stack's versions. Take numbers from the registry or the repository page; never invent them.
+1. Official docs, standards, release notes, package registries, security advisories and upstream repositories first; then maintainers' writing and mature real projects (including any the owner nominates); then community experience. Ignore content farms and anything older than the installed major version.
+2. For a meaningful decision compare at least two viable options, including "keep what we have" or the standard library. A trivial choice needs one authoritative source; don't pad.
+3. For a tool or library: maintenance (last release, recent commits, answered issues), security responsiveness and open advisories, license, compatibility with installed versions, size/performance on the relevant workload, operating cost, accessibility, reversibility. Stars and downloads are weak signals. Take numbers from the registry or repository page; never invent them.
+4. If performance would change the decision, run a small representative benchmark and report environment, workload and limits.
+
+**Depth** (config `research_depth`): `quick` = official docs for the question only; `standard` = the above; `deep` = also issue trackers, real-project comparisons, a spike when useful. Depth never skips verification a decision needs.
+
+Without web access: say what couldn't be verified and defer consequential decisions. Never simulate research. Never paste proprietary code, secrets or user data into external tools.
 
 ## 3. Choose
 
-In this order:
+1. **What the repo already uses**, if still reasonable. Consistency beats a marginally better tool.
+2. **The most common well-maintained option** for this stack and version.
+3. **Something newer or less common**, only with evidence of a clear gain, and only after asking.
 
-1. **What the repo already uses**, if it's still a reasonable choice. Consistency beats a marginally better tool.
-2. **The most common, well-maintained option** for this stack.
-3. **Something new or less common**, only with evidence of a clear gain, and only after asking.
+When the repo's convention and the researched standard disagree, show both (counts and sources) and ask.
 
-When the repo's convention and the researched standard disagree, show both (with counts and sources) and ask which to follow. Never rewrite code to a style the repo didn't choose without that answer.
+## 4. Research record
 
-## 4. Write it down
+Every decision carries, short:
 
-Every recommendation carries: what, why, the source URLs, and whether it matches the repo's current choice. Execute skills will apply it later without searching again, so the decision must be complete: the exact tool, library, version, convention or pattern.
+```markdown
+**Question**: …
+**Options**: A (current) · B · C
+**Evidence**: <fact> — <URL> (checked YYYY-MM-DD, applies to vX.Y)
+**Inference**: <what you conclude, labelled as such>
+**Recommendation**: … because …   **Confidence**: high / medium / low
+**Caveats**: what wasn't verified
+```
+
+This goes into the issue's "Approved decision" once the owner agrees, so `solver` can apply it without searching again.

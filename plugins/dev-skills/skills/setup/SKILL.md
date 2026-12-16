@@ -1,0 +1,63 @@
+---
+name: setup
+description: First-run and ongoing configuration of a repository for dev-skills - detects the repository, default branch, hosting, permissions, rulesets, CI, stack, project rules and installed agent plugins, reports missing capabilities, recommends a profile (integration mode, batch size, merge and cleanup policy, research depth, UI checks, optional Ponytail and Taste), asks once, and saves the approved preferences to .dev-skills/config.json with local overrides outside Git. Can show, edit or reset settings without a full interview, and proposes baseline tooling (formatter, linter, types, hooks, CI, project check skill, agent instructions) as issues for solver. Use for "set up dev-skills", "configure this repo", "change my merge settings", "show my config", "make this repo agent-ready", "add hooks/lint/CI". Not for auditing repo health (use repo-audit).
+argument-hint: "[show | edit <key>=<value> | reset | tooling]"
+---
+
+# Setup
+
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/ask.md](references/ask.md), [references/research.md](references/research.md), [references/issues.md](references/issues.md), [references/tooling.md](references/tooling.md).
+
+**Reads** the repo, `gh`, agent settings. **Writes** `.dev-skills/config.json` and/or the local override after approval. **Creates** issues for tooling changes after approval. **Never** changes rulesets, branch protection, secrets, Git identity or repository settings.
+
+Arguments: `$ARGUMENTS`
+
+## Shortcuts
+
+- `show` → the effective config with sources (`python3 scripts/devskills.py config show`), then stop.
+- `edit key=value …` → validate (`config show --set …`), show the diff, ask, write to the shared or local file as the owner chooses.
+- `reset` → show what would revert to defaults; ask whether to delete the local override, the shared file, or both (the shared file through a PR).
+- `tooling` → skip to step 5.
+
+## 1. Discover (read-only)
+
+| Area | How |
+|------|-----|
+| Repository | `git rev-parse`, commits exist?, default branch (`gh repo view --json defaultBranchRef` or `git symbolic-ref refs/remotes/origin/HEAD`), remotes, host (GitHub or other), working tree state |
+| Access | `gh auth status`, `viewerPermission`, Git identity (report only) |
+| Policy | rulesets, branch protection, required checks/reviews, merge queue, allowed merge methods, auto-delete branches, issue types, labels, CODEOWNERS |
+| CI | workflows, triggers (`pull_request`, `merge_group`, `push` on base), latest base runs |
+| Stack | runtimes and versions, package manager and lockfiles, monorepo layout, scripts, test/lint/type/format tools, hooks |
+| Rules | `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, existing `.dev-skills/` |
+| Agent | enabled plugins and skills at user and project scope (`~/.claude/settings.json`, `.claude/settings.json`, `.claude/skills/`), host capabilities: shell, browser, web, subagents |
+
+Report missing capabilities plainly ("no `gh` auth: issues, PRs and CI gate unavailable, solver will run local-only").
+
+**Not GitHub**: say which features degrade (no `gh` issues/PRs/checks); backlog goes to `.dev-skills/backlog/` (issues.md §7). Never create a remote or publish code without consent.
+
+**Empty repository** (no commits or no default branch): ask once for the minimal bootstrap: initial commit on the default branch with only `README.md`, `.gitignore` and the config, and (if wanted) creating the remote. Everything else goes through issues and solver.
+
+## 2. Recommend a profile
+
+Start from config.md defaults, adjusted by what was found: no CI → `no_ci: pr-only` and a CI-setup issue; required reviews → `merge_approval` can't skip them; squash disabled → the allowed method; existing branch convention → `branch_pattern` matching it; existing labels → `labels` mapping; UI present → `ui_viewports` for the real breakpoints; solo repo vs team.
+
+## 3. Optional skills
+
+Detect whether Ponytail or Taste are already installed (user or project scope). If not and they'd fit, offer them once, with the facts verified today from their upstream repositories: publisher, license, latest release or commit, install command, hooks and scripts they add, network use, requirements, overlap with installed plugins. Current candidates (re-verify): Ponytail `/plugin marketplace add DietrichGebert/ponytail` then `/plugin install ponytail@ponytail` (session-wide hooks, simplicity guidance; its marker comments are replaced by issue/PR notes under rules.md). Taste `/plugin marketplace add Leonxlnx/taste-skill` then `/plugin install taste-skill@taste-skill` (Node 22+, Chrome; a Stop-hook finish gate; built for marketing and company sites, so use it for visual exploration and critique, not as a rule for dashboards or tools). Prefer project scope (`.claude/settings.json` `enabledPlugins`) and say a new session is needed. Hosts that can't install plugins → give the manual instructions and continue without. Record the choice in `optional_skills`.
+
+## 4. Approve and save
+
+Show the full proposed config and the diff against the current effective one (`config diff`). Ask in one batch: the profile, any advanced overrides, shared vs local. Then write:
+
+- shared → `.dev-skills/config.json`, validated (`config validate`); commit it through a small PR on a `chore/<issue>-dev-skills-config` branch linked to a setup issue (recommended), or leave it uncommitted for review;
+- local → `<git-common-dir>/dev-skills/config.local.json`.
+
+Re-running setup with nothing new changes nothing.
+
+## 5. Baseline tooling (as issues)
+
+Per [references/tooling.md](references/tooling.md): compare what exists with the stack's researched standard, propose only the missing pieces, and create approved items as issues (`type:chore`, `area:dx`/`area:ci`) for solver. Don't install or commit tooling directly.
+
+## Report
+
+Detected capabilities and gaps, saved config (path and diff), optional skills decided, issues created, and next: `/dev-skills:repo-audit` for a health check, an audit, or `/dev-skills:plan`.
