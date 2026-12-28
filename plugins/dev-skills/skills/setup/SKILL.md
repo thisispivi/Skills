@@ -6,7 +6,7 @@ argument-hint: "[show | edit <key>=<value> | reset | tooling]"
 
 # Setup
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/ask.md](references/ask.md), [references/research.md](references/research.md), [references/issues.md](references/issues.md), [references/tooling.md](references/tooling.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/ask.md](references/ask.md), [references/research.md](references/research.md), [references/issues.md](references/issues.md), [references/tooling.md](references/tooling.md).
 
 **Reads** the repo, `gh`, agent settings. **Writes** `.dev-skills/config.json` and/or the local override after approval. **Creates** issues for tooling changes after approval. **Never** changes rulesets, branch protection, secrets, Git identity or repository settings.
 
@@ -36,15 +36,17 @@ Report missing capabilities plainly ("no `gh` auth: issues, PRs and CI gate unav
 
 **Not GitHub**: say which features degrade (no `gh` issues/PRs/checks); backlog goes to `.dev-skills/backlog/` (issues.md §7). Never create a remote or publish code without consent.
 
-**Empty repository** (no commits or no default branch): ask once for the minimal bootstrap: initial commit on the default branch with only `README.md`, `.gitignore` and the config, and (if wanted) creating the remote. Everything else goes through issues and solver.
+**Empty repository** (no commits or no default branch): draft a local issue for Solver and ask for approval for a minimal bootstrap with an initial commit on the default branch with only `README.md`, `.gitignore` and the config, and (if wanted) creating the remote. Everything else goes through issues and solver.
 
 ## 2. Recommend a profile
 
-Start from config.md defaults, adjusted by what was found: no CI → `no_ci: pr-only` and a CI-setup issue; required reviews → `merge_approval` can't skip them; squash disabled → the allowed method; existing branch convention → `branch_pattern` matching it; existing labels → `labels` mapping; UI present → `ui_viewports` for the real breakpoints; solo repo vs team.
+Offer quick, standard or deep via `research_depth`, with token, request and runtime caps for deep. Reuse existing choices. Start from config.md defaults, adjusted by what was found: no CI → `no_ci: pr-only` and a CI-setup issue; required reviews → `merge_approval` can't skip them; squash disabled → the allowed method; existing branch convention → `branch_pattern` matching it; existing labels → `labels` mapping; UI present → `ui_viewports` for the real breakpoints; solo repo vs team.
 
-Runtime: ask **one** question, pre-filled from what was found: "The app runs locally with `<dev>` via `<start>` at `<url>` (ready when `<ready>`), and deploys to `<deploy>`. Correct?" Options: confirm, edit, or "not an app" (library or CLI → `runtime: null`). Start the app once to prove `start`, `url` and `ready` work, if the owner agrees; stop it afterwards.
+Runtime: reuse verified existing preferences. Only for missing or changed facts ask **one** question, pre-filled from what was found: "The app runs locally with `<dev>` via `<start>` at `<url>` (ready when `<ready>`), and deploys to `<deploy>`. Correct?" Options: confirm, edit, or "not an app" (library or CLI → `runtime: null`). Start the app once to prove `start`, `url` and `ready` work, if the owner agrees; stop it afterwards.
 
 ## 3. Optional skills
+
+Use specialists.md for installed capability detection. Recommend a single scoped role only for an observed need. The separate installer handles user scope. Setup never adds plugins, hooks or permissions.
 
 Detect whether Ponytail or Taste are already installed (user or project scope). If not and they'd fit, offer them once, with the facts verified today from their upstream repositories: publisher, license, latest release or commit, install command, hooks and scripts they add, network use, requirements, overlap with installed plugins. Current candidates (re-verify): Ponytail `/plugin marketplace add DietrichGebert/ponytail` then `/plugin install ponytail@ponytail` (session-wide hooks, simplicity guidance; its marker comments are replaced by issue/PR notes under rules.md). Taste `/plugin marketplace add Leonxlnx/taste-skill` then `/plugin install taste-skill@taste-skill` (Node 22+, Chrome; a Stop-hook finish gate; built for marketing and company sites, so use it for visual exploration and critique, not as a rule for dashboards or tools). Prefer project scope (`.claude/settings.json` `enabledPlugins`) and say a new session is needed. Hosts that can't install plugins → give the manual instructions and continue without. Record the choice in `optional_skills`.
 
@@ -52,7 +54,7 @@ Detect whether Ponytail or Taste are already installed (user or project scope). 
 
 Show the full proposed config and the diff against the current effective one (`config diff`). Ask in one batch: the profile, any advanced overrides, shared vs local. Then write:
 
-- shared → `.dev-skills/config.json`, validated (`config validate`); commit it through a small PR on a `chore/<issue>-dev-skills-config` branch linked to a setup issue (recommended), or leave it uncommitted for review;
+- shared → `.dev-skills/config.json`, validated (`config validate`); hand it to Solver for a small PR on a `chore/<issue>-dev-skills-config` branch linked to a setup issue (recommended), or leave it uncommitted for review;
 - local → `<git-common-dir>/dev-skills/config.local.json`.
 
 Also offer (recommended) one routing line in the repo's agent instructions, in the same PR: "Route requested code changes through `/dev-skills:plan`, or `/dev-skills:solver` when an issue exists, before editing code." Without it, a plain "add X" request is often implemented directly instead of planned.

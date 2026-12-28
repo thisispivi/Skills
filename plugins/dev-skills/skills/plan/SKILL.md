@@ -36,7 +36,7 @@ One batch of questions: each decision with the recommended option first, evidenc
 
 Split into independently reviewable, revertible issues (one branch, one PR each); order and dependencies explicit; first slice delivers working value. Each uses the template in issues.md with the approved decision and sources, taxonomy labels, and a finding ID (`PL-<area>-<slug>`). For an initiative of several issues, propose a parent issue or milestone only if it helps.
 
-Show the drafts as a table (title, labels, effort, depends on), then publish per config `issue_publish`.
+Show the drafts as a table (title, labels, effort, depends on), then publish only after explicit approval.
 
 ## 6. Hand off
 

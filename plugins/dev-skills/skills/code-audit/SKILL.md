@@ -1,12 +1,12 @@
 ---
 name: code-audit
-description: Read-only code health audit for any language or framework - detects the stack, installed versions and the repo's own conventions, researches current practice for each chosen area, runs the project's checks, then inspects the focus areas you pick from 20 (folder organization, module boundaries, architecture fit, file responsibility, file and identifier naming, domain vocabulary, external names, design patterns, duplication, dead code, hardcoded values, hand-rolled code a library covers, dependencies, error handling and validation, guidelines/types/tests/docs, performance, reliability, test depth, API contracts). Sourced findings with evidence, severity, confidence and coverage; asks what to track and creates approved issues for solver. Changes no code. Use for "audit the code", "is the structure/naming good", "find dead code or duplicates", "why is this slow", "what should we refactor". Not for vulnerabilities (security-audit), the rendered UI (ux-audit) or CI/release health (repo-audit).
+description: Read-only code health review for any language. Detect the stack and inspect architecture, naming, AI code slop, dead code, duplication, failure paths, tests, performance and API contracts. Use for code audits, cleanup or refactor recommendations. Report evidence and coverage, then propose issues for approval. Route vulnerabilities to security-audit, rendered UI to ux-audit and CI to repo-audit.
 argument-hint: "[preset or areas] [path]"
 ---
 
 # Code audit (read-only)
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md).
 
 **Reads** code, config, the web; runs existing non-mutating checks. **Changes** no code. **Creates** issues only after approval. **Next** `/dev-skills:solver issues <numbers>`.
 
@@ -19,14 +19,16 @@ A named focus ("naming", "dead code", "performance in src/api") is used directly
 | Preset | Areas |
 |--------|-------|
 | Structure and naming | S1–S4, N1–N4 |
-| Cleanup | D2, D3, D4, E1, E2 |
+| AI code slop | A1 |
+| Cleanup | A1, D2, D3, D4, E1, E2 |
 | Performance and reliability | R1, R2, E3 |
 | Tests and contracts | E4, R3, R4 |
-| Full | all 20 |
+| Full | all 21 |
 | Custom | pick |
 
 | Group | Areas |
 |-------|-------|
+| AI code slop | A1 unnecessary or unsupported code |
 | Structure | S1 folder organization · S2 module boundaries and dependency direction · S3 architecture fit · S4 file size and responsibility |
 | Naming | N1 file and folder names · N2 code identifiers · N3 domain vocabulary · N4 names visible outside the code |
 | Design and health | D1 design patterns · D2 duplicated logic · D3 dead code · D4 hardcoded values |

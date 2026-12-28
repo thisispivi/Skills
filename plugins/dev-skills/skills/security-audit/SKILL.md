@@ -6,7 +6,7 @@ argument-hint: "[area or path]"
 
 # Security audit (read-only)
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md). Report format: [references/report.md](references/report.md). Scanner candidates: [references/tools.md](references/tools.md). OWASP lookup and coverage table: [references/owasp.md](references/owasp.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md). Report format: [references/report.md](references/report.md). Scanner candidates: [references/tools.md](references/tools.md). OWASP lookup and coverage table: [references/owasp.md](references/owasp.md).
 
 **Reads** code, config, Git history (for secrets), platform alerts, the web. **Runs** local read-only scanners. **Changes** nothing. **Creates** advisories or issues only after approval. **Next** `/dev-skills:solver issues <numbers>`, then `/dev-skills:pen-test` to confirm fixes dynamically if there's a runnable app.
 
@@ -20,7 +20,7 @@ Arguments: `$ARGUMENTS`
 
 Reports default to `<git-common-dir>/dev-skills/reports/security-<timestamp>/` (never committed) or a folder outside the repo the owner names.
 
-## 1. Recon
+## 1. Inventory
 
 1. `git status` (nothing may change), branch, recent history, `SECURITY.md`, agent and contributing docs.
 2. Map entry points (HTTP routes, sockets, CLI, jobs, queues, webhooks), middleware order, authentication and sessions, authorization model, roles and tenants, data stores and sensitive data, external integrations, secrets handling, containers, IaC, CI/CD, LLM/agent/MCP components.
@@ -38,7 +38,7 @@ STRIDE over the map: assets, attackers (anonymous, user, other tenant, admin, co
 
 ## 4. Scanners
 
-One tool per category, preferring what the repo or platform already runs, otherwise from tools.md after checking it fits; ask once before installing. Local runs; record version, source, exact command, duration, result count; SARIF/JSON when available.
+One tool per category, preferring what the repo or platform already runs, otherwise from tools.md after checking it fits; ask once before installing, and record a gap if declined. Local runs with secrets redacted; record version, source, exact command, duration, result count; SARIF/JSON when available.
 
 | Category | Must cover |
 |----------|------------|
@@ -53,10 +53,10 @@ A clean scan proves nothing; hits are leads.
 
 ## 5. Manual review and validation
 
-Checklist areas mapped to the stack's APIs; trace user-controlled input to sensitive sinks. Per candidate: exact lines, execution path and preconditions, who can reach it, existing controls, safe local proof (a unit test or local request; never live systems). High/Critical: an independent reviewer subagent tries to disprove it when the host has one. Status: Confirmed · Likely · Potential · False positive (why) · Not verified (what's missing). CWE always; CVSS 4.0 vector only with enough evidence; severity separate from remediation priority.
+Checklist areas mapped to the stack's APIs; trace user-controlled input to sensitive sinks. Per candidate: exact lines, execution path and preconditions, who can reach it, existing controls, safe local proof (existing tests or a unit test in a scratch copy; requests to a running app belong to pen-test). High/Critical: an independent read-only reviewer subagent tries to disprove it when the host has one. Status: Confirmed · Likely · Potential · False positive (why) · Not verified (what's missing). CWE always; CVSS 4.0 vector only with enough evidence; severity separate from remediation priority.
 
-A secret in history: file, commit and type only; recommend rotation; don't rewrite history.
+A secret in history: sanitized location, commit and type only; recommend rotation; don't rewrite history.
 
 ## 6. Report and handoff
 
-Files per report.md, redacted, including the OWASP coverage table. Summary: counts by severity and status, top fixes, OWASP categories not reviewed, coverage limits. Finding IDs `SA-<area>-<slug>`. Then audit.md's handoff with the security channel from issues.md §6 (private advisory recommended for a public repo). Final `git status` unchanged. Never claim the software is secure.
+Provide redacted files per report.md with requirement-level ASVS evidence and the OWASP coverage table. Summary: counts by severity and status, top fixes, OWASP categories not reviewed, coverage limits. Finding IDs `SA-<area>-<slug>`. Then audit.md's handoff with the security channel from issues.md §6 (private advisory recommended for a public repo). Final `git status` unchanged. Never claim the software is secure.

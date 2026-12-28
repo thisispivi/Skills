@@ -66,13 +66,13 @@ Blocked by / blocks. Risk, rollback or migration notes. Why this priority and ef
 ## 5. Publishing
 
 - `issue_publish: ask` (default): show the drafts as a table (title, labels, depends on) and ask: all, selected, none.
-- `issue_publish: routine`: publish non-sensitive items directly; anything security-related, behaviour-changing or `needs-decision` still asks.
+- `issue_publish: routine`: group routine drafts and ask for explicit approval before publication. Keep unresolved items as drafts.
 - `gh issue create --title "<specific, actionable>" --body-file <file> --label ...`. After creating, re-query by finding ID; on an ambiguous network failure, query before retrying.
 
 ## 6. Security items
 
-Public repository: no exploit details, secrets, payloads or private data in public issues. Offer, in this order: (a) private security advisory (`gh api repos/{owner}/{repo}/security-advisories` or the web form), (b) a redacted public issue with a vague title and no reproduction, details kept in the local report, (c) report only.
+Keep exploit details, secrets, payloads and private data out of ordinary issues regardless of repository visibility. Offer, in this order: (a) private security advisory (`gh api repos/{owner}/{repo}/security-advisories` or the web form), (b) a redacted public issue with a vague title and no reproduction, details kept in the local report, (c) report only.
 
 ## 7. No issue tracker
 
-No remote or issues disabled: write the same template to `.dev-skills/backlog/L<NNN>-<slug>.md` (numbered, committed only with approval). When GitHub becomes available, create the issues and replace `L<NNN>` references with `#N`.
+No remote or issues disabled: after explicit approval write the same template to `.dev-skills/backlog/L<NNN>-<slug>.md` (numbered, committed only with approval). When GitHub becomes available, create the issues and replace `L<NNN>` references with `#N`.

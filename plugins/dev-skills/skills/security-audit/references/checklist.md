@@ -82,3 +82,32 @@ Language-neutral. Map each item to the stack's own APIs, using the research from
 - Data exfiltration through tool calls, links or rendered markdown images.
 - Tenant isolation in retrieval indexes and conversation memory.
 - Secrets or system prompts exposed to the model or to users.
+
+## Defensive control evidence by layer
+
+For each applicable row record control owner, exact installed or deployed version, configuration evidence, vendor guidance, regression expectation and unknowns. Separate code, deployment and infrastructure conclusions. Compare lockfiles with runtime manifests, OS vendor backports, base image digest and proxy build. Never extrapolate production state from a repository default.
+
+| Control | Evidence to request |
+|---|---|
+| HTTP/2 Rapid Reset | Edge and origin vendor patch status and resource policies |
+| Authentication input and cache | Explicit length contract without silent truncation, consistent identity keys and revocation invalidation |
+| SAML | Maintained library validates signed assertion, audience, destination and validity before identity mapping |
+| OAuth and OIDC | Issuer and subject binding, explicit reauthentication for account linking, no email-only merge |
+| GraphQL | Combined operation cost budgets including aliases, batches, depth and result sizes |
+| MFA | Atomic single-use verification, expiration and concurrency regression tests |
+| Regex | Bounded inputs and predictable runtime guarantees |
+| JWT | Fixed algorithm policy and complete issuer, audience, time and purpose validation |
+| Request smuggling prevention | Supported proxy and origin parsers, consistent framing and rejection policy |
+| Cache isolation | Trusted key inputs, private response directives and principal separation |
+| Client IP | Known proxy chain owns forwarded metadata |
+| PostgreSQL | Effective role, RLS policy, view privileges and isolation tests under application roles |
+| Token generation | Platform secure random APIs and established token libraries |
+| Timing privacy | Library comparisons and consistent outward authentication responses |
+| Encryption | Supported authenticated encryption APIs and uniform failure handling under vendor guidance |
+| Prototype safety | Schema-limited object updates and safe dictionary handling |
+| Server templates | Trusted templates with data-only parameters |
+| XML | External resource resolution disabled |
+| WebSockets | Approved origins, authorization and session invalidation through connection lifetime |
+| Unicode identities | Consistent normalization and collision handling across registration, lookup and recovery |
+
+Cross-reference [OWASP Cheat Sheets](https://cheatsheetseries.owasp.org/), [WSTG](https://owasp.org/www-project-web-security-testing-guide/), [agentic guidance](https://genai.owasp.org/), [CWE](https://cwe.mitre.org/) and [CVSS 4](https://www.first.org/cvss/v4.0/). Use vendor notices specific to the observed deployment. No exploit development, load tests or cryptanalysis.

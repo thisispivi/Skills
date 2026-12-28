@@ -13,7 +13,7 @@ Don't ask what reading the code, the repo, the config, `git` or `gh` can answer.
 - publishing an issue that contains security detail;
 - when two readings of the request lead to different work.
 
-Config pre-authorisation (`merge_approval: auto`, `issue_publish: routine`) removes routine questions only. It never covers the list above, required reviews or platform permission prompts.
+Always obtain explicit approval for each proposed issue set and merge batch, including legacy routine and auto configurations. Approval expires on material changes.
 
 ## How
 

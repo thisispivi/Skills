@@ -6,7 +6,7 @@ argument-hint: "[count] [focus]"
 
 # Feature ideas
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md).
 
 **Reads** the project, its issues, the running app when available, the web. **Changes** no code. **Creates** issues only for chosen ideas. **Next** `/dev-skills:plan` for an idea that needs more design, or `/dev-skills:solver issues <numbers>`.
 

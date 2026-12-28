@@ -4,7 +4,9 @@ Copied from plugins/dev-skills/shared by tools/sync.py. Edit the originals there
 - audit.md
 - checks.md
 - config.md
+- finding-example.json
 - issues.md
 - research.md
 - rules.md
+- specialists.md
 - writing.md

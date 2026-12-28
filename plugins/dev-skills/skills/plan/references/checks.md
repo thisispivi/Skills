@@ -8,6 +8,8 @@ In order of authority: CI workflows (required checks first: `gh api repos/{owner
 
 ## Run, in dependency order
 
+In audits use only reviewed, non-mutating commands. If dependencies are missing, ask once before the frozen install below and run it in a scratch clone, never in the owner's worktree. Declined → report the gap. Isolate builds, caches and test writes in disposable scratch space. Never run untrusted project scripts with credentials. Report gaps if isolation is unavailable.
+
 frozen/locked install (never update the lockfile here) → format check (check mode) → lint → type check → unit tests → integration tests (local or disposable services only) → build → end-to-end/visual checks for touched UI → dependency/security audit (informational unless CI requires it) → domain-specific checks.
 
 Run what the risk needs: a docs change doesn't need the e2e suite; a change in shared code does. CI remains the authoritative gate. Long commands in the background; never block past the run's time budget without saving state.

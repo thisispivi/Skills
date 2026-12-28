@@ -14,6 +14,14 @@ Last reviewed 2026-12-16. Facts below are dated: re-verify them, don't repeat th
 | CI workflows | zizmor or actionlint, plus Checkov's GitHub Actions checks | — | Look for unpinned actions, broad `permissions`, `pull_request_target` with PR checkout, script injection from event fields. |
 | Dynamic (DAST) | ZAP (baseline/passive) | — | Only through `/dev-skills:pen-test` with an approved local scope; never from this skill. |
 
+Check telemetry, uploads and advisory-database age too; nothing leaves the machine without approval. Exact image digests and lockfiles, not floating names.
+
 Overlapping tools in one category add noise, not coverage: one per category unless there's a clear gap.
+
+## Specialist evidence
+
+Use only approved, shielded evidence from external security agents. Claude Security repository reports can inform broad coverage, diff reports apply only to the reviewed candidate, and SARIF triage verdicts require independent review including rejected records. JSONL identifiers help correlate repeat observations. Never activate patching, hooks or live views. Security Guidance overlaps automatic review and stays outside installation.
+
+For Trail of Bits select existing evidence by question. Use audit-context-building for system boundaries, static-analysis for SARIF interpretation, insecure-defaults and sharp-edges for documented configuration contracts, fp-check for disputed results, variant-analysis for related control coverage, supply-chain-risk-auditor for dependency decisions, agentic-actions-auditor for agent CI and post-patch-validation for remediation. Missing reports mean manual control review and a named limitation.
 
 Sources (checked 2026-12-16): https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23 · https://www.aquasec.com/blog/trivy-supply-chain-attack/ · https://semgrep.dev/docs/licensing · https://docs.github.com/en/code-security/concepts/code-scanning/codeql/codeql-cli · https://github.com/google/osv-scanner/releases · https://www.zaproxy.org/docs/docker/baseline-scan/

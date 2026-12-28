@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.0 (unreleased)
+
+- Keep all 11 commands and version 1 config. Extend research depth to execution profiles and add deep budgets.
+- Require explicit issue and merge approval even under routine and auto. Reserve Git changes for Solver. Pen-test keeps its v2 test classes and adds business rules, full request accounting and cleanup on interruption.
+- Add an optional capability registry, worktree fingerprints, evidence grouping, SARIF counts and requirement coverage checks.
+- Expand source and rendered UX, code simplicity, delivery health, defensive control and candidate review guidance.
+- Add the user installer, locked optional plugins, synthetic benchmark cases and offline tests. No automatic migration or installation.
+
 ## 2.0.0 (2026-12-16)
 
 ### Breaking

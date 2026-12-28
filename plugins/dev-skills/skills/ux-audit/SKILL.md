@@ -6,7 +6,7 @@ argument-hint: "[routes or components]"
 
 # UX, accessibility and interaction audit
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md).
 
 **Reads** code, the running app in a browser, the web. **Runs** the app locally with fixture data. **Changes** no code. **Creates** issues only after approval. **Next** `/dev-skills:solver issues <numbers>`; after the fixes, re-run to compare measurements.
 
@@ -21,6 +21,8 @@ Arguments: `$ARGUMENTS`
 
 ## 1. Stack and baseline
 
+Review source and rendered behavior separately using the category matrix in checklist.md. If startup, access, fixtures or rendering fail, continue the source review and mark every visual result unverified.
+
 research.md §1 for the UI: framework, router, component library, styling and tokens, state, animation tools, test tools, design-system docs, the approved design direction if `docs/` has one. Start the app with config `runtime` (`start`, wait for `ready` at `url`) or, when it's null, the project's dev command, with fixture data (never real data or production APIs). Baseline: accessibility scan and lab performance (LCP, INP proxy via interaction traces, CLS, long tasks) on key routes; save numbers with route, viewport and build mode.
 
 ## 2. Research
@@ -30,7 +32,7 @@ The framework's and component library's current accessibility and motion guidanc
 ## 3. Walk everything
 
 1. Inventory routes (router config or file routes), roles and shared components; list what can't be reached and why.
-2. Each route at every `ui_viewports` size, keyboard only, with reduced motion (config `reduced_motion_check`), at 200% zoom; dark mode, high contrast and long translated strings if supported. Screenshots inspected, console and failed requests noted.
+2. Each selected route at every `ui_viewports` size, keyboard only, with reduced motion (config `reduced_motion_check`), at 200% zoom; dark mode, high contrast and long translated strings if supported. Screenshots inspected, console and failed requests noted.
 3. Checklist, every instance, not one per type. Run the automated checker alongside.
 4. Native mobile or desktop apps: use their device tools and platform guidelines, not web criteria.
 
@@ -38,10 +40,10 @@ No browser in this host → say the audit is source-level only and mark every vi
 
 ## 4. Motion system (when motion is in scope)
 
-On the repo's tokens and the approved design intent; don't add motion where the product doesn't want it.
+Use product tokens, user needs and approved intent. The following are illustrative options, never universal pass criteria.
 - durations: feedback 100–150 ms, standard 200–250 ms, large surfaces 300–400 ms; exits shorter than entries;
 - easing: ease-out entering, ease-in leaving, one standard curve;
-- small distances (4–16 px), subtle scale (0.95–1); transform and opacity only;
+- small distances (4–16 px), subtle scale (0.95–1); prefer transform and opacity;
 - reduced motion: movement replaced by opacity or nothing, state feedback kept.
 
 ## 5. Report and handoff
