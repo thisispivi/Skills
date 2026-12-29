@@ -13,6 +13,8 @@ All my agent skills in one place, packaged as plugins for Claude Code (and usabl
 
 ### Claude Code
 
+For a reviewed local Dev Skills checkout, start with `python tools/install.py recommended --dry-run`. See [profiles, privacy and troubleshooting](docs/dev-skills-v3.md) before applying changes.
+
 Add this repository as a marketplace once, then install the plugins you want:
 
 ```

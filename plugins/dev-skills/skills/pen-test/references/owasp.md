@@ -9,7 +9,8 @@ Before reviewing or testing anything, check owasp.org and genai.owasp.org for th
 - OWASP Top 10 (web applications)
 - OWASP API Security Top 10
 - OWASP Top 10 for LLM Applications
-- OWASP ASVS (security-audit) and WSTG (pen-test)
+- [ASVS](https://asvs.owasp.org/) and [WSTG](https://owasp.org/www-project-web-security-testing-guide/)
+- [OWASP agentic application risks](https://genai.owasp.org/) for tools and agents. Include a separate row per applicable risk.
 
 Record per list: edition, URL, date checked. If the current edition differs from the last-reviewed IDs below, use the current one and note the change. Without web access, use the IDs below, title the table "editions not verified today" and repeat that in the summary. Never present the list below as current without checking.
 

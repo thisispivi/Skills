@@ -46,3 +46,9 @@ Mark each area reviewed / not applicable / not reviewed (why).
 
 - Deployment environments with approvals, health/readiness checks, rollback procedure, migrations compatible across deploys (expand/contract), backups with a tested restore, structured redacted logs, metrics and alerts on meaningful failures, data retention and privacy.
 - Accessibility, SEO and privacy requirements only where the product needs them.
+
+## Decisions and specialist evidence
+
+Separate demonstrated misconfiguration (expected rule, observed state, impact) from optional improvements (benefit, burden) and unknown permissions. A 404 alone cannot establish absent protection. Check repository roles, token scope, protected deployment gates, migration compatibility across mixed app versions, restore drill evidence and rollback ownership. Never change settings or perform a restore.
+
+Use claude-automation-recommender for repeated manual tasks, claude-md-improver only for the report phase. Resolve contradictory instructions against actual CI and scoped rules. For agent workflows compare approved agentic-actions-auditor evidence with event trust, token permissions, approval gates and output destinations. Use actionlint for workflow expressions and job wiring, zizmor for trust policy, existing Scorecard results for repository signals and SLSA for applicable build provenance. Missing badges or scores are not defects.

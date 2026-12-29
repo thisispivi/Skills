@@ -1,4 +1,6 @@
-# dev-skills
+# dev-skills 3.0
+
+[Installer, profiles, integration matrix and migration](../../docs/dev-skills-v3.md) · [Architecture and sources](../../docs/dev-skills-v3-design.md) · [Registry](scripts/registry.json)
 
 Research and decide first, record approved work as GitHub issues, then let one `solver` deliver them as separate PRs through real green checks. Any language or framework: every skill reads what the repo already uses.
 
@@ -32,7 +34,7 @@ Works best in Claude Code (shell, `gh`, browser, web search). Elsewhere the skil
 | `setup` | Configure | Detects capabilities, saves preferences, proposes tooling as issues. `show`, `edit k=v`, `reset`, `tooling` | Saved config, tooling issues |
 | `project-creator` | Research | New product: discovery, sourced stack and design, docs, bootstrap backlog | Approved issues |
 | `plan` | Research | Any change to an existing project → researched, approved issues | Approved issues |
-| `code-audit` | Research | Structure, naming, cleanup, dependencies, errors, types, tests, performance, reliability, contracts (20 areas) | Report, approved issues |
+| `code-audit` | Research | Structure, naming, cleanup, dependencies, errors, types, tests, performance, reliability, contracts and AI code slop (21 areas) | Report, approved issues |
 | `security-audit` | Research | Threat model, scanners, manual review of code, config and supply chain | Private report, advisories or redacted issues |
 | `pen-test` | Local dynamic | Scoped tests against your own local running app; explicit command only | Redacted report |
 | `ux-audit` | Research | Real browser: journeys, accessibility, interactions, motion, Web Vitals | Report, approved issues |
@@ -42,6 +44,16 @@ Works best in Claude Code (shell, `gh`, browser, web search). Elsewhere the skil
 | `status` | Read-only | Config, run state, CI, backlog, next command | — |
 
 Research commands change no code and create issues only after you approve them. `solver` is the only command that commits, opens PRs or merges.
+
+## Example runs
+
+```
+/dev-skills:code-audit cleanup src --profile quick
+/dev-skills:ux-audit checkout --profile standard
+/dev-skills:repo-audit CI --profile deep
+```
+
+Set `research_depth` during setup for the project default. All profiles preserve approval and verification gates. See the [v3 guide](../../docs/dev-skills-v3.md) for limitations, optional roles and evaluation instructions.
 
 ## Solver forms
 
@@ -100,6 +112,10 @@ Dependent issues wait for their prerequisite to merge. Branch cleanup removes on
 
 Optional companions: [Ponytail](https://github.com/DietrichGebert/ponytail) for simplicity and [Taste](https://github.com/Leonxlnx/taste-skill) for visual design; `setup` offers them, nothing installs them silently.
 
+## Upgrading from 2.x
+
+Keep config version 1. Review the new defaults for deep budgets. Older clients reject new keys, so upgrade teammates before saving them. Legacy routine issue publication and automatic merging now require explicit approval. Discard v2 report cache entries. No command was renamed.
+
 ## Upgrading from 1.x
 
 | 1.x | 2.0 |
@@ -115,4 +131,4 @@ Behaviour changes: merges happen in batches after one approval (configurable) in
 
 ## Layout
 
-`shared/` holds the procedures several skills use and `scripts/devskills.py` the config/state helper; `tools/sync.py` copies into each skill only the files it names. Edit the originals. Tests: `python -m unittest discover plugins/dev-skills/tests`. Routing evals (spend tokens; `plan-not-solver` runs its own scaffold script): `claude plugin eval plugins/dev-skills --runs 1 --ablation none --scaffold --no-publish`. Design notes: [docs/dev-skills-v2-design.md](../../docs/dev-skills-v2-design.md).
+`shared/` holds the procedures several skills use and `scripts/devskills.py` the config/state helper; `tools/sync.py` copies into each skill only the files it names. Edit the originals. Tests: `python -m unittest discover plugins/dev-skills/tests`. Routing evals (spend tokens; `plan-not-solver` runs its own scaffold script): `claude plugin eval plugins/dev-skills --runs 1 --ablation none --scaffold --no-publish`. Historical [v2 design](../../docs/dev-skills-v2-design.md).

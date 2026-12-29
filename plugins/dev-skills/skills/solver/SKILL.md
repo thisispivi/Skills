@@ -6,7 +6,7 @@ argument-hint: "issue N | issues N M | issues all | pr N | prs all | all | resum
 
 # Solver
 
-Execution only: decisions come from issues. Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/ask.md](references/ask.md). Procedures: [references/checks.md](references/checks.md), [references/delivery.md](references/delivery.md), [references/state.md](references/state.md), [references/prs.md](references/prs.md), [references/refactor.md](references/refactor.md), [references/kinds.md](references/kinds.md), [references/issues.md](references/issues.md), [references/writing.md](references/writing.md).
+Execution only: decisions come from issues. Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/ask.md](references/ask.md). Procedures: [references/checks.md](references/checks.md), [references/delivery.md](references/delivery.md), [references/state.md](references/state.md), [references/prs.md](references/prs.md), [references/refactor.md](references/refactor.md), [references/kinds.md](references/kinds.md), [references/issues.md](references/issues.md), [references/writing.md](references/writing.md).
 
 **Reads** the repo, config, issues, PRs, CI. **Changes** branches, commits, PRs, merges, issue state, its run file; only after showing the scope. **Never** deploys, releases, tags or changes repo settings.
 
@@ -27,7 +27,9 @@ Nothing given → show the effective config (`devskills.py config show`) and ask
 
 ## 2. Inventory and preflight
 
-1. Delivery preflight (delivery.md §0): identity, repo, policy, CI, local changes. Record base SHA. No GitHub remote or `gh` → local-only: items come from `.dev-skills/backlog/`, work happens on local branches with local checks, and the run stops before push, PR or merge, reporting the branches.
+For `review`, inspect only and return findings without changing state, branches, issues or PRs.
+
+1. For an explicitly approved local bootstrap issue on an unborn branch, Solver alone may create the minimal initial commit before normal branches. Otherwise use delivery preflight (delivery.md §0): identity, repo, policy, CI, local changes. Record base SHA. No GitHub remote or `gh` → local-only: items come from `.dev-skills/backlog/`, work happens on local branches with local checks, and the run stops before push, PR or merge, reporting the branches.
 2. Fetch the items: `gh issue view <n> --json number,title,body,labels,assignees,state,comments` and linked PRs; PR inventory per prs.md. Paginate; never truncate silently.
 3. Readiness: approved decision, scope and acceptance criteria present; not assigned to someone else; not `needs-decision`. Unready items are listed with what's missing, not implemented.
 4. Deduplicate: an open PR that already implements an issue → process the PR instead.
@@ -42,7 +44,7 @@ One writer, one item at a time; no parallel implementation.
 1. Baseline checks for the area (checks.md). Reproduce bugs first, ideally as a failing test; characterization tests before risky refactors (refactor.md).
 2. Branch from the fresh base (delivery.md §1).
 3. Smallest complete change that meets every acceptance criterion, following the issue's decision and the repo's patterns; kind rules in kinds.md. Docs and tests in the same change. Scope grows → stop, comment findings on the issue, ask to split.
-4. Verify checks, read the full diff as a reviewer. High-risk changes (auth, data migrations, security, public APIs): ask an independent reviewer subagent to try to break it when the host has one; that never replaces required human review.
+4. Map each acceptance criterion to a result, run verify checks and inspect the complete diff. Apply the review gate in delivery.md before committing.
 5. Commit, push, open exactly one PR (delivery.md §2–3). Update the run state at each stage.
 6. Watch PR checks for that head; repair within config `retries` (delivery.md §4).
 7. `per-issue` mode: merge gate now (delivery.md §5) before the next item. `batch`/`pr-only`: next item.

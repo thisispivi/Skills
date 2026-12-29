@@ -1,0 +1,37 @@
+{
+  "repository": "fixture",
+  "revision": "fixture-head",
+  "tree": "fixture-tree",
+  "complete": true,
+  "limitations": [],
+  "findings": [
+    {
+      "id": "UX-A11y-missing-search-name",
+      "cause_key": "search/input-name",
+      "category": "accessibility",
+      "source": "ux-audit",
+      "specialist": "manual",
+      "location": "Search.tsx:9",
+      "severity": "medium",
+      "confidence": "high",
+      "verification": "confirmed",
+      "evidence": "Rendered accessibility tree shows an unnamed input matching the source.",
+      "impact": "Screen reader users cannot identify search.",
+      "root_cause": "Shared search input lacks a label.",
+      "dependencies": [],
+      "effort": "xs",
+      "acceptance": [
+        "Search has an accessible name."
+      ],
+      "regression_tests": [
+        "Query by textbox role and accessible name."
+      ],
+      "standards": [
+        "WCAG 2.2 4.1.2"
+      ],
+      "limitations": [],
+      "preconditions": "Search is visible.",
+      "controls": "Associate a visible label."
+    }
+  ]
+}

@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Local pen test (dynamic, authorized)
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Scope and tests: [references/scope.md](references/scope.md). OWASP lookup and coverage table: [references/owasp.md](references/owasp.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Scope and tests: [references/scope.md](references/scope.md). OWASP lookup and coverage table: [references/owasp.md](references/owasp.md).
 
 **Reads** the code and the local target's responses. **Sends** requests only to the approved local origin. **Changes** only disposable test data inside the approved target. **Creates** issues only after approval.
 
@@ -26,17 +26,18 @@ Fill the scope record in scope.md and get an explicit "yes" to it. Pre-fill the 
 
 ## 2. Plan the tests
 
-Read the threat model or a recent `security-audit` report if one exists. **Every run**, look up the current OWASP WSTG and ASVS editions and the current Top 10, API Top 10 and LLM Top 10 on owasp.org and genai.owasp.org (edition, URL, date checked) before choosing tests; map them to the app's routes and roles. No web access → say which editions are unverified. Pick maintained tools that fit (for example ZAP baseline for passive web checks, the project's own HTTP test client for negative tests); record versions. Prefer the repo's test framework so checks can become regression tests.
+Read the threat model or a recent `security-audit` report if one exists. **Every run**, look up the current OWASP WSTG and ASVS editions and the current Top 10, API Top 10 and LLM Top 10 on owasp.org and genai.owasp.org (edition, URL, date checked) before choosing tests; map them to the app's routes and roles. No web access → say which editions are unverified. Pick maintained tools that fit (for example ZAP baseline for passive web checks, the project's own HTTP test client for negative tests); ask once before installing any; record versions. Prefer the repo's test framework so checks can become regression tests.
 
 ## 3. Run, in order
 
 1. Functional and API smoke with each test role.
-2. Passive checks: security headers, cookies flags, CORS, TLS settings if used, error leakage, exposed debug endpoints, dependency-free reconnaissance of the app's own pages.
-3. Safe negative tests from scope.md: authorization (other user's and other tenant's IDs, role escalation), session (logout, expiry, fixation), input validation (boundary and malformed input with harmless payloads), rate limits within the agreed request budget.
+2. Passive checks: security headers, cookie flags, CORS, TLS settings if used, error leakage, exposed debug endpoints, reconnaissance of the app's own pages.
+3. Safe negative tests from scope.md: authorization (other user's and other tenant's IDs, role escalation), session (logout, expiry, fixation), input validation (boundary and malformed input with harmless payloads), business rules, rate limits within the agreed request budget.
 4. Active scanning only if the scope says so and the owner approved it separately, within the request and time limits.
+5. Always complete approved cleanup, including on interruption. Report data reset, services stopped, residual artifacts and any failed cleanup.
 
-Log every request class, tool and command. Reset the data afterwards per the plan.
+Throughout: count every request, including redirects, retries, browser resources and readiness checks. Disable automatic redirect following and block off-origin traffic before sending. Stop before any limit or if accounting is unreliable. Log every request class, tool and command.
 
 ## 4. Report and handoff
 
-Report (audit.md location rules; never committed by default): the OWASP coverage table from owasp.md (editions looked up this run; "reviewed" means tested dynamically here, otherwise not applicable or not reviewed), approved scope, environment, tool versions, commands, test cases with pass / fail / unverified, evidence redacted, false positives, cleanup done, what passive vs active vs manual coverage means and what a local test can't show. Finding IDs `PT-<area>-<slug>`. Fixes become issues (security channel per issues.md §6) with a regression test that proves the protection. Re-test fixed items with the same scope and fixtures.
+Report (audit.md location rules; never committed by default): the OWASP coverage table from owasp.md (editions looked up this run; "reviewed" means tested dynamically here, otherwise not applicable or not reviewed), approved scope, environment, tool versions, commands, test cases with pass / fail / unverified, evidence redacted, false positives, cleanup done, what passive vs active vs manual coverage means and what a local test can't show. Finding IDs `PT-<area>-<slug>`. Approved fixes become issues (security channel per issues.md §6) with a regression test that proves the protection. Re-test fixed items with the same scope and fixtures.

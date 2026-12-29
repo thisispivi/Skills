@@ -1,0 +1,89 @@
+{
+  "source": "https://github.com/anthropics/claude-plugins-official",
+  "revision": "c9308d8f85c0dd11919e9c9620743e5246980241",
+  "plugins": {
+    "pr-review-toolkit": {
+      "group": "review",
+      "profiles": [
+        "recommended",
+        "full"
+      ],
+      "binary": "",
+      "sha256": "7f4591d3532787cb3be897927c4fe6cb8b468f12ce0b8708f6094a7bb28adf10",
+      "skills": [],
+      "notice": "Apache-2.0, GitHub marketplace, no lifecycle hooks. Model-selected guidance or agents. Review permissions before use.",
+      "entry_hash": "a9225bea67545c6c8f4291b127d0ea9bf104f394452d9596bbedb1925400d687"
+    },
+    "claude-code-setup": {
+      "group": "setup",
+      "profiles": [
+        "recommended",
+        "full"
+      ],
+      "binary": "",
+      "sha256": "2d58a79795fed1c790a85d50f957dbaa942dda512eb86a05776f4d52290cc0cc",
+      "skills": [
+        "claude-automation-recommender"
+      ],
+      "notice": "Apache-2.0, GitHub marketplace, no lifecycle hooks. Model-selected guidance or agents. Review permissions before use.",
+      "entry_hash": "a949f85cc01f5153b99564578b594ef9a34a65bb7eaa58c4736185084fda90c2"
+    },
+    "claude-md-management": {
+      "group": "instructions",
+      "profiles": [
+        "full"
+      ],
+      "binary": "",
+      "sha256": "688dc0fd903e6a3a40e7ea5fbb6cf4c0b60c6b3d82a7142e821d79a08e84dc73",
+      "skills": [
+        "claude-md-improver"
+      ],
+      "notice": "Apache-2.0, GitHub marketplace, no lifecycle hooks. Model-selected guidance or agents. Review permissions before use.",
+      "entry_hash": "bea864472e2b415f4f7a46210fcf490d9c9f4932c567ffd9c9de784d103c2576"
+    },
+    "frontend-design": {
+      "group": "frontend",
+      "profiles": [
+        "full"
+      ],
+      "binary": "",
+      "sha256": "3c7fbe636de66b461f87a38e4a48d571303f17db3264424f2a12dd1ad7fe4173",
+      "skills": [
+        "frontend-design"
+      ],
+      "notice": "Apache-2.0, GitHub marketplace, no lifecycle hooks. Model-selected guidance or agents. Review permissions before use.",
+      "entry_hash": "48d730e3e0a5204a11359acec4029065d4fb886d4751f6528ae90dd47d9c6be9"
+    },
+    "skill-creator": {
+      "group": "development",
+      "profiles": [
+        "full"
+      ],
+      "binary": "",
+      "sha256": "ff76f2af1436838b5fb62ed12296484c7323d30b3f5a81263d2a4851797affa1",
+      "skills": [
+        "skill-creator"
+      ],
+      "notice": "Apache-2.0, GitHub marketplace, no lifecycle hooks. Model-selected guidance or agents. Can invoke paid evaluations and localhost viewer with external fonts.",
+      "entry_hash": "65e03eda4fc0118dce14baf4ddbc05a755ef3bf51fc4680ab501d56c7518ce3a"
+    },
+    "pyright-lsp": {
+      "group": "python",
+      "profiles": [],
+      "binary": "pyright-langserver",
+      "sha256": "148dc1bb128a143b1c4da6e6e5207ebb4589e611dfbea34c57efd9ea70c06cbb",
+      "skills": [],
+      "notice": "Apache-2.0, GitHub marketplace, no lifecycle hooks. Starts pyright-langserver for matching files.",
+      "entry_hash": "4c9257a7073ace85d83c7278848cbfda828331b635c34ef3fcd285c43b17d02f"
+    },
+    "typescript-lsp": {
+      "group": "typescript",
+      "profiles": [],
+      "binary": "typescript-language-server",
+      "sha256": "1c9ea3b14e81621dba10711c8f180bda86fdbbfb82198ad1aaf17fc0060866e9",
+      "skills": [],
+      "notice": "Apache-2.0, GitHub marketplace, no lifecycle hooks. Starts typescript-language-server for matching files.",
+      "entry_hash": "3050218ff0a48db9c01b8c8bbdf419e74cc08c39f731536f2cb0983777419fe2"
+    }
+  }
+}

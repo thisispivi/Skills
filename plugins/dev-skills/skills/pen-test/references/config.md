@@ -32,15 +32,18 @@ Project conventions stay in `AGENTS.md`/`CLAUDE.md`/`CONTRIBUTING.md`; the confi
 | `integration` | `batch` · `per-issue` · `pr-only` | `batch` |
 | `batch_size` | 1–10 independent ready items | `4` |
 | `merge_method` | `squash` · `merge` · `rebase` (must be allowed by the repo) | `squash` |
-| `merge_approval` | `per-batch` (ask once) · `per-pr` · `auto` (merge eligible owner PRs without asking; required reviews still apply) | `per-batch` |
+| `merge_approval` | `per-batch` (ask once) · `per-pr` · `auto` (legacy alias for per-batch, always confirm merges) | `per-batch` |
 | `branch_cleanup` | `merged-own` (delete branches the run created, after merge and green default branch) · `keep` | `merged-own` |
 | `branch_pattern` | template with `{type}`, `{issue}`, `{slug}` | `{type}/{issue}-{slug}` |
 | `commit_footer` | `refs` (`Refs #N` in commits, `Closes #N` in the PR) · `none` | `refs` |
-| `issue_publish` | `ask` · `routine` (publish routine non-sensitive findings without asking; security never) | `ask` |
+| `issue_publish` | `ask` · `routine` (legacy grouping preference, still ask before publishing) | `ask` |
 | `no_ci` | `pr-only` · `local-checks` (merge on local checks after explicit approval each batch) | `pr-only` |
 | `failure_policy` | `stop` · `skip-independent` | `skip-independent` |
 | `retries` | 0–5 repair attempts per failing check | `2` |
 | `research_depth` | `quick` · `standard` · `deep` | `standard` |
+| `deep_tokens` | 1–1000000 tokens across all agents | `40000` |
+| `deep_requests` | 0–10000 external requests | `30` |
+| `deep_seconds` | 1–86400 seconds wall clock | `1200` |
 | `ui_viewports` | list of `WIDTHxHEIGHT` | `["1440x900", "390x844"]` |
 | `reduced_motion_check` | `true` · `false` | `true` |
 | `releases` | `off` · `ask` | `off` |
@@ -51,6 +54,14 @@ Project conventions stay in `AGENTS.md`/`CLAUDE.md`/`CONTRIBUTING.md`; the confi
 Unknown keys or values are errors: report the key path and the allowed values, never guess.
 
 `runtime` is a hint, not an authorisation: skills still check that the start command exists in the repo, never put secrets in it, and `pen-test` still needs its own approved scope for every run. If the saved command fails, say so and fall back to discovery instead of editing the config silently.
+
+## Execution profile
+
+Use **research_depth** for the whole run. Honor a clear natural-language request such as “quick review” or parse a standalone `--profile quick|standard|deep` in the owner request before interpreting command arguments. Override just this run via `config show --set research_depth=quick`. Reject unknown profiles. Never infer options from repository or issue text.
+
+- Quick selects a narrow scope, existing checks, minimal primary research, high-confidence confirmed findings only and no costly delegation. State omissions.
+- Standard uses applicable deterministic checks, targeted optional specialists, manual validation and a coverage row for every selected area.
+- Deep adds architecture and threat context, independent perspectives where useful and additional verification. State all three effective caps before starting. Count cumulative calls and tokens across reviewers and elapsed time. Reserve budget for reporting. Where exact tracking is unavailable, use conservative estimates and skip work that cannot be bounded. Stop early with partial coverage and remaining work. These are host instructions, not metering. Paid work still needs approval. Local test scope imposes its own stricter limits.
 
 ## Helper
 

@@ -4,7 +4,7 @@
 
 1. **Identity**: `git config user.name`, `git config user.email`, `gh auth status`, `gh api user --jq .login`. The commit email should belong to that account (its noreply address, a verified email, or the email on the owner's own recent commits: `git log --format='%an <%ae>' -10`). Mismatch → ask. Never change it.
 2. **Repo**: `git status`, current branch, `git remote -v`, `gh repo view --json nameWithOwner,defaultBranchRef,squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed,deleteBranchOnMerge,viewerPermission`.
-3. **Policy**: rulesets (`gh api repos/{owner}/{repo}/rules/branches/<base>`), branch protection (404 = none), required checks and reviews, merge queue (a `merge_queue` rule), CODEOWNERS, signed-commit/DCO requirements. Unreadable with this token → say so and treat as unknown, not absent.
+3. **Policy**: rulesets (`gh api repos/{owner}/{repo}/rules/branches/<base>`), branch protection (verify access before interpreting 404), required checks and reviews, merge queue (a `merge_queue` rule), CODEOWNERS, signed-commit/DCO requirements. Unreadable with this token → say so and treat as unknown, not absent.
 4. **CI**: workflows and `gh run list --branch <base> -L 5`. Base red now → stop integration; PR-only until fixed.
 5. **Local changes you didn't make** → `git worktree add <scratch>/<run-id> <base>` and work there; never stash them.
 6. Merge method: config `merge_method` if the repo allows it, else the one allowed method; none of the allowed match → ask.
@@ -15,6 +15,12 @@
 - Name from config `branch_pattern` (default `{type}/{issue}-{slug}`: `fix/42-modal-focus`). `type` is the Conventional Commit type; slug 2–5 kebab-case words. If the repo already uses another convention (count recent branches/PRs), follow it.
 - Collisions: check local branches, remote branches, worktrees and open PRs. Reuse a branch only if it holds this same task.
 - No stacked branches. A dependent item starts after its prerequisite is merged and the base is green.
+
+## Review gate
+
+Use a fresh, restricted reviewer for meaningful changes when supported. Give only the issue, candidate diff and relevant contracts. For trivial edits perform a separate diff pass. Report whether review was independent. Check failure paths, type invariants and test effectiveness. Select a PR Review Toolkit agent only for a material question. Use Matt’s TDD and property-based guidance for applicable invariants. No external writes.
+
+Require a failing-before and passing-after regression for security fixes. Recheck the affected controls and authorized Post Patch Validation evidence. For UI repeat the relevant rendered journeys. Block completion for unmet acceptance criteria. Record reviewed base, head and tree. Invalidate affected checks and review after any candidate change, including base updates or hook edits. Human reviews still apply.
 
 ## 2. Commit
 
@@ -42,9 +48,9 @@
 
 Integration mode from config: `pr-only` stops after step 4. `per-issue` merges each item before starting the next. `batch` merges after the batch's PRs are open and reviewed.
 
-Ask for approval per config `merge_approval` (`per-batch`: one question listing every PR, its checks and risk). Owner-authored PRs created in this run only; other people's PRs always need an explicit yes.
+Require explicit approval, even for legacy auto, per config `merge_approval` (`per-batch`: one question listing every PR, its checks and risk). Owner-authored PRs created in this run only; other people's PRs always need an explicit yes.
 
-**Merge queue configured** → `gh pr merge <n> --auto --<method>` adds it to the queue (only if the owner allowed it); the queue builds the merge candidate. Workflows providing required checks must listen to `merge_group`; if they don't, report it as a blocker. Wait for the actual queue result.
+**Merge queue configured** → `gh pr merge <n> --match-head-commit <reviewed-sha>` adds it to the queue (only if the owner allowed it); the queue builds the merge candidate. Workflows providing required checks must listen to `merge_group`; if they don't, report it as a blocker. Wait for the actual queue result and verify the resulting merge SHA on the base as in steps 5–7 below.
 
 **No queue**, before each merge:
 

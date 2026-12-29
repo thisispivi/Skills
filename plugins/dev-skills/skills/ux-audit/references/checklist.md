@@ -1,6 +1,6 @@
 # UX audit checklist
 
-Check every instance in the app, not one example per type.
+Check every instance in the selected scope, not one example per type.
 
 ## Components and interactions
 
@@ -43,6 +43,34 @@ Check every instance in the app, not one example per type.
 ## Performance
 
 - Interaction latency (INP), layout shift (CLS), long tasks during animations.
-- Animations on `transform`/`opacity` only; no animating large surfaces or long lists.
+- Measure layout and paint costs, particularly on large surfaces or lists.
 - Listener and timer cleanup after unmount; no leaks after repeated open/close.
 - Bundle growth from added libraries.
+
+## Independent coverage matrix
+
+Give each row separate source and rendered status, evidence, impact and limitations. Start with product identity, task, audience and design system. A repeated pattern alone is not a defect.
+
+| Area | Compare |
+|---|---|
+| AI UI slop | Generic repeated sections, nested cards, gratuitous borders, badges, gradients and explanatory filler against actual information needs |
+| Hierarchy | First scan and primary action against task priority |
+| Typography | Scale, line length, legibility and font fallback |
+| Color and contrast | Computed foreground and background pairs across states, themes and non-color cues |
+| Spacing and composition | Alignment, grouping, wasted space and clipping |
+| Density | Useful records visible and comparisons possible at each width |
+| System consistency | Equivalent actions and variants across screens |
+| Components and tokens | Source literals and local duplicates against shared primitives and computed values |
+| Accessibility | Keyboard, names, focus, semantics and zoom alongside axe incomplete results |
+| Responsive behavior | Breakpoints and widths between them, touch and reflow |
+| Journeys | Required steps, unnecessary confirmations and recovery |
+| Navigation | Back, deep links, current location and focus |
+| Forms | Labels, validation, retained input and resubmission |
+| Tables and charts | Units, scales, missing values, keyboard and text alternatives |
+| States | Loading, empty, failure, retry and success with stable reserved space |
+| Motion and micro-interactions | Interrupt, reverse, navigate away and reopen mid-transition. Verify focus, final state and reduced motion |
+| UI performance | Repeated lab traces, build, viewport, throttling, shifts, long tasks and outliers. Never infer field INP |
+| Localization and unusual data | Long tokens, RTL, pluralization, zero, null, extreme dates and counts |
+| Console and network | Correlate failed requests and errors with actions. Omit headers, query strings and bodies |
+
+Use Vercel web-design-guidelines bundled rules for source. When installed and trusted, run local `impeccable detect <source-directory>` in scratch and compare hits with the Impeccable critique rubric. Consult Emil’s improve-animations, emil-design-eng and break-ui for motion, interactions and unusual fixture states. Skip any edit or hook phase. Use Playwright CLI or a host browser against the isolated local app, axe-core per reachable state and Lighthouse on representative local builds. Block external traffic and use fake data. No browser means no visual confirmation.

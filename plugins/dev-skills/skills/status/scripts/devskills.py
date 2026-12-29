@@ -37,6 +37,9 @@ DEFAULTS = {
     "failure_policy": "skip-independent",
     "retries": 2,
     "research_depth": "standard",
+    "deep_tokens": 40000,
+    "deep_requests": 30,
+    "deep_seconds": 1200,
     "ui_viewports": ["1440x900", "390x844"],
     "reduced_motion_check": True,
     "releases": "off",
@@ -58,7 +61,8 @@ CHOICES = {
     "releases": ["off", "ask"],
 }
 
-RANGES = {"batch_size": (1, 10), "retries": (0, 5)}
+RANGES = {"batch_size": (1, 10), "retries": (0, 5), "deep_tokens": (1, 1000000),
+          "deep_requests": (0, 10000), "deep_seconds": (1, 86400)}
 OPTIONAL_SKILLS = {"ponytail", "taste"}
 BRANCH_FIELDS = {"type", "issue", "slug"}
 RUNTIME_DEV = ["native", "docker", "compose"]
@@ -192,8 +196,10 @@ def effective(layers):
     config = json.loads(json.dumps(DEFAULTS))
     sources = {key: "default" for key in DEFAULTS}
     for name, layer in layers:
-        if not layer:
+        if layer is None:
             continue
+        if not isinstance(layer, dict):
+            raise ConfigError([name + ": expected an object"])
         problems = validate(dict(layer, version=layer.get("version", CURRENT_VERSION)))
         if problems:
             raise ConfigError(["%s: %s" % (name, p) for p in problems])
@@ -239,7 +245,9 @@ def load_json(path):
 def write_json(path, data):
     """Write JSON with a trailing newline, creating parent folders."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
+    with path.open("w", encoding="utf8", newline="\n") as stream:
+        json.dump(data, stream, indent=2)
+        stream.write("\n")
 
 
 def check_transition(current, new, reconciled=False):
@@ -347,6 +355,8 @@ def cmd_state(args):
         print(run["run_id"])
         return
     run_id = getattr(args, "run_id", None)
+    if run_id and not re.fullmatch(r"[0-9]{8}-[0-9]{6}", run_id):
+        raise ValueError("invalid run ID")
     path = runs / (run_id + ".json") if run_id else latest_run(runs)
     if not path or not path.exists():
         raise ValueError("no run found in %s" % runs)

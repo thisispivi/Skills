@@ -117,3 +117,11 @@ Order: the language's standard library or platform API → a dependency already 
 **R4 API contracts and compatibility**
 - One source of truth for request/response types and schemas; drift between server, client, docs and tests.
 - Breaking changes without versioning or deprecation; inconsistent error format; undocumented public behaviour.
+
+## A1 AI code slop
+
+Review symptoms without guessing authorship. Trace a representative task through forwarding wrappers and speculative configuration. Identify the responsibility lost if each layer disappeared. Compare duplicated schemas, dependencies and reimplemented utilities with real consumers and the standard library. Verify API calls against installed declarations. Check assertions, warning suppressions, stale comments, silent defaults and tests that would still pass if behavior vanished. Cross-link D1–D4, E1–E4 and R1–R4 once per cause. Require concrete maintenance cost or user impact.
+
+Select by actual stack and existing commands. Python might use Ruff, mypy and pytest, Go vet and tests, Rust Clippy and cargo test, JVM the configured Gradle or Maven checks. For TypeScript distinguish tsc no-emit diagnostics, ESLint policy, Knip unused entry points, dependency-cruiser layer violations and jscpd repeated text. Check generated files, dynamic routes and public exports manually. Only for explicit deep test analysis use mutation-testing guidance and existing Stryker in disposable space under a time cap. Surviving equivalent mutations prove nothing.
+
+For boundaries and language consult Matt's architecture, deep interface and domain rubrics. For simplicity use opted-in Ponytail review. Use Vercel React and Composition only for React components. Match PR toolkit to types, tests or failure paths. Property-based testing suits round trips and invariants. No competing ticket, implementation or PR commands.
