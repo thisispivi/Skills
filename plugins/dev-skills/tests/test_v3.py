@@ -38,6 +38,18 @@ class Inventory(Temporary):
         (self.root / "package-lock.json").write_text('{"packages":{"node_modules/react":{"version":"19.0.0"}}}')
         subprocess.run(["git", "-C", str(self.root), "add", "."], check=True)
 
+    def test_workspace_package_tools(self):
+        app = self.root / "apps/web"
+        for folder in (app / "node_modules/.bin", app / "node_modules/axe-core", self.root / "stray/node_modules/.bin"):
+            folder.mkdir(parents=True)
+        (app / "package.json").write_text("{}")
+        (app / "node_modules/.bin/knip").write_text("")
+        (app / "node_modules/axe-core/package.json").write_text("{}")
+        (self.root / "stray/node_modules/.bin/eslint").write_text("")
+        with patch("inventory.shutil.which", return_value=None):
+            caps = inventory.snapshot(self.root, "code")["capabilities"]
+        self.assertEqual([caps[key] for key in ("knip", "axe-core", "eslint")], ["present", "present", "unavailable"])
+
     def test_inventory(self):
         data = inventory.snapshot(self.root, "app")
         self.assertEqual(data["revision"], "unborn")

@@ -28,8 +28,11 @@ def registry():
     return json.loads((HERE / "registry.json").read_text("utf8"))
 
 
-def capabilities(host, plugins=(), exposed=(), home=None, repo=None):
-    """Plugin metadata never grants access. Live exposure comes from the operator."""
+def capabilities(host, plugins=(), exposed=(), home=None, repo=None, packages=()):
+    """Plugin metadata never grants access. Live exposure comes from the operator.
+
+    Workspaces install tools per package, so packages lists the folders to check besides repo.
+    """
     home = home or Path.home()
     roots = []
     if host == "codex":
@@ -40,6 +43,7 @@ def capabilities(host, plugins=(), exposed=(), home=None, repo=None):
         raise ValueError("unknown capability")
     if repo and roots:
         roots.append(repo / (".claude/skills" if host == "claude" else ".agents/skills"))
+    modules = [folder / "node_modules" for folder in {repo, *packages} if folder]
     result = {}
     for row in registry():
         name, kind = row["id"], row["method"]
@@ -47,11 +51,11 @@ def capabilities(host, plugins=(), exposed=(), home=None, repo=None):
         state = "unavailable"
         if kind == "cli":
             exe = name.split()[0]
-            local = repo and any((repo / "node_modules/.bin" / (exe + ext)).is_file() for ext in ("", ".cmd"))
+            local = any((m / ".bin" / (exe + ext)).is_file() for m in modules for ext in ("", ".cmd"))
             if shutil.which(exe) or local:
                 state = "present"
         elif kind == "library":
-            if repo and (repo / "node_modules" / name / "package.json").is_file():
+            if any((m / name / "package.json").is_file() for m in modules):
                 state = "present"
         elif kind == "reference" and any((r / short / "SKILL.md").is_file() for r in roots):
             state = "present"
@@ -122,7 +126,9 @@ def snapshot(repo, scope, profile=None, host="other", exposed=(), context=None, 
         head = "unborn"
     status = git(root, "status", "--porcelain=v1", "-z", "-uall")
     names = git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
-    caps = capabilities(host, plugins, exposed, repo=root)
+    manifests = (root / os.fsdecode(raw) for raw in names.split(b"\0") if raw.rpartition(b"/")[2] == b"package.json")
+    packages = {path.parent for path in manifests if path.resolve().is_relative_to(root)}
+    caps = capabilities(host, plugins, exposed, repo=root, packages=packages)
     result = dict(repository=digest(str(root.resolve())), revision=head, dirty=bool(status),
                   scope=scope, profile=config["research_depth"], host=host, capabilities=caps,
                   unread=0, modules=[], locks=[], entrypoints=[], deployment=[], checks=[], frameworks={},
@@ -183,7 +189,7 @@ def snapshot(repo, scope, profile=None, host="other", exposed=(), context=None, 
     result["tree"] = tree.hexdigest()
     result["candidates"] = candidates(scope, result["profile"], languages, result["frameworks"], caps,
                                       config["optional_skills"])
-    result["fingerprint"] = digest([result, config, context, plugins, registry(), "3.0.0"])
+    result["fingerprint"] = digest([result, config, context, plugins, registry(), "3.0.1"])
     result["reusable"] = bool(head != "unborn" and not result["limitations"] and isinstance(context, dict) and
                               all(context.get(key) for key in ("tools", "advisories", "deployment", "dependencies", "policy")))
     return result

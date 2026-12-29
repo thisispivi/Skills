@@ -1,6 +1,10 @@
 # Changelog
 
-## 3.0.0 (unreleased)
+## 3.0.1 (2026-12-29)
+
+- Detect tools installed inside a workspace package, not only at the repository root.
+
+## 3.0.0 (2026-12-29)
 
 - Keep all 11 commands and version 1 config. Extend research depth to execution profiles and add deep budgets.
 - Require explicit issue and merge approval even under routine and auto. Reserve Git changes for Solver. Pen-test keeps its v2 test classes and adds business rules, full request accounting and cleanup on interruption.
