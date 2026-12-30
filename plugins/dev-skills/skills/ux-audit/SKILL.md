@@ -6,7 +6,7 @@ argument-hint: "[routes or components]"
 
 # UX, accessibility and interaction audit
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/audit.md](references/audit.md), [references/research.md](references/research.md), [references/checks.md](references/checks.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Checklist: [references/checklist.md](references/checklist.md). Tool coverage: [references/needs.md](references/needs.md) (group `ui`).
 
 **Reads** code, the running app in a browser, the web. **Runs** the app locally with fixture data. **Changes** no code. **Creates** issues only after approval. **Next** `/dev-skills:solver issues <numbers>`; after the fixes, re-run to compare measurements.
 
@@ -27,13 +27,13 @@ research.md §1 for the UI: framework, router, component library, styling and to
 
 ## 2. Research
 
-The framework's and component library's current accessibility and motion guidance at installed versions; built-in platform features for transitions and reduced motion; an animation library only if built-ins can't do the job; the automated accessibility checker that fits the repo's tests (for example axe with Playwright). If Taste is enabled in config `optional_skills`, use it as a supplementary design critique only.
+The framework's and component library's current accessibility and motion guidance at installed versions; built-in platform features for transitions and reduced motion; an animation library only if built-ins can't do the job; the automated accessibility checker that fits the repo's tests (for example axe with Playwright). A design skill enabled in config `optional_skills` is a supplementary critique only: Impeccable for apps and dashboards, Taste for showcase sites. Modern Web Guidance is a technical reference for native dialogs, popovers, forms and transitions, with their fallbacks; it does not judge the look. Check each suggestion against the browsers the project supports. Any proposal that changes the look comes with two or three visible examples (rendered mockups or screenshots) before the owner decides.
 
 ## 3. Walk everything
 
 1. Inventory routes (router config or file routes), roles and shared components; list what can't be reached and why.
 2. Each selected route at every `ui_viewports` size, keyboard only, with reduced motion (config `reduced_motion_check`), at 200% zoom; dark mode, high contrast and long translated strings if supported. Screenshots inspected, console and failed requests noted.
-3. Checklist, every instance, not one per type. Run the automated checker alongside.
+3. Checklist, every instance, not one per type. Run the automated checker alongside. A page that shows only an error can still pass it: confirm the expected content is there, signed out and signed in with at least one record of each kind. Walk a production build when it starts, because development overlays take keyboard focus.
 4. Native mobile or desktop apps: use their device tools and platform guidelines, not web criteria.
 
 No browser in this host → say the audit is source-level only and mark every visual finding unverified. Never claim a visual pass from code.

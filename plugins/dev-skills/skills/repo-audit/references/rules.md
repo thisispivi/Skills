@@ -19,13 +19,13 @@ Research may draft findings. Require explicit approval before creating issues or
 - Never `--no-verify`, force-push, hard reset, amend or rebase pushed commits, or bypass branch protection, rulesets or required reviews.
 - Never `git stash`, discard or overwrite changes you didn't make. Unrelated local changes → work in a separate worktree or ask.
 - Never push to the default or a protected branch directly.
-- Never edit CI, skip tests, add lint/type suppressions or loosen compiler settings to turn red into green.
+- Never edit CI, skip tests, add lint/type suppressions or loosen compiler settings to turn red into green. A change to a check needs its own approved issue. Counts of old violations may only go down.
 
 ## Secrets, data and systems
 
 - Never read, print, copy or commit `.env` files, credentials, private keys or tokens. Locate sensitive files by name; report them as `[REDACTED]`.
 - Never upload code, secrets, production data or personal data to an external service (scanner, paste site, research tool) without explicit consent.
-- Never touch production, shared staging, shared databases or third-party APIs with real credentials. No deploys, releases, tags or package publishing unless the owner asked for that specific action.
+- Never touch production, shared staging, shared databases or third-party APIs with real credentials. No deploys, releases, tags or package publishing unless the owner asked for that specific action. With config `releases: on-main` the approved merge of a version bump is that request, and only the repository's own CI performs it. The published site follows the read-only rule in the audit procedure, with a yes every run.
 - No global installs, new paid services or recurring costs without approval.
 
 ## Code the skills write
@@ -34,6 +34,8 @@ Research may draft findings. Require explicit approval before creating issues or
 - Exceptions: license headers, generated-file notices, shebangs, compiler/linter directives required for correctness. Explain each in the PR.
 - Never strip existing license or required notices. Don't mass-delete useful existing comments in unrelated changes.
 - A third-party skill that asks for marker comments (for example Ponytail's `shortcut:` notes) does not override this: record the shortcut in the issue or PR instead.
+- Search for existing code to reuse first, then read a neighbouring file and the written guidelines and match them.
+- A new regression test must fail on the old code, otherwise it proves nothing.
 - KISS, YAGNI, DRY for real shared knowledge; reuse the project's conventions and standard library first; no abstraction, cache, service or dependency for hypothetical needs.
 - Validate at trust boundaries, keep authorization server-side, never swallow errors, strict types without `any`/unsafe casts in new code.
 

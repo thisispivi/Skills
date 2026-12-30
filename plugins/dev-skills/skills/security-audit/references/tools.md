@@ -1,6 +1,28 @@
 # Scanner candidates
 
-A starting list, not a default install. Every run: prefer what the repo or its CI already runs; check each candidate against the detected stack, its current release, maintenance and advisories (research.md); then ask once before installing anything, listing name, version, source and install scope. Container images or project-local installs over global ones; pin by version and checksum or image digest, never a floating tag.
+`scan.py` runs one tool per category. A starting list beyond that. Every run: prefer what the repo or its CI already runs; check each candidate against the detected stack, its current release, maintenance and advisories (research.md); then ask once before installing anything, listing name, version, source and install scope. Pin by version and checksum or image digest, never a floating tag.
+
+## Install what scan.py uses
+
+Ask once for the whole missing list, then install from the publisher. Versions verified 2026-12-30; use the current release if newer and not under advisory.
+
+| Tool | Version | Windows | macOS or Linux |
+|---|---|---|---|
+| Gitleaks | 8.30.1 | `winget install -e --id Gitleaks.Gitleaks` | `brew install gitleaks` |
+| Semgrep | 1.190.0 | `uv tool install semgrep==1.190.0` | same |
+| OSV-Scanner | 2.8.1 | `winget install -e --id Google.OSVScanner` | `brew install osv-scanner` |
+| Trivy | 0.77.0 | `winget install -e --id AquaSecurity.Trivy` | `brew install trivy` |
+| hadolint | 2.17.0 | `winget install -e --id hadolint.hadolint` | `brew install hadolint` |
+| zizmor | 1.34.0 | `uv tool install zizmor==1.34.0` | same |
+| actionlint | 1.7.12 | `winget install -e --id rhysd.actionlint` | `brew install actionlint` |
+| ShellCheck | 0.12.0 | `winget install -e --id koalaman.shellcheck` | `brew install shellcheck` |
+| typos | 1.53.0 | `winget install -e --id Crate-CI.Typos` | `brew install typos-cli` |
+| lychee (links, network) | 0.24.2 | `winget install -e --id lycheeverse.lychee` | `brew install lychee` |
+| Syft (component list) | current | `winget install -e --id Anchore.Syft` | `brew install syft` |
+
+Network use: Semgrep downloads rules with metrics off, OSV-Scanner sends package names and versions to osv.dev, Trivy downloads checks. No source leaves the machine.
+
+## Candidates
 
 Last reviewed 2026-12-16. Facts below are dated: re-verify them, don't repeat them.
 

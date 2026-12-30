@@ -86,7 +86,7 @@ class EffectiveTest(unittest.TestCase):
 
     def test_nested_merge_keeps_other_keys(self):
         config, _ = devskills.effective([("shared", {"version": 1, "optional_skills": {"taste": True}})])
-        self.assertEqual(config["optional_skills"], {"ponytail": False, "taste": True})
+        self.assertEqual(config["optional_skills"], {"ponytail": False, "taste": True, "impeccable": False, "modern_web": False})
 
     def test_invalid_layer_names_its_source(self):
         with self.assertRaises(devskills.ConfigError) as ctx:

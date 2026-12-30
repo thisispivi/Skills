@@ -6,7 +6,7 @@ Standard library only, Python 3.9+.
   devskills.py config show [--set KEY=VALUE ...] [--json]
   devskills.py config validate FILE
   devskills.py config diff FILE
-  devskills.py state new --scope TEXT --integration MODE --base BRANCH --base-sha SHA --item REF:KIND ...
+  devskills.py state new --scope TEXT --integration MODE --base BRANCH --base-sha SHA --item REF:KIND[:ISSUES] ...
   devskills.py state set RUN_ID REF STAGE [FIELD=VALUE ...] [--reconciled]
   devskills.py state show [RUN_ID]
 
@@ -27,6 +27,8 @@ DEFAULTS = {
     "base_branch": None,
     "integration": "batch",
     "batch_size": 4,
+    "work_unit": "epic",
+    "epic_max_issues": 8,
     "merge_method": "squash",
     "merge_approval": "per-batch",
     "branch_cleanup": "merged-own",
@@ -43,7 +45,9 @@ DEFAULTS = {
     "ui_viewports": ["1440x900", "390x844"],
     "reduced_motion_check": True,
     "releases": "off",
-    "optional_skills": {"ponytail": False, "taste": False},
+    "published_url": None,
+    "declined_needs": {},
+    "optional_skills": {"ponytail": False, "taste": False, "impeccable": False, "modern_web": False},
     "labels": {},
     "runtime": None,
 }
@@ -58,17 +62,21 @@ CHOICES = {
     "no_ci": ["pr-only", "local-checks"],
     "failure_policy": ["stop", "skip-independent"],
     "research_depth": ["quick", "standard", "deep"],
-    "releases": ["off", "ask"],
+    "releases": ["off", "ask", "on-main"],
+    "work_unit": ["epic", "issue"],
 }
 
-RANGES = {"batch_size": (1, 10), "retries": (0, 5), "deep_tokens": (1, 1000000),
+RANGES = {"batch_size": (1, 10), "epic_max_issues": (2, 10), "retries": (0, 5), "deep_tokens": (1, 1000000),
           "deep_requests": (0, 10000), "deep_seconds": (1, 86400)}
-OPTIONAL_SKILLS = {"ponytail", "taste"}
+OPTIONAL_SKILLS = {"ponytail", "taste", "impeccable", "modern_web"}
 BRANCH_FIELDS = {"type", "issue", "slug"}
 RUNTIME_DEV = ["native", "docker", "compose"]
 RUNTIME_DEPLOY = ["none", "static", "paas", "serverless", "containers", "vm", "other"]
 RUNTIME_KEYS = {"dev", "start", "url", "ready", "deploy"}
 LOCAL_URL = re.compile(r"^https?://(localhost|127\.0\.0\.1|\[::1\]|[a-z0-9-]+\.localhost)(:\d{1,5})?(/\S*)?$")
+PUBLISHED_URL = re.compile(r"^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+(/[^\s?#@]*)?$")
+NEED_ID = re.compile(r"^[a-z0-9-]+(/[a-z0-9+]+)?$")
+DECISION = re.compile(r"^\d{4}-\d{2}-\d{2} \S")
 VIEWPORT = re.compile(r"^[1-9]\d{1,4}x[1-9]\d{1,4}$")
 BRANCH_NAME = re.compile(r"^(?!/)(?!.*//)(?!.*\.\.)[A-Za-z0-9._/-]+(?<!/)$")
 
@@ -78,7 +86,7 @@ MAIN_STAGES = [
 ]
 SIDE_STAGES = ["blocked", "needs-decision", "failed", "cancelled", "skipped", "pr-only"]
 TERMINAL = {"done", "cancelled", "skipped"}
-ITEM_KINDS = {"issue", "pr"}
+ITEM_KINDS = {"issue", "pr", "epic"}
 
 
 class ConfigError(ValueError):
@@ -150,6 +158,14 @@ def _check_value(key, value):
         return problems
     if key == "runtime":
         return _check_runtime(value)
+    if key == "published_url":
+        if value is None or (isinstance(value, str) and PUBLISHED_URL.match(value)):
+            return []
+        return ["published_url: must be null or an https address without credentials or query"]
+    if key == "declined_needs":
+        if not isinstance(value, dict) or not all(NEED_ID.match(k) and isinstance(v, str) and DECISION.match(v) for k, v in value.items()):
+            return ["declined_needs: must map a need ID to \"YYYY-MM-DD reason\""]
+        return []
     if key == "labels":
         if not isinstance(value, dict) or not all(isinstance(k, str) and isinstance(v, str) and v for k, v in value.items()):
             return ["labels: must map taxonomy labels to existing label names (strings)"]
@@ -254,7 +270,7 @@ def check_transition(current, new, reconciled=False):
     """Raise ValueError unless an item may move from current to new stage."""
     if new not in MAIN_STAGES and new not in SIDE_STAGES:
         raise ValueError("unknown stage %r; stages: %s" % (new, ", ".join(MAIN_STAGES + SIDE_STAGES)))
-    if reconciled or new in SIDE_STAGES:
+    if reconciled or new in SIDE_STAGES or new == current:
         return
     if current in TERMINAL:
         raise ValueError("%s is final; use --reconciled if GitHub shows otherwise" % current)
@@ -280,11 +296,14 @@ def new_run(scope, integration, base, base_sha, items, now=None):
         raise ValueError("integration must be one of %s" % ", ".join(CHOICES["integration"]))
     parsed = []
     for item in items:
-        ref, _, kind = item.rpartition(":")
-        if not ref or kind not in ITEM_KINDS:
-            raise ValueError("--item %s: expected REF:issue or REF:pr" % item)
+        ref, kind, *rest = item.split(":")
+        issues = [i for i in rest[0].split(",") if i] if len(rest) == 1 else []
+        if not ref or kind not in ITEM_KINDS or len(rest) > 1 or (kind == "epic") != bool(issues) or len(set(issues)) != len(issues):
+            raise ValueError("--item %s: expected REF:issue, REF:pr or REF:epic:#1,#2" % item)
         parsed.append({"ref": ref, "kind": kind, "stage": "planned", "branch": None, "pr": None,
                        "head_sha": None, "merge_sha": None, "reason": None, "next": None})
+        if issues:
+            parsed[-1].update(issues=issues, done_issues=[])
     if len({i["ref"] for i in parsed}) != len(parsed):
         raise ValueError("duplicate item refs")
     now = now or datetime.datetime.now()
@@ -298,9 +317,15 @@ def set_stage(run, ref, stage, fields, reconciled=False):
     if item is None:
         raise ValueError("no item %s in run %s" % (ref, run["run_id"]))
     check_transition(item["stage"], stage, reconciled)
+    issues = fields.get("issues", item.get("issues", []))
+    done = fields.get("done_issues", item.get("done_issues", []))
+    if not isinstance(issues, list) or not isinstance(done, list) or set(done) - set(issues):
+        raise ValueError("issues and done_issues must be lists, and done_issues part of issues")
+    if stage in MAIN_STAGES[MAIN_STAGES.index("local-verified"):] and set(issues) - set(done):
+        raise ValueError("epic %s has unfinished issues: %s" % (ref, ", ".join(sorted(set(issues) - set(done)))))
     for key in fields:
         if key not in item or key in ("ref", "kind", "stage"):
-            raise ValueError("field %s cannot be set; settable: branch, pr, head_sha, merge_sha, reason, next" % key)
+            raise ValueError("field %s cannot be set; settable: branch, pr, head_sha, merge_sha, reason, next, and for epics issues, done_issues" % key)
     if stage in SIDE_STAGES and not (fields.get("reason") or item.get("reason")):
         raise ValueError("stage %s needs reason=..." % stage)
     item.update(fields)
@@ -362,7 +387,12 @@ def cmd_state(args):
         raise ValueError("no run found in %s" % runs)
     run = json.loads(path.read_text(encoding="utf-8"))
     if args.action == "set":
-        set_stage(run, args.ref, args.stage, parse_set(args.fields), args.reconciled)
+        fields = parse_set(args.fields)
+        decision, following = fields.pop("decision", None), fields.pop("next_action", run["next_action"])
+        set_stage(run, args.ref, args.stage, fields, args.reconciled)
+        run["next_action"] = following
+        if decision:
+            run["decisions"].append(str(decision))
         write_json(path, run)
     print(json.dumps(run, indent=2))
 

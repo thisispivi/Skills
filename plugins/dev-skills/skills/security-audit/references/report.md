@@ -1,6 +1,10 @@
 # Report format
 
+`findings.json` has no separate field for them: put CWE, OWASP category and CVSS vector in `standards`.
+
 Never put secret values, tokens, passwords, keys or personal data in any report file. Write `[REDACTED]` and the location instead.
+
+`findings.json` uses other status words: Confirmed → confirmed, Likely → suspected (high or medium confidence), Potential → suspected (low), False positive → rejected, Not verified → unverified.
 
 ## executive-summary.md
 
@@ -48,9 +52,9 @@ The edition line and coverage table from owasp.md: every category of the Top 10,
 
 ## asvs-coverage.json
 
-Use the [ASVS release](https://asvs.owasp.org/) verified this run (5.0.0 at design review). Choose and explain the assurance level. Build a JSON array of all requirement IDs at that level including exclusions from the official catalog. Compare against the catalog count. No catalog means unknown coverage. Supply a separate review object keyed by version-qualified ID, for example `{"v5.0.0-1.1.1":{"status":"unverified","reason":"No applicable evidence collected yet"}}`. Use met, gap, na or unverified. Give location, method and evidence or exclusion reason, plus a finding ID under `finding` for each gap. Run `findings.py coverage ids.json reviews.json`. Missing rows stay unverified. Summarize counts by status. Broad category review never implies requirement compliance.
+Use the [ASVS release](https://asvs.owasp.org/) verified this run (5.0.0 at design review). Level 1 for everything plus level 2 in the authentication, session, authorization and data protection chapters of that release. Build a JSON array of all those requirement IDs from the official catalog. A level 2 feature the product reasonably lacks is `na` with the reason, not a finding. Compare against the catalog count. No catalog means unknown coverage. Supply a separate review object keyed by version-qualified ID, for example `{"v5.0.0-1.1.1":{"status":"unverified","reason":"No applicable evidence collected yet"}}`. Use met, gap, na or unverified. Give location, method and evidence or exclusion reason, plus a finding ID under `finding` for each gap. Run `findings.py coverage ids.json reviews.json`. Missing rows stay unverified. Small documentation gaps may share one info finding. Summarize counts by status. Broad category review never implies requirement compliance.
 
-Map Confirmed to confirmed, Likely and Potential to suspected, False positive to rejected and Not verified to unverified. Carry all limitations forward.
+Map Confirmed to confirmed, Likely to suspected with high or medium confidence, Potential to suspected with low confidence, False positive to rejected and Not verified to unverified. Carry all limitations forward.
 
 ## threat-model.md
 

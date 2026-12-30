@@ -23,7 +23,7 @@ def validate(row):
     for field, choices in VALUES.items():
         if row[field] not in choices.split():
             raise ValueError("invalid " + field)
-    if not re.fullmatch(r"(CA|UX|SA|PT|RA|FI|PL|PC)-[a-zA-Z0-9]+-[a-z0-9-]+", row["id"]):
+    if not re.fullmatch(r"(CA|UX|SA|PT|RA|LA|FI|PL|PC)-[a-zA-Z0-9]+-[a-z0-9-]+", row["id"]):
         raise ValueError("invalid id")
     if not re.fullmatch(r"[a-z0-9][a-z0-9./_-]*", row["cause_key"]):
         raise ValueError("invalid stable cause")

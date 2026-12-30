@@ -1,0 +1,19 @@
+name: tools
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Recommended tools are still maintained
+        run: python3 tools/check_tools.py
+        env:
+          GH_TOKEN: ${{ github.token }}

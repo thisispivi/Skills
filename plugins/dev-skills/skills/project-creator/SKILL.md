@@ -6,7 +6,7 @@ argument-hint: "<product idea>"
 
 # Project creator
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md). Guides: [references/product.md](references/product.md), [references/stack.md](references/stack.md), [references/design.md](references/design.md), [references/overhaul.md](references/overhaul.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md), [references/epics.md](references/epics.md), [references/needs.md](references/needs.md). Guides: [references/product.md](references/product.md), [references/stack.md](references/stack.md), [references/design.md](references/design.md), [references/overhaul.md](references/overhaul.md).
 
 **Reads** the idea, any inspiration repos the owner names, the web. **Drafts** design docs for Solver. **Creates** issues after approval. **Never** scaffolds, installs dependencies, provisions cloud resources or creates accounts directly. **Next** `/dev-skills:setup` (if the repo is new), then `/dev-skills:solver issues <numbers>`.
 
@@ -36,7 +36,7 @@ product.md §2 deliverables, proportional to the project: product brief with MVP
 
 ## 5. Backlog
 
-Dependency-ordered issues (issues.md template, IDs `PC-<area>-<slug>`): repository foundation first (product.md §3 checklist), then vertical slices; milestone 1 must be a working minimal product with one real end-to-end journey, not empty folders. Each issue carries its decision, versions and sources. Ask, then create.
+Walk the needs map (needs.md) for the chosen stack, so tooling, security, tests and release needs are in the backlog from the start; there is no repository to scan yet, so answer from the design. Dependency-ordered epics (epics.md) of issues (issues.md template, IDs `PC-<area>-<slug>`): repository foundation first (product.md §3 checklist), then vertical slices; milestone 1 must be a working minimal product with one real end-to-end journey, not empty folders. Each issue carries its decision, versions and sources. Ask, then create.
 
 Empty or missing repository: the minimal bootstrap goes through an approved local issue for Solver (initial commit only with the owner’s OK); the issues hold everything else. No GitHub yet → `.dev-skills/backlog/` (issues.md §7).
 

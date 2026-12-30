@@ -77,7 +77,7 @@ def candidates(scope, profile, languages, frameworks, caps, opt_ins):
     selected = []
     for row in registry():
         name = row["id"]
-        if command not in row["category"].split() or caps[name] not in (("evidence",) if row["method"] == "report" else ("present", "usable")):
+        if (command not in row["category"].split() and command != "audit") or caps[name] not in (("evidence",) if row["method"] == "report" else ("present", "usable")):
             continue
         if profile == "quick" and (row["method"] not in ("cli", "library", "report") or row["cost"] != "low"):
             continue
@@ -92,6 +92,10 @@ def candidates(scope, profile, languages, frameworks, caps, opt_ins):
         if name in ("mutation-testing", "stryker") and (profile != "deep" or "mutation" not in scope.lower()):
             continue
         if name == "ponytail-review" and not opt_ins["ponytail"]:
+            continue
+        if name.startswith("impeccable") and not opt_ins.get("impeccable"):
+            continue
+        if name.startswith("modern-web-guidance") and not (js and opt_ins.get("modern_web")):
             continue
         if name == "design-taste-frontend" and not opt_ins["taste"]:
             continue
@@ -161,7 +165,7 @@ def snapshot(repo, scope, profile=None, host="other", exposed=(), context=None, 
             result["modules"].append(name)
         if base.endswith((".lock", ".lockb", ".sum", "-lock.json", "-lock.yaml")) or base == "requirements.txt":
             result["locks"].append(name)
-        if path.stem in ("main", "index", "app", "server", "manage", "Program", "__main__"):
+        if path.stem in ("main", "index", "app", "server", "manage", "Program", "__main__", "route", "page", "middleware", "proxy", "actions"):
             result["entrypoints"].append(name)
         if base.startswith(("Dockerfile", "compose.", "docker-compose.", "Procfile", ".python-version", ".nvmrc")) or ext == "tf":
             result["deployment"].append(name)
@@ -189,7 +193,7 @@ def snapshot(repo, scope, profile=None, host="other", exposed=(), context=None, 
     result["tree"] = tree.hexdigest()
     result["candidates"] = candidates(scope, result["profile"], languages, result["frameworks"], caps,
                                       config["optional_skills"])
-    result["fingerprint"] = digest([result, config, context, plugins, registry(), "3.0.1"])
+    result["fingerprint"] = digest([result, config, context, plugins, registry(), "4.0.0"])
     result["reusable"] = bool(head != "unborn" and not result["limitations"] and isinstance(context, dict) and
                               all(context.get(key) for key in ("tools", "advisories", "deployment", "dependencies", "policy")))
     return result

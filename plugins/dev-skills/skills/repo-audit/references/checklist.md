@@ -40,7 +40,7 @@ Mark each area reviewed / not applicable / not reviewed (why).
 
 ## Releases
 
-- Versioning scheme (SemVer where meaningful), changelog or release notes, compatibility policy, tag and release process documented; release separate from merge; no automatic publishing without approval.
+- Versioning scheme (SemVer where meaningful), changelog or release notes, compatibility policy, tag and release process documented; release.md checks for containers, packages and automatic releases. Without config `releases: on-main`, release stays separate from merge.
 
 ## Operations (services and apps only)
 

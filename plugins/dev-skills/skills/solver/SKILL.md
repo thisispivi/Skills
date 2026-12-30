@@ -1,14 +1,14 @@
 ---
 name: solver
-description: The one execution command - implements approved GitHub issues and handles open pull requests, one item at a time, each issue on its own branch and PR with a Refs/Closes link, through the repository's real checks, then integrates them per the saved config (batch of separate PRs merged in dependency order with fresh checks on each merge candidate, per-issue, or PR-only), verifies the default branch after every merge and cleans up only its own merged branches. Covers bug fixes, features, refactors, dependency updates, docs, UX and security fixes, bot and contributor PRs, and resuming an interrupted run. Use for "solve issue 42", "fix the open issues", "handle the PRs", "merge the batch", "resume". Not for unplanned work with no issue (use plan) or read-only questions (use status).
-argument-hint: "issue N | issues N M | issues all | pr N | prs all | all | resume | merge | review"
+description: The one execution command - implements approved GitHub issues, grouped in epics (one branch and PR with a commit per issue) or alone, and handles open pull requests, through the repository's real checks, then integrates them per the saved config (batch merged in dependency order with fresh checks on each merge candidate, per-issue, or PR-only), verifies the default branch after every merge and cleans up only its own merged branches. Covers bug fixes, features, refactors, tooling, dependency updates, docs, UX and security fixes, release workflows, bot and contributor PRs, and resuming an interrupted run. Use for "solve issue 42", "do epic 12", "fix the open issues", "handle the PRs", "merge the batch", "resume". Not for unplanned work with no issue (use plan) or read-only questions (use status).
+argument-hint: "epic N | issue N | issues N M | issues all | pr N | prs all | all | resume | merge | review"
 ---
 
 # Solver
 
-Execution only: decisions come from issues. Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/ask.md](references/ask.md). Procedures: [references/checks.md](references/checks.md), [references/delivery.md](references/delivery.md), [references/state.md](references/state.md), [references/prs.md](references/prs.md), [references/refactor.md](references/refactor.md), [references/kinds.md](references/kinds.md), [references/issues.md](references/issues.md), [references/writing.md](references/writing.md).
+Execution only: decisions come from issues. Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/ask.md](references/ask.md). Procedures: [references/checks.md](references/checks.md), [references/delivery.md](references/delivery.md), [references/state.md](references/state.md), [references/prs.md](references/prs.md), [references/refactor.md](references/refactor.md), [references/kinds.md](references/kinds.md), [references/issues.md](references/issues.md), [references/writing.md](references/writing.md), [references/epics.md](references/epics.md), [references/code.md](references/code.md).
 
-**Reads** the repo, config, issues, PRs, CI. **Changes** branches, commits, PRs, merges, issue state, its run file; only after showing the scope. **Never** deploys, releases, tags or changes repo settings.
+**Reads** the repo, config, issues, PRs, CI. **Changes** branches, commits, PRs, merges, issue state, its run file; only after showing the scope. **Never** deploys, tags, publishes or changes repo settings itself; with config `releases: on-main` the repository's CI releases an approved merge.
 
 ## 1. Scope
 
@@ -16,6 +16,7 @@ Arguments: `$ARGUMENTS`. Accepted forms (natural language works too):
 
 | Form | Means |
 |------|-------|
+| `epic 12` | that epic: all its open sub-issues in one PR |
 | `issue 42` · `issues 42 57` · `issues all` | those issues; `all` = every open issue that is ready |
 | `pr 18` · `prs all` | those open PRs |
 | `all` | open PRs plus ready issues, deduplicated |
@@ -34,7 +35,7 @@ For `review`, inspect only and return findings without changing state, branches,
 3. Readiness: approved decision, scope and acceptance criteria present; not assigned to someone else; not `needs-decision`. Unready items are listed with what's missing, not implemented.
 4. Deduplicate: an open PR that already implements an issue → process the PR instead.
 5. Order: dependency graph (native blocked-by, `Blocked by #N`), then priority, risk, effort. Report cycles; dependents of an unmerged prerequisite wait for the next batch.
-6. Freeze the batch: at most config `batch_size` independent ready items. New issues arriving later are not added.
+6. Freeze the batch: at most config `batch_size` independent ready epics or issues. An issue that belongs to an epic is solved through it. Re-read each epic against the current base: drop what is already fixed, report approved decisions that no longer fit. New issues arriving later are not added.
 7. Show one table (item, kind, branch, depends on, plan) plus the integration mode, and ask all material questions at once. Then `devskills.py state new …`.
 
 ## 3. Each item, sequentially
@@ -43,9 +44,10 @@ One writer, one item at a time; no parallel implementation.
 
 1. Baseline checks for the area (checks.md). Reproduce bugs first, ideally as a failing test; characterization tests before risky refactors (refactor.md).
 2. Branch from the fresh base (delivery.md §1).
-3. Smallest complete change that meets every acceptance criterion, following the issue's decision and the repo's patterns; kind rules in kinds.md. Docs and tests in the same change. Scope grows → stop, comment findings on the issue, ask to split.
+3. Follow code.md. Smallest complete change that meets every acceptance criterion, following the issue's decision and the repo's patterns; kind rules in kinds.md. Docs and tests in the same change. Scope grows → stop, comment findings on the issue, ask to split.
 4. Map each acceptance criterion to a result, run verify checks and inspect the complete diff. Apply the review gate in delivery.md before committing.
 5. Commit, push, open exactly one PR (delivery.md §2–3). Update the run state at each stage.
+   **Epic**: repeat steps 1, 3 and 4 per issue in order, with targeted checks and one commit each (`Refs #N`), recording `done_issues`. Then once for the whole epic: full checks, complete diff review, one version bump at the highest level needed, one PR. An issue that blocks leaves the epic, stays open with a comment, and the PR says so.
 6. Watch PR checks for that head; repair within config `retries` (delivery.md §4).
 7. `per-issue` mode: merge gate now (delivery.md §5) before the next item. `batch`/`pr-only`: next item.
 

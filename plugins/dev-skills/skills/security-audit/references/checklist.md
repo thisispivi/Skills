@@ -52,6 +52,23 @@ Language-neutral. Map each item to the stack's own APIs, using the research from
 - Client-supplied prices, totals, discounts or quantities trusted by the server; integer overflow, negative values, rounding.
 - Rate limits and quotas on expensive or abusable operations.
 
+## Resource limits and abuse
+
+- Body, field, file, row and nesting limits enforced before buffering, parsing or storing, at the proxy and in the app; the framework's own body limits checked at the installed version.
+- Work per request bounded: pairwise comparison, sorting, fuzzy search, regex over remote or user text, image and archive decoding, unbounded queries, synchronous CPU work on a single-threaded runtime.
+- Exemptions from rate limits (assets, image optimizers, internal fetches, health routes) cannot trigger expensive work.
+- Limit keys cannot be forged (client IP headers, ended or unrelated signed cookies), evicted by flooding, or shared so one person blocks others.
+- Connections and locks: no second pooled connection while holding a lock; timeouts on both.
+- Outbound calls: global cap, back-off, cache of misses, timeout and response size limit.
+- Shared caches and catalogues: the key includes everything that changes the result; one user cannot change what others see.
+- Audit logs and mail: user-controlled text bounded, volume limited.
+
+## Account recovery
+
+- Links bound to user, purpose, address and state at issue time, single use, and ended by email, password or role change and by a newer link.
+- Privileges are never derived from an address that was not proven by the current holder.
+- Admin-issued recovery ends when the issuer loses the role.
+
 ## Data and cryptography
 
 - Secrets in code, configs, Docker layers, CI logs, frontend bundles, Git history.

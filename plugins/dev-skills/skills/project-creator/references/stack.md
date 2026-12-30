@@ -11,6 +11,7 @@ Exact stable candidate version (or LTS), license, maintenance and end-of-life da
 - Strongly typed language suited to the problem. JS-family → TypeScript with `strict`. Python → typed Python with `uv` (`pyproject.toml`, `uv.lock`), Ruff for lint and format, a type checker (mypy or Pyright), pytest.
 - Schema validation at trust boundaries with the ecosystem's standard (Zod/Valibot, Pydantic, …), types derived from schemas.
 - Auth through the framework's maintained library or an established identity provider; never homegrown auth or crypto.
+- Supported browsers: decide with the owner, write them down and lint against them (needs `browser-targets`, `browser-support`). Prefer native features they all have.
 - UI: accessible primitives, framework-native styling or Tailwind, design tokens; charts, maps and animation libraries only when a journey needs them.
 - i18n only when localization is a requirement: platform `Intl` plus a library with message extraction, plurals, fallback, RTL if needed.
 - Tests: the ecosystem's runner, integration tests against disposable services, Playwright (or native device tooling) for key journeys, axe for automated accessibility.

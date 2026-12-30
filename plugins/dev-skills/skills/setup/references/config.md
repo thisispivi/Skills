@@ -30,7 +30,9 @@ Project conventions stay in `AGENTS.md`/`CLAUDE.md`/`CONTRIBUTING.md`; the confi
 | `version` | `1` | `1` |
 | `base_branch` | branch name, or `null` = detect the default branch | `null` |
 | `integration` | `batch` · `per-issue` · `pr-only` | `batch` |
-| `batch_size` | 1–10 independent ready items | `4` |
+| `batch_size` | 1–10 independent ready epics or issues | `4` |
+| `work_unit` | `epic` (one PR for several related issues) · `issue` (one PR each) | `epic` |
+| `epic_max_issues` | 2–10 | `8` |
 | `merge_method` | `squash` · `merge` · `rebase` (must be allowed by the repo) | `squash` |
 | `merge_approval` | `per-batch` (ask once) · `per-pr` · `auto` (legacy alias for per-batch, always confirm merges) | `per-batch` |
 | `branch_cleanup` | `merged-own` (delete branches the run created, after merge and green default branch) · `keep` | `merged-own` |
@@ -46,8 +48,10 @@ Project conventions stay in `AGENTS.md`/`CLAUDE.md`/`CONTRIBUTING.md`; the confi
 | `deep_seconds` | 1–86400 seconds wall clock | `1200` |
 | `ui_viewports` | list of `WIDTHxHEIGHT` | `["1440x900", "390x844"]` |
 | `reduced_motion_check` | `true` · `false` | `true` |
-| `releases` | `off` · `ask` | `off` |
-| `optional_skills` | object: `ponytail`, `taste` → `true`/`false` | both `false` |
+| `releases` | `off` · `ask` · `on-main` (merging a version bump releases it through CI; approving the merge approves the release) | `off` |
+| `published_url` | public https address for read-only checks, asked again every run, or `null` | `null` |
+| `declined_needs` | object mapping a need ID to `"YYYY-MM-DD reason"` (needs.md) | `{}` |
+| `optional_skills` | object: `ponytail`, `taste`, `impeccable`, `modern_web` (Modern Web Guidance) → `true`/`false` | all `false` |
 | `labels` | object mapping a taxonomy label (`type:bug`) to an existing repo label (`bug`) | `{}` |
 | `runtime` | `null` (not set: discover each run), or an object: `dev` (`native` · `docker` · `compose`), `start` (command that starts the app locally), `url` (local URL only: `localhost`, `127.0.0.1`, `[::1]`, `*.localhost`), `ready` (health path such as `/healthz`, or a command), `deploy` (`none` · `static` · `paas` · `serverless` · `containers` · `vm` · `other`) | `null` |
 
@@ -65,6 +69,8 @@ Use **research_depth** for the whole run. Honor a clear natural-language request
 
 ## Helper
 
+Examples use `python3`; on Windows use `python`, since `python3` may be only the Store placeholder.
+
 When Python 3.9+ is available, use the bundled script instead of hand-merging:
 
 ```bash
@@ -73,6 +79,8 @@ python3 <skill-dir>/scripts/devskills.py config validate FILE
 python3 <skill-dir>/scripts/devskills.py config diff FILE       # what FILE changes vs the current effective config
 python3 <skill-dir>/scripts/devskills.py config show --set integration=pr-only
 ```
+
+Run it inside the repository, or put `--repo PATH` before `config`.
 
 Without Python, apply the table above by hand and say the config was checked manually.
 
