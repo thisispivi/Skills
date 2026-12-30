@@ -14,7 +14,8 @@ Read first: [references/rules.md](references/rules.md), [references/config.md](r
 1. Repo: `git rev-parse --show-toplevel`, current branch, `git status --short` (counts only for untracked/ignored), ahead/behind the base.
 2. Config: `python3 scripts/devskills.py config show` (this skill's folder) or the manual merge from config.md. Missing shared config → "defaults; run `/dev-skills:setup` to save".
 3. GitHub (if `gh` works): base branch latest runs (`gh run list --branch <base> -L 3`), open PRs with checks and review state, open issues grouped by `status:ready` / `needs-decision` / `blocked` / unlabelled, PRs and branches created by dev-skills runs.
-4. Latest run: `python3 scripts/devskills.py state show`. For items in flight, compare the recorded stage with GitHub and flag drift ("run says pr-open, GitHub says merged → `resume` will reconcile").
+4. Epics: open parent issues with finished and remaining sub-issues. Latest saved audit reports with their revision; quote the last security verdict only with its commit and say when HEAD has moved since.
+5. Latest run: `python3 scripts/devskills.py state show`. For items in flight, compare the recorded stage with GitHub and flag drift ("run says pr-open, GitHub says merged → `resume` will reconcile").
 
 No GitHub access → say which parts are unknown.
 

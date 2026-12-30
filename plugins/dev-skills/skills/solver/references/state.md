@@ -26,6 +26,10 @@ GitHub is the source of truth for remote state. The run file only remembers what
 
 `planned → approved → ready → implementing → local-verified → pr-open → checks-pending → merge-ready → merged → base-verified → done`
 
+An epic is one item: `--item "#12:epic:#13,#14"`. Record finished issues right after each commit by repeating the current stage: `state set <run-id> "#12" implementing done_issues='["#13"]'` (the full list each time). `decision="…"` and `next_action="…"` on any `state set` update the run itself. The helper refuses `local-verified` while an issue is unfinished; when one leaves the epic, shorten `issues` in the same call and say why in `reason`.
+
+Without a remote the item ends as `pr-only` with reason "no remote", and `resume` has nothing left to do until one exists. Tick the backlog checkboxes in the commit that satisfies them.
+
 Side states from any stage: `blocked`, `needs-decision`, `failed`, `cancelled`, `skipped`, `pr-only`, always with `reason` and `next`. Issue closure is tracked separately from `done`.
 
 ## Helper

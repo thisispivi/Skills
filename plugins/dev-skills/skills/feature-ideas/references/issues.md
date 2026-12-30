@@ -7,12 +7,13 @@ Every change `solver` makes traces to an issue: audits, `plan`, `project-creator
 1. Inventory: `gh issue list --state all --limit 500 --json number,title,state,labels,body` and `gh pr list --state all --limit 200 --json number,title,state,headRefName,body` (paginate further if the repo has more; never truncate silently).
 2. Deduplicate: search each item by finding ID and by keywords (`gh issue list --state all --search "<id> in:body"`, then root-cause words). Already tracked → link it. Closed but the same problem is back → propose reopening; never reopen or close without permission.
 3. Group by root cause, not by scanner warning or file. Split items that can be reviewed and reverted on their own. An `effort:xl` item usually splits.
-4. Order: incidents and broken behaviour → accessibility blockers → security → performance → shared-code inconsistencies → features and polish. Record dependencies.
-5. Ready means: outcome, scope, acceptance criteria and the main trade-off are clear and approved. Otherwise label `status:needs-decision` and list the open question.
+4. Group related issues into epics per epics.md unless config `work_unit` is `issue`.
+5. Order: incidents and broken behaviour → accessibility blockers → security → performance → shared-code inconsistencies → features and polish. Record dependencies.
+6. Ready means: outcome, scope, acceptance criteria and the main trade-off are clear and approved. Otherwise label `status:needs-decision` and list the open question.
 
 ## 2. Finding IDs (idempotent re-runs)
 
-`<PREFIX>-<area>-<slug>`: prefix `CA` code-audit, `SA` security-audit, `PT` pen-test, `UX` ux-audit, `FI` feature-ideas, `RA` repo-audit, `PL` plan, `PC` project-creator. Slug = 2–5 words naming the root cause, stable across runs (`CA-D3-unused-date-utils`). Put it in the body as the last line: `<!-- dev-skills:id CA-D3-unused-date-utils -->`.
+`<PREFIX>-<area>-<slug>`: prefix `CA` code-audit, `SA` security-audit, `PT` pen-test, `UX` ux-audit, `FI` feature-ideas, `RA` repo-audit, `LA` legal-audit, `PL` plan, `PC` project-creator. Slug = 2–5 words naming the root cause, stable across runs (`CA-D3-unused-date-utils`). Put it in the body as the last line: `<!-- dev-skills:id CA-D3-unused-date-utils -->`.
 
 ## 3. Taxonomy
 

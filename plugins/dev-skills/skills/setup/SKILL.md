@@ -1,12 +1,12 @@
 ---
 name: setup
-description: First-run and ongoing configuration of a repository for dev-skills - detects the repository, default branch, hosting, permissions, rulesets, CI, stack, project rules and installed agent plugins, reports missing capabilities, recommends a profile (integration mode, batch size, merge and cleanup policy, research depth, UI checks, optional Ponytail and Taste), asks once, and saves the approved preferences to .dev-skills/config.json with local overrides outside Git. Can show, edit or reset settings without a full interview, and proposes baseline tooling (formatter, linter, types, hooks, CI, project check skill, agent instructions) as issues for solver. Use for "set up dev-skills", "configure this repo", "change my merge settings", "show my config", "make this repo agent-ready", "add hooks/lint/CI". Not for auditing repo health (use repo-audit).
+description: First-run and ongoing configuration of a repository for dev-skills - detects the repository, default branch, hosting, permissions, rulesets, CI, stack, project rules and installed agent plugins, reports missing capabilities, recommends a profile (integration mode, batch size, merge and cleanup policy, research depth, UI checks, optional Ponytail, Taste and Impeccable), asks once, and saves the approved preferences to .dev-skills/config.json with local overrides outside Git. Can show, edit or reset settings without a full interview, and proposes baseline tooling (formatter, linter, types, hooks, CI, project check skill, agent instructions) as issues for solver. Use for "set up dev-skills", "configure this repo", "change my merge settings", "show my config", "make this repo agent-ready", "add hooks/lint/CI". Not for auditing repo health (use repo-audit).
 argument-hint: "[show | edit <key>=<value> | reset | tooling]"
 ---
 
 # Setup
 
-Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/ask.md](references/ask.md), [references/research.md](references/research.md), [references/issues.md](references/issues.md), [references/tooling.md](references/tooling.md).
+Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/specialists.md](references/specialists.md), [references/ask.md](references/ask.md), [references/research.md](references/research.md), [references/issues.md](references/issues.md), [references/tooling.md](references/tooling.md), [references/needs.md](references/needs.md), [references/epics.md](references/epics.md).
 
 **Reads** the repo, `gh`, agent settings. **Writes** `.dev-skills/config.json` and/or the local override after approval. **Creates** issues for tooling changes after approval. **Never** changes rulesets, branch protection, secrets, Git identity or repository settings.
 
@@ -40,7 +40,7 @@ Report missing capabilities plainly ("no `gh` auth: issues, PRs and CI gate unav
 
 ## 2. Recommend a profile
 
-Offer quick, standard or deep via `research_depth`, with token, request and runtime caps for deep. Reuse existing choices. Start from config.md defaults, adjusted by what was found: no CI → `no_ci: pr-only` and a CI-setup issue; required reviews → `merge_approval` can't skip them; squash disabled → the allowed method; existing branch convention → `branch_pattern` matching it; existing labels → `labels` mapping; UI present → `ui_viewports` for the real breakpoints; solo repo vs team.
+Offer quick, standard or deep via `research_depth`, with token, request and runtime caps for deep. Reuse existing choices. Start from config.md defaults, adjusted by what was found: no CI → `no_ci: pr-only` and a CI-setup issue; required reviews → `merge_approval` can't skip them; squash disabled → the allowed method; existing branch convention → `branch_pattern` matching it; existing labels → `labels` mapping; UI present → `ui_viewports` for the real breakpoints; solo repo vs team. Private repository without CI quota → `no_ci: local-checks`. A repository that publishes something → offer `releases: on-main` and explain that merging a version bump then releases it. A public site → offer to save `published_url`.
 
 Runtime: reuse verified existing preferences. Only for missing or changed facts ask **one** question, pre-filled from what was found: "The app runs locally with `<dev>` via `<start>` at `<url>` (ready when `<ready>`), and deploys to `<deploy>`. Correct?" Options: confirm, edit, or "not an app" (library or CLI → `runtime: null`). Start the app once to prove `start`, `url` and `ready` work, if the owner agrees; stop it afterwards.
 
@@ -48,7 +48,9 @@ Runtime: reuse verified existing preferences. Only for missing or changed facts 
 
 Use specialists.md for installed capability detection. Recommend a single scoped role only for an observed need. The separate installer handles user scope. Setup never adds plugins, hooks or permissions.
 
-Detect whether Ponytail or Taste are already installed (user or project scope). If not and they'd fit, offer them once, with the facts verified today from their upstream repositories: publisher, license, latest release or commit, install command, hooks and scripts they add, network use, requirements, overlap with installed plugins. Current candidates (re-verify): Ponytail `/plugin marketplace add DietrichGebert/ponytail` then `/plugin install ponytail@ponytail` (session-wide hooks, simplicity guidance; its marker comments are replaced by issue/PR notes under rules.md). Taste `/plugin marketplace add Leonxlnx/taste-skill` then `/plugin install taste-skill@taste-skill` (Node 22+, Chrome; a Stop-hook finish gate; built for marketing and company sites, so use it for visual exploration and critique, not as a rule for dashboards or tools). Prefer project scope (`.claude/settings.json` `enabledPlugins`) and say a new session is needed. Hosts that can't install plugins → give the manual instructions and continue without. Record the choice in `optional_skills`.
+Detect whether Ponytail, Taste, Impeccable or, for web projects, Modern Web Guidance are already installed (user or project scope). If not and they'd fit, offer them once, with the facts verified today from their upstream repositories: publisher, license, latest release or commit, install command, hooks and scripts they add, network use, requirements, overlap with installed plugins. Current candidates (re-verify): Ponytail `/plugin marketplace add DietrichGebert/ponytail` then `/plugin install ponytail@ponytail` (session-wide hooks, simplicity guidance; its marker comments are replaced by issue/PR notes under rules.md). Taste `/plugin marketplace add Leonxlnx/taste-skill` then `/plugin install taste-skill@taste-skill` (Node 22+, Chrome; a Stop-hook finish gate; built for marketing and company sites, so use it for visual exploration and critique, not as a rule for dashboards or tools). Impeccable `/plugin marketplace add pbakaus/impeccable` then `/plugin install impeccable@impeccable` (design review and refinement for apps and dashboards). Enable Taste or Impeccable for a project, not both. Prefer project scope (`.claude/settings.json` `enabledPlugins`) and say a new session is needed. Hosts that can't install plugins → give the manual instructions and continue without. Record the choice in `optional_skills`.
+
+Modern Web Guidance (Google Chrome, Apache-2.0, Node 22+): `/plugin marketplace add GoogleChrome/modern-web-guidance` then `/plugin install modern-web-guidance@googlechrome`. Tell the owner that its commands download the latest version and send anonymous usage data, including search text, to Google. Recommend `"telemetry": false` in `~/.mwgrc` before the first use. Save the choice as `optional_skills.modern_web`.
 
 ## 4. Approve and save
 
@@ -63,7 +65,7 @@ Re-running setup with nothing new changes nothing.
 
 ## 5. Baseline tooling (as issues)
 
-Per [references/tooling.md](references/tooling.md): compare what exists with the stack's researched standard, propose only the missing pieces, and create approved items as issues (`type:chore`, `area:dx`/`area:ci`) for solver. Don't install or commit tooling directly.
+Answer every need with `gates.py scan` and `check` (needs.md) and show the one table: all, base only, or pick. Save refusals in `declined_needs`. Turn approved rows into one tooling epic per [references/tooling.md](references/tooling.md) (`type:chore`, `area:dx`/`area:ci`) for solver. Don't install or commit project tooling directly. Machine scanners used by `security-audit` are different: offer the missing ones once with version, publisher and command, and install them after a yes.
 
 ## Report
 

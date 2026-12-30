@@ -6,6 +6,42 @@ Proposed as issues; `solver` implements them. Reuse what's there; never add a se
 
 For each written rule in the project's guidelines: enforced by a tool / could be / judgement only. For each guardrail below: present, missing, misconfigured.
 
+## Four gates, same commands
+
+| Gate | Runs | Target |
+|---|---|---|
+| Editor | format on save, lint and type errors | instant |
+| Before commit | formatter, linter, secrets on staged files | seconds |
+| Before push | full lint, types, unit tests, unused code | about 2 minutes |
+| CI | everything plus build, coverage, browser tests, security | bounded by a timeout |
+
+One `check` command runs the main ones. Local and CI call the same scripts.
+
+## Defaults for new projects
+
+`capabilities.json` holds the full list per need. In an existing repository keep what works.
+
+| Job | JavaScript / TypeScript | Python |
+|---|---|---|
+| Format | Prettier | Ruff format (keep Black if already used, never both) |
+| Lint | ESLint with type-aware typescript-eslint, eslint-config-prettier | Ruff |
+| Types | `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes` | the checker in use, else compare current ones |
+| Imports | simple-import-sort | Ruff `I` |
+| Hooks | Husky + lint-staged | pre-commit |
+| Unused code and dependencies | Knip | Vulture, deptry |
+| Slow regexes | eslint-plugin-regexp | Semgrep rules |
+| Tests | Vitest, Testing Library, Playwright | pytest |
+
+## Prove every gate
+
+On a scratch branch or copy, introduce one fake error per gate (bad format, unused export, type error, failing test, fake key, slow regex) and record that the gate exits non-zero. A gate that lets it through is misconfigured. Delete the scratch branch.
+
+## Repository with thousands of violations
+
+1. One pull request with formatting only, recorded in `.git-blame-ignore-revs`.
+2. Turn on rule groups starting with those that find bugs.
+3. Freeze the rest as a committed count or suppression file that may only shrink. Never switch a rule off to get green.
+
 ## Candidates (research the stack's current standard; examples, not defaults)
 
 | Concern | What to check |
@@ -26,7 +62,7 @@ For each written rule in the project's guidelines: enforced by a tool / could be
 - commit-msg: only if agreed.
 - pre-push (under ~2 minutes): full lint, type check, unit tests.
 - Installed by the normal install step or one documented command.
-- Proven: run them through git on a scratch branch with a deliberate lint error, then delete the scratch branch.
+- Proven as described above.
 
 ## CI rules
 

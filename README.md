@@ -6,14 +6,14 @@ All my agent skills in one place, packaged as plugins for Claude Code (and usabl
 
 | Plugin | What it does | Skills |
 |--------|--------------|--------|
-| [`dev-skills`](plugins/dev-skills/README.md) | For any language: configure a repo once, research and plan changes (audits for code, security, UX and repo health, local pen-test, feature ideas, new-project design) as approved issues, then one solver ships them as separate PRs through green checks | 11 |
+| [`dev-skills`](plugins/dev-skills/README.md) | For any language: configure a repo once, research and plan changes (one full audit or single ones for code, security with a release verdict, UX, repository and releases, legal readiness; local pen-test, feature ideas, new-project design) as approved epics, then one solver ships each epic as a PR through green checks | 13 |
 | [`travel-skills`](plugins/travel-skills/README.md) | Explore and plan trips with real, sourced prices; dossier as page, PDF or Markdown | 3 |
 
 ## Install
 
 ### Claude Code
 
-For a reviewed local Dev Skills checkout, start with `python tools/install.py recommended --dry-run`. See [profiles, privacy and troubleshooting](docs/dev-skills-v3.md) before applying changes.
+For a reviewed local Dev Skills checkout, start with `python tools/install.py recommended --dry-run`. See the [v4 guide](docs/dev-skills-v4.md) and [profiles, privacy and troubleshooting](docs/dev-skills-v3.md) before applying changes.
 
 Add this repository as a marketplace once, then install the plugins you want:
 

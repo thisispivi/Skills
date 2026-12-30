@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "dev-skills",
-  "version": "3.0.1",
-  "description": "Evidence-based engineering for any stack. Choose quick, standard or deep review, approve issues, then use Solver for independent review, PR checks and verified integration. Optional host-aware specialists.",
+  "version": "4.0.0",
+  "description": "From an idea or an existing repository to work that ships. Audits that a script refuses when a tool, library or entry point was forgotten, a computed security verdict, findings grouped into epics, one Solver for verified delivery. Any stack.",
   "author": {
     "name": "thisispivi"
   },

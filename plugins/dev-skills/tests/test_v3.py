@@ -147,6 +147,15 @@ class Inventory(Temporary):
         self.assertNotIn("stryker", select("deep", ["TypeScript"]))
         self.assertEqual(set(select("deep", ["TypeScript"], "code-audit mutation", True)), set(names))
 
+    def test_modern_web_needs_opt_in_and_browser_code(self):
+        guide = "modern-web-guidance"
+        caps = inventory.capabilities("codex", exposed=[guide])
+        def select(languages, **opt):
+            return guide in inventory.candidates("ux-audit", "standard", languages, {}, caps, {"ponytail": False, "taste": False, **opt})
+        self.assertTrue(select(["TypeScript"], modern_web=True))
+        self.assertFalse(select(["TypeScript"]))
+        self.assertFalse(select(["Python"], modern_web=True))
+
     def test_installed_tools_are_shortlisted(self):
         def select(scope, languages, found):
             with patch("inventory.shutil.which", return_value=found):

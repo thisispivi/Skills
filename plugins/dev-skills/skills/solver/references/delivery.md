@@ -12,8 +12,10 @@
 ## 1. Branch
 
 - From the fresh base: `git fetch origin && git switch -c <branch> origin/<base>`.
+- No remote: branch from the local base, and stop before merge even with `no_ci: local-checks`, which concerns repositories that have a remote but no CI.
 - Name from config `branch_pattern` (default `{type}/{issue}-{slug}`: `fix/42-modal-focus`). `type` is the Conventional Commit type; slug 2–5 kebab-case words. If the repo already uses another convention (count recent branches/PRs), follow it.
 - Collisions: check local branches, remote branches, worktrees and open PRs. Reuse a branch only if it holds this same task.
+- An epic uses one branch named after the epic issue (`refactor/12-account-security`).
 - No stacked branches. A dependent item starts after its prerequisite is merged and the base is green.
 
 ## Review gate
@@ -34,6 +36,7 @@ Require a failing-before and passing-after regression for security fixes. Rechec
 - `git push -u origin HEAD` (never to the base).
 - Exactly one PR per branch: `gh pr list --head <branch> --state all` first.
 - `gh pr create --base <base> --title "<commit summary>" --body-file <file>`. Body: what and why, how it was verified (checks table), risks, and `Closes #42` only when merging this PR into the default branch satisfies the whole issue; otherwise `Refs #42`.
+- Epic PR: one `Closes #N` line per finished issue plus the epic itself only when none is left out; a table maps every acceptance criterion to its proof; commits stay separate for review even when the merge squashes them. With `releases: on-main` the body starts with "Merging this releases X.Y.Z".
 - `gh pr view <n> --json closingIssuesReferences` confirms the link. `gh pr diff <n> --name-only` lists only intended files.
 
 ## 4. Checks on the PR
@@ -60,11 +63,12 @@ Require explicit approval, even for legacy auto, per config `merge_approval` (`p
 4. `gh pr merge <n> --<method> --match-head-commit <head-sha> [--subject "<type(scope): summary> (#<n>)"]`. Never `--admin`.
 5. Read the merge commit: `gh pr view <n> --json mergeCommit,state`.
 6. Wait for the base's CI run **for that merge commit SHA** (`gh run list --branch <base> --commit <sha>` / `gh run watch`). Not "the latest successful run".
+   With `releases: on-main`, also wait for the release job and confirm tag, release and published artifact for that version. A missing release is a failure to report, not a detail.
 7. Next PR. Its base moved, so its earlier green no longer counts: back to step 1.
 
 **Red after merge** (base check or expected deployment fails): stop all merges, report SHA and failing checks, propose a linked fix-forward or revert issue + PR, and wait for the owner. Never revert, bypass or deploy silently.
 
-**No CI at all**: config `no_ci: pr-only` (default) stops at PRs. `local-checks`: merge only after the owner approves this batch, and run the full local checks on the updated base after each merge; say clearly that no remote verification happened.
+**No CI at all**: config `no_ci: pr-only` (default) stops at PRs. `local-checks`: merge only after the owner approves this batch, record the full local run in the PR, and run the full local checks on the updated base after each merge; say clearly that no remote verification happened.
 
 ## 6. Issue closure
 

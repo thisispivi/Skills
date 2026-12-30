@@ -1,5 +1,26 @@
 # Changelog
 
+## 4.0.0 (2026-12-30)
+
+### Breaking
+
+- `solver` works by epic: one branch and PR for several related issues, one commit each. `work_unit: issue` keeps one PR per issue.
+- `security-audit` gives a verdict computed by a script. A mandatory scanner that did not run or an entry point nobody reviewed means not ready.
+
+### Added
+
+- Needs map (`capabilities.json`, 80 needs, 173 tools and libraries) and `gates.py`. An audit with an unanswered need is refused, so the owner no longer has to remember which tools exist. Refusals are saved in `declined_needs`.
+- `scan.py` runs Gitleaks, Semgrep, OSV-Scanner, Trivy, hadolint, zizmor, actionlint, ShellCheck and typos in parallel on a disposable copy and records what really ran.
+- `audit`: every relevant audit, then all epics together. `legal-audit`: dossier for a lawyer, compared with what the code does.
+- Second look: a fresh reader tries to disprove every "ok" of a security audit. Without it the verdict keeps a reservation.
+- Entry point and session tables, resource limit and account recovery checks, and an answer to "does this reel or CVE affect me".
+- `code-audit` areas for guardrails, complexity, data, frontend and operability. `solver` rules for how new code is written.
+- `repo-audit` model for containers, npm, GHCR and releases from the default branch, with a tag step that fails when a version is reused.
+- Epic plans checked for lost findings, collisions and cycles. Epic state in solver runs.
+- `tools/badshop.py`: a deliberately bad repository with 40 known problems to measure the audits. `tools/check_tools.py` and a weekly workflow report recommended tools that are archived or abandoned.
+- Config keys `work_unit`, `epic_max_issues`, `published_url`, `declined_needs`; `releases: on-main`; optional Impeccable and Modern Web Guidance (`modern_web`).
+- Needs `browser-targets` and `browser-support`: supported browsers are written down, and code they cannot run is blocked.
+
 ## 3.0.1 (2026-12-29)
 
 - Detect tools installed inside a workspace package, not only at the repository root.

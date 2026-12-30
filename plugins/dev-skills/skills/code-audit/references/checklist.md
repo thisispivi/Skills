@@ -81,7 +81,7 @@ Also flag patterns the framework already provides (don't hand-build them) and ov
 ## Ecosystem and quality
 
 **E1 Hand-rolled code a library covers**
-Order: the language's standard library or platform API → a dependency already installed → a well-maintained, widely adopted package (research.md criteria). Typical: dates and time zones, deep clone/equality, retries and backoff, debounce/throttle, URL and query building, parsing data formats, validation, IDs, slugs, decimal/money math, paths, concurrency limits, caching, sanitizing, crypto, CLI arguments, logging. A few clear lines aren't worth a dependency.
+Order: the language's standard library or platform API → a dependency already installed → a well-maintained, widely adopted package (research.md criteria). In the browser check whether a native feature now replaces a library or handwritten widget (dialog, popover, `structuredClone`, `Intl`). Report it only when every supported browser has it or a small fallback exists, and the change removes real code. With `modern_web` enabled, `modern-web-guidance legacy-scan` gives provisional hits: verify each one. Typical: dates and time zones, deep clone/equality, retries and backoff, debounce/throttle, URL and query building, parsing data formats, validation, IDs, slugs, decimal/money math, paths, concurrency limits, caching, sanitizing, crypto, CLI arguments, logging. A few clear lines aren't worth a dependency.
 
 **E2 Dependencies**
 - Unused, missing (imported but undeclared), misplaced (runtime vs dev), duplicated (two libraries for one job, several major versions), deprecated, outdated by a major, vulnerable (and whether the vulnerable path is reachable), unusual licenses.
@@ -125,3 +125,34 @@ Review symptoms without guessing authorship. Trace a representative task through
 Select by actual stack and existing commands. Python might use Ruff, mypy and pytest, Go vet and tests, Rust Clippy and cargo test, JVM the configured Gradle or Maven checks. For TypeScript distinguish tsc no-emit diagnostics, ESLint policy, Knip unused entry points, dependency-cruiser layer violations and jscpd repeated text. Check generated files, dynamic routes and public exports manually. Only for explicit deep test analysis use mutation-testing guidance and existing Stryker in disposable space under a time cap. Surviving equivalent mutations prove nothing.
 
 For boundaries and language consult Matt's architecture, deep interface and domain rubrics. For simplicity use opted-in Ponytail review. Use Vercel React and Composition only for React components. Match PR toolkit to types, tests or failure paths. Property-based testing suits round trips and invariants. No competing ticket, implementation or PR commands.
+
+## G1 Guardrails
+
+Answer each applicable need in needs.md. Look for near misses: a script no gate calls, a hook that skips on error, `continue-on-error`, `|| true`, warnings that never fail, ignored folders that hold real code, coverage without a floor, different commands locally and in CI, two tools for one job, type checking that excludes tests or scripts.
+
+## C1 Complexity
+
+- Functions a new reader cannot hold in mind: deep nesting, many branches, flags that switch behaviour, more than about four parameters, long boolean expressions, mutation far from use.
+- Measure with the linter, then judge: a flat table or parser can be long and clear. Report the mistake it invites, not the number.
+
+## B1 Data
+
+- Constraints in the database, not only in code: foreign keys, unique, not null, checks; types fit the values (money, time with zone, identifiers).
+- Indexes for real queries and foreign keys; unbounded lists; N+1.
+- Read-then-write without transaction, lock or unique constraint; external calls inside a transaction; a second connection while a lock is held.
+- Migrations: committed, in step with the schema, compatible with the version still running, no long lock on a big table, a way back; backup restore tried.
+- Deletion and retention really remove related data.
+
+## F1 Frontend
+
+- The same fact stored twice (server data copied to state, derived values in state); effects used for derivation or events; missing cancellation and races between responses.
+- Server-client boundary: secrets or heavy code sent to the browser, too much marked as client, unserializable props.
+- Loading, empty, error and offline states; double submission; optimistic updates without rollback.
+- Supported browsers written down, and code that they cannot run blocked or given a fallback.
+- Text outside the translation system, dates and numbers formatted by hand, keys missing in one language.
+
+## O1 Operability
+
+- A failure can be understood from logs alone: event, identifier, cause, no personal data or secrets.
+- Health separates "alive" from "ready"; timeouts, pool sizes and memory limits set; graceful shutdown finishes or returns work.
+- Configuration validated at startup with a clear message; scheduled jobs safe to run twice and visible when they stop.

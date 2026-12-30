@@ -10,7 +10,7 @@
     {
       "name": "dev-skills",
       "source": "./plugins/dev-skills",
-      "description": "Dev Skills v3 for any stack. Profiled audits, optional specialists, approved issues and one Solver for verified delivery.",
+      "description": "From an idea or an existing repository to work that ships. Audits that a script refuses when a tool, library or entry point was forgotten, a computed security verdict, findings grouped into epics, one Solver for verified delivery. Any stack.",
       "category": "development"
     },
     {

@@ -6,7 +6,7 @@ argument-hint: "<what you want changed>"
 
 # Plan
 
-Research and decide; record the decision as issues. Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md).
+Research and decide; record the decision as issues. Read first: [references/rules.md](references/rules.md), [references/config.md](references/config.md), [references/research.md](references/research.md), [references/ask.md](references/ask.md), [references/issues.md](references/issues.md), [references/epics.md](references/epics.md).
 
 **Reads** code, config, issues, PRs, the web. **Changes** nothing in the code. **Creates** issues only after approval. **Next** `/dev-skills:solver issues <numbers>`.
 
@@ -26,7 +26,7 @@ Request: `$ARGUMENTS`
 
 ## 3. Research the specific question
 
-research.md at config `research_depth`: the feature or problem itself at the installed versions (official docs, how mature projects solve it, known pitfalls), not just the stack. For each real decision compare at least two options including the current approach or the standard library. Security, accessibility, migration and performance implications where relevant. Write a research record per decision.
+research.md at config `research_depth`: the feature or problem itself at the installed versions (official docs, how mature projects solve it, known pitfalls), not just the stack. For each real decision compare at least two options including the current approach or the standard library. For browser UI include the native feature, its support in the project's browsers and its fallback (Modern Web Guidance when `modern_web` is enabled, otherwise MDN and Baseline). Security, accessibility, migration and performance implications where relevant. Write a research record per decision.
 
 ## 4. Decide with the owner
 
@@ -34,7 +34,7 @@ One batch of questions: each decision with the recommended option first, evidenc
 
 ## 5. Draft issues
 
-Split into independently reviewable, revertible issues (one branch, one PR each); order and dependencies explicit; first slice delivers working value. Each uses the template in issues.md with the approved decision and sources, taxonomy labels, and a finding ID (`PL-<area>-<slug>`). For an initiative of several issues, propose a parent issue or milestone only if it helps.
+Split into independently reviewable issues, grouped in an epic when they belong together (epics.md); order and dependencies explicit; first slice delivers working value. Each uses the template in issues.md with the approved decision and sources, taxonomy labels, and a finding ID (`PL-<area>-<slug>`). Several issues with nothing in common stay separate.
 
 Show the drafts as a table (title, labels, effort, depends on), then publish only after explicit approval.
 
