@@ -14,15 +14,20 @@ VALUES = dict(severity="critical high medium low info", confidence="high medium 
 
 
 def validate(row):
-    if not isinstance(row, dict) or set(row) != FIELDS:
-        raise ValueError("unexpected finding fields")
+    if not isinstance(row, dict):
+        raise ValueError("expected an object")
+    missing = sorted(FIELDS - set(row))
+    if missing:
+        raise ValueError("missing fields: " + ", ".join(missing))
+    if set(row) != FIELDS:
+        raise ValueError("%d unknown field(s)" % len(set(row) - FIELDS))
     for field in FIELDS:
         values = row[field] if field in LISTS else [row[field]]
         if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
-            raise ValueError("invalid " + field)
+            raise ValueError("%s must be %s" % (field, "a list of non-empty strings" if field in LISTS else "a non-empty string"))
     for field, choices in VALUES.items():
         if row[field] not in choices.split():
-            raise ValueError("invalid " + field)
+            raise ValueError("%s must be one of: %s" % (field, choices))
     if not re.fullmatch(r"(CA|UX|SA|PT|RA|LA|FI|PL|PC)-[a-zA-Z0-9]+-[a-z0-9-]+", row["id"]):
         raise ValueError("invalid id")
     if not re.fullmatch(r"[a-z0-9][a-z0-9./_-]*", row["cause_key"]):
@@ -38,7 +43,7 @@ def merge(reports):
     head = reports[0]["revision"]
     if not repo or not revision:
         raise ValueError("missing repository or tree")
-    for report in reports:
+    for number, report in enumerate(reports, 1):
         if (report["repository"], report["tree"], report["revision"]) != (repo, revision, head):
             raise ValueError("different repositories or snapshots")
         if report["complete"] is not True:
@@ -46,8 +51,11 @@ def merge(reports):
         if not isinstance(report["findings"], list) or not isinstance(report["limitations"], list):
             raise ValueError("expected lists")
         limits.extend(report["limitations"])
-        for row in report["findings"]:
-            validate(row)
+        for index, row in enumerate(report["findings"], 1):
+            try:
+                validate(row)
+            except ValueError as err:
+                raise ValueError("report %d, finding %d: %s" % (number, index, err)) from None
             key = row["cause_key"]
             if aliases.setdefault(row["id"], key) != key:
                 raise ValueError("conflicting stable ID")
@@ -110,8 +118,12 @@ def main():
         else:
             result = summarize_sarif(*data)
         print(json.dumps(result, indent=2))
-    except (ValueError, KeyError, TypeError, OSError, AttributeError):
-        sys.exit("Invalid or partial input. Check schema, IDs and snapshot. Coverage unverified.")
+    except KeyError as err:
+        sys.exit("Invalid or partial input: missing key %s. Coverage unverified." % err)
+    except ValueError as err:
+        sys.exit("Invalid or partial input: %s. Coverage unverified." % err)
+    except (TypeError, OSError, AttributeError):
+        sys.exit("Invalid or partial input. Check the file paths, schema and snapshot. Coverage unverified.")
 
 
 if __name__ == "__main__":

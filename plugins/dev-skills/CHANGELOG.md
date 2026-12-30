@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.1.0 (2026-12-30)
+
+- `project_kind` (`personal`, `public`, `commercial`): audits leave out duties and features that do not fit the project. Security, data loss and accessibility keep their severity.
+- Audits and `solver` check every finding and issue against the current base, so work that is already done is not reported or repeated.
+- `solver` economy mode: few PRs and full checks once per PR, when the owner asks to save tokens.
+- `devskills.py version` says when the installed plugin is older than the latest release. Audits and `solver` run it first.
+- `findings.py` names the report, the finding and the field it refuses.
+
 ## 4.0.0 (2026-12-30)
 
 ### Breaking

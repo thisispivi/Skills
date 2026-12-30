@@ -28,6 +28,8 @@ Nothing given → show the effective config (`devskills.py config show`) and ask
 
 ## 2. Inventory and preflight
 
+Run `devskills.py version` first. Outdated → stop and ask: update, or go on with this version. Never mix this skill with files of another version.
+
 For `review`, inspect only and return findings without changing state, branches, issues or PRs.
 
 1. For an explicitly approved local bootstrap issue on an unborn branch, Solver alone may create the minimal initial commit before normal branches. Otherwise use delivery preflight (delivery.md §0): identity, repo, policy, CI, local changes. Record base SHA. No GitHub remote or `gh` → local-only: items come from `.dev-skills/backlog/`, work happens on local branches with local checks, and the run stops before push, PR or merge, reporting the branches.
@@ -35,7 +37,7 @@ For `review`, inspect only and return findings without changing state, branches,
 3. Readiness: approved decision, scope and acceptance criteria present; not assigned to someone else; not `needs-decision`. Unready items are listed with what's missing, not implemented.
 4. Deduplicate: an open PR that already implements an issue → process the PR instead.
 5. Order: dependency graph (native blocked-by, `Blocked by #N`), then priority, risk, effort. Report cycles; dependents of an unmerged prerequisite wait for the next batch.
-6. Freeze the batch: at most config `batch_size` independent ready epics or issues. An issue that belongs to an epic is solved through it. Re-read each epic against the current base: drop what is already fixed, report approved decisions that no longer fit. New issues arriving later are not added.
+6. Freeze the batch: at most config `batch_size` independent ready epics or issues. An issue that belongs to an epic is solved through it. Re-read each epic and issue against the current base: drop what is already fixed and close it with the commit that fixed it, report approved decisions that no longer fit. New issues arriving later are not added.
 7. Show one table (item, kind, branch, depends on, plan) plus the integration mode, and ask all material questions at once. Then `devskills.py state new …`.
 
 ## 3. Each item, sequentially
@@ -47,11 +49,18 @@ One writer, one item at a time; no parallel implementation.
 3. Follow code.md. Smallest complete change that meets every acceptance criterion, following the issue's decision and the repo's patterns; kind rules in kinds.md. Docs and tests in the same change. Scope grows → stop, comment findings on the issue, ask to split.
 4. Map each acceptance criterion to a result, run verify checks and inspect the complete diff. Apply the review gate in delivery.md before committing.
 5. Commit, push, open exactly one PR (delivery.md §2–3). Update the run state at each stage.
-   **Epic**: repeat steps 1, 3 and 4 per issue in order, with targeted checks and one commit each (`Refs #N`), recording `done_issues`. Then once for the whole epic: full checks, complete diff review, one version bump at the highest level needed, one PR. An issue that blocks leaves the epic, stays open with a comment, and the PR says so.
+   **Epic** or economy group: repeat steps 1, 3 and 4 per issue in order, with targeted checks and one commit each (`Refs #N`), recording `done_issues`. Then once for the whole epic: full checks, complete diff review, one version bump at the highest level needed, one PR. An issue that blocks leaves the epic, stays open with a comment, and the PR says so.
 6. Watch PR checks for that head; repair within config `retries` (delivery.md §4).
 7. `per-issue` mode: merge gate now (delivery.md §5) before the next item. `batch`/`pr-only`: next item.
 
 Failure: config `failure_policy` `stop` halts the batch; `skip-independent` marks the item `failed` with evidence and continues with items that don't depend on it. Integration or security failures always stop.
+
+**Economy**: only when the owner asks to save tokens or time, or `research_depth` is `quick`. It saves reading and repetition, never checks.
+
+- Join ready epics and single issues into few PRs: security alone, then one PR for each group that shares files or checks. Each PR lists every issue it closes. The limit `epic_max_issues` does not apply.
+- Read each file once and use targeted checks per issue. Full checks and the diff review run once per PR, a browser pass once per PR that changes the UI.
+- No repeated research: the issue is the decision. Report in one table.
+- Run state, one branch at a time from the fresh base, required checks and the merge gate stay as they are.
 
 ## 4. Integrate
 

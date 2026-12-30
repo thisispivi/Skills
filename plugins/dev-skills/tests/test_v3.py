@@ -176,6 +176,18 @@ class Inventory(Temporary):
             devskills.effective([("local", [])])
 
 
+class Version(unittest.TestCase):
+    def test_constant_matches_manifests(self):
+        for manifest in ("plugin.json", ".claude-plugin/plugin.json"):
+            self.assertEqual(json.loads((PLUGIN / manifest).read_text())["version"], devskills.PLUGIN_VERSION)
+
+    def test_comparison(self):
+        self.assertIn("outdated", devskills.compare_versions("3.0.1", "v4.0.0"))
+        self.assertIn("outdated", devskills.compare_versions("4.9.0", "v4.10.0"))
+        self.assertIn("current", devskills.compare_versions("4.1.0", "v4.0.0"))
+        self.assertIn("unknown", devskills.compare_versions("4.1.0", ""))
+
+
 class Evidence(unittest.TestCase):
     def setUp(self):
         self.report = json.loads((PLUGIN / "shared/finding-example.json").read_text())
@@ -192,6 +204,20 @@ class Evidence(unittest.TestCase):
         second["tree"] = "different"
         with self.assertRaises(ValueError):
             findings.merge([self.report, second])
+
+    def test_refusal_names_the_field(self):
+        del self.report["findings"][0]["effort"]
+        with self.assertRaisesRegex(ValueError, "report 1, finding 1: missing fields: effort"):
+            findings.merge([self.report])
+        self.report["findings"][0].update(effort="s", impact="", severity="private value")
+        with self.assertRaises(ValueError) as caught:
+            findings.merge([self.report])
+        self.assertIn("impact must be", str(caught.exception))
+        self.report["findings"][0]["impact"] = "x"
+        with self.assertRaises(ValueError) as caught:
+            findings.merge([self.report])
+        self.assertIn("severity must be one of", str(caught.exception))
+        self.assertNotIn("private value", str(caught.exception))
 
     def test_bad_evidence(self):
         for invalid in (dict(regression_tests=[]), dict(severity="fatal"), dict(source=""),

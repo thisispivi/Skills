@@ -1,6 +1,6 @@
 {
   "name": "dev-skills",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "From an idea or an existing repository to work that ships. Audits that a script refuses when a tool, library or entry point was forgotten, a computed security verdict, findings grouped into epics, one Solver for verified delivery. Any stack.",
   "author": {
     "name": "thisispivi"

@@ -6,6 +6,7 @@ Standard library only, Python 3.9+.
   devskills.py config show [--set KEY=VALUE ...] [--json]
   devskills.py config validate FILE
   devskills.py config diff FILE
+  devskills.py version
   devskills.py state new --scope TEXT --integration MODE --base BRANCH --base-sha SHA --item REF:KIND[:ISSUES] ...
   devskills.py state set RUN_ID REF STAGE [FIELD=VALUE ...] [--reconciled]
   devskills.py state show [RUN_ID]
@@ -21,10 +22,13 @@ import subprocess
 import sys
 
 CURRENT_VERSION = 1
+PLUGIN_VERSION = "4.1.0"
+PLUGIN_REPO = "thisispivi/Skills"
 
 DEFAULTS = {
     "version": 1,
     "base_branch": None,
+    "project_kind": None,
     "integration": "batch",
     "batch_size": 4,
     "work_unit": "epic",
@@ -53,6 +57,7 @@ DEFAULTS = {
 }
 
 CHOICES = {
+    "project_kind": [None, "personal", "public", "commercial"],
     "integration": ["batch", "per-issue", "pr-only"],
     "merge_method": ["squash", "merge", "rebase"],
     "merge_approval": ["per-batch", "per-pr", "auto"],
@@ -123,7 +128,7 @@ def _check_value(key, value):
     """Return the problems with one known key's value."""
     if key in CHOICES:
         if value not in CHOICES[key]:
-            return ["%s: %r is not one of %s" % (key, value, ", ".join(CHOICES[key]))]
+            return ["%s: %r is not one of %s" % (key, value, ", ".join(map(json.dumps, CHOICES[key])) if None in CHOICES[key] else ", ".join(CHOICES[key]))]
         return []
     if key in RANGES:
         low, high = RANGES[key]
@@ -367,6 +372,26 @@ def cmd_config(args):
         print("%-22s %-40s %s" % (key, json.dumps(config[key]), sources[key]))
 
 
+def compare_versions(installed, latest):
+    """Say whether the installed plugin is current; an unreadable release is unknown, never current."""
+    if not re.fullmatch(r"v?\d+\.\d+\.\d+", latest or ""):
+        return "dev-skills %s; latest release unknown (offline or no gh)" % installed
+    latest = latest.lstrip("v")
+    if [int(n) for n in latest.split(".")] > [int(n) for n in installed.split(".")]:
+        return "dev-skills %s is outdated: %s is released. Update the plugin and start a new session." % (installed, latest)
+    return "dev-skills %s is current" % installed
+
+
+def latest_release():
+    """Return the latest released tag, or an empty string when it cannot be read."""
+    try:
+        out = subprocess.run(["gh", "release", "view", "--repo", PLUGIN_REPO, "--json", "tagName", "--jq", ".tagName"],
+                             capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return out.stdout.strip() if out.returncode == 0 else ""
+
+
 def cmd_state(args):
     """Handle the state subcommands."""
     _, local_dir = paths(args.repo)
@@ -408,6 +433,7 @@ def build_parser():
     show.add_argument("--json", action="store_true")
     config.add_parser("validate").add_argument("file")
     config.add_parser("diff").add_argument("file")
+    sub.add_parser("version")
     state = sub.add_parser("state").add_subparsers(dest="action", required=True)
     new = state.add_parser("new")
     new.add_argument("--scope", required=True)
@@ -428,6 +454,9 @@ def build_parser():
 def main(argv=None):
     """Entry point; returns a process exit code."""
     args = build_parser().parse_args(argv)
+    if args.group == "version":
+        print(compare_versions(PLUGIN_VERSION, latest_release()))
+        return 0
     try:
         (cmd_config if args.group == "config" else cmd_state)(args)
     except ConfigError as err:
