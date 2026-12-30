@@ -193,7 +193,7 @@ def snapshot(repo, scope, profile=None, host="other", exposed=(), context=None, 
     result["tree"] = tree.hexdigest()
     result["candidates"] = candidates(scope, result["profile"], languages, result["frameworks"], caps,
                                       config["optional_skills"])
-    result["fingerprint"] = digest([result, config, context, plugins, registry(), "4.0.0"])
+    result["fingerprint"] = digest([result, config, context, plugins, registry(), devskills.PLUGIN_VERSION])
     result["reusable"] = bool(head != "unborn" and not result["limitations"] and isinstance(context, dict) and
                               all(context.get(key) for key in ("tools", "advisories", "deployment", "dependencies", "policy")))
     return result

@@ -16,7 +16,7 @@ Arguments: `$ARGUMENTS`
 
 ## 1. What applies
 
-Ask in one batch only what the repository cannot answer: who operates it (person or company, country), who uses it and where, is it public, free, paid or funded by ads, users under 18, special data (health, beliefs, biometrics, precise location), size of the company if relevant.
+Start from config `project_kind`: `personal` answers who uses it, so ask only for what is left. Ask in one batch only what the repository cannot answer: who operates it (person or company, country), who uses it and where, is it public, free, paid or funded by ads, users under 18, special data (health, beliefs, biometrics, precise location), size of the company if relevant.
 
 Build the applicability table: rule → applies, does not apply, or ask the lawyer → the fact that decides it → official source and date. A tool used only by its owner or household usually stops here with a short answer. Do not list duties that do not apply as gaps.
 

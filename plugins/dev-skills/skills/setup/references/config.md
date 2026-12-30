@@ -29,6 +29,7 @@ Project conventions stay in `AGENTS.md`/`CLAUDE.md`/`CONTRIBUTING.md`; the confi
 |-----|--------|---------|
 | `version` | `1` | `1` |
 | `base_branch` | branch name, or `null` = detect the default branch | `null` |
+| `project_kind` | `personal` (for the owner; others may host their own copy) · `public` (strangers use what the owner runs or publishes) · `commercial` (sold, or run for customers) · `null` = ask once | `null` |
 | `integration` | `batch` · `per-issue` · `pr-only` | `batch` |
 | `batch_size` | 1–10 independent ready epics or issues | `4` |
 | `work_unit` | `epic` (one PR for several related issues) · `issue` (one PR each) | `epic` |

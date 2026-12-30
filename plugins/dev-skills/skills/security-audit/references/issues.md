@@ -8,8 +8,9 @@ Every change `solver` makes traces to an issue: audits, `plan`, `project-creator
 2. Deduplicate: search each item by finding ID and by keywords (`gh issue list --state all --search "<id> in:body"`, then root-cause words). Already tracked → link it. Closed but the same problem is back → propose reopening; never reopen or close without permission.
 3. Group by root cause, not by scanner warning or file. Split items that can be reviewed and reverted on their own. An `effort:xl` item usually splits.
 4. Group related issues into epics per epics.md unless config `work_unit` is `issue`.
-5. Order: incidents and broken behaviour → accessibility blockers → security → performance → shared-code inconsistencies → features and polish. Record dependencies.
-6. Ready means: outcome, scope, acceptance criteria and the main trade-off are clear and approved. Otherwise label `status:needs-decision` and list the open question.
+5. Never publish a finding that audit.md "Proportion" leaves out or that the current base already fixes.
+6. Order: incidents and broken behaviour → accessibility blockers → security → performance → shared-code inconsistencies → features and polish. Record dependencies.
+7. Ready means: outcome, scope, acceptance criteria and the main trade-off are clear and approved. Otherwise label `status:needs-decision` and list the open question.
 
 ## 2. Finding IDs (idempotent re-runs)
 

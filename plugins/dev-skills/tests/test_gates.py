@@ -305,9 +305,9 @@ class Runner(Repo):
                 devskills.new_run("x", "batch", "main", "s", [item])
 
     def test_new_config_keys(self):
-        good = dict(version=1, published_url="https://example.com/app", declined_needs={"links/md": "2026-12-30 no docs"}, epic_max_issues=5, work_unit="issue", releases="on-main")
+        good = dict(version=1, project_kind="personal", published_url="https://example.com/app", declined_needs={"links/md": "2026-12-30 no docs"}, epic_max_issues=5, work_unit="issue", releases="on-main")
         self.assertEqual(devskills.validate(good), [])
-        for bad in (dict(published_url="http://example.com"), dict(published_url="https://u:p@example.com"), dict(declined_needs={"links/md": "no"}), dict(epic_max_issues=1)):
+        for bad in (dict(published_url="http://example.com"), dict(published_url="https://u:p@example.com"), dict(declined_needs={"links/md": "no"}), dict(epic_max_issues=1), dict(project_kind="hobby")):
             self.assertTrue(devskills.validate(dict(version=1, **bad)), bad)
 
 

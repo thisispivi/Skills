@@ -42,6 +42,8 @@ Report missing capabilities plainly ("no `gh` auth: issues, PRs and CI gate unav
 
 Offer quick, standard or deep via `research_depth`, with token, request and runtime caps for deep. Reuse existing choices. Start from config.md defaults, adjusted by what was found: no CI → `no_ci: pr-only` and a CI-setup issue; required reviews → `merge_approval` can't skip them; squash disabled → the allowed method; existing branch convention → `branch_pattern` matching it; existing labels → `labels` mapping; UI present → `ui_viewports` for the real breakpoints; solo repo vs team. Private repository without CI quota → `no_ci: local-checks`. A repository that publishes something → offer `releases: on-main` and explain that merging a version bump then releases it. A public site → offer to save `published_url`.
 
+Project kind: ask who it is for and save `project_kind` (config.md), pre-filled from the README. Audits use it to leave out what does not fit.
+
 Runtime: reuse verified existing preferences. Only for missing or changed facts ask **one** question, pre-filled from what was found: "The app runs locally with `<dev>` via `<start>` at `<url>` (ready when `<ready>`), and deploys to `<deploy>`. Correct?" Options: confirm, edit, or "not an app" (library or CLI → `runtime: null`). Start the app once to prove `start`, `url` and `ready` work, if the owner agrees; stop it afterwards.
 
 ## 3. Optional skills
