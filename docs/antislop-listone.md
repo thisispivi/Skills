@@ -580,7 +580,28 @@ I principi vengono da [Laws of UX](https://lawsofux.com/), l'applicazione è **n
 
 Form vuoto, totale, annulla, filtro nell'URL, Indietro e zoom 200% funzionano. Guardando gli screenshot sono emersi tre problemi che le regole non coprivano, ora aggiunti: font dichiarato ma assente, grafico senza ore, landing corretta ma spoglia senza una foto vera.
 
-**Cosa non dimostra.** Le due schermate le ha scritte lo stesso agente che ha scritto le regole, e il controllo è un esempio costruito apposta. Manca il confronto alla cieca: stesso incarico, con e senza regole, da un agente che non le conosce.
+### Confronto alla cieca
+
+Quattro agenti Sonnet hanno ricevuto gli stessi due incarichi, due con le regole e due senza: otto pagine. Tre giudici hanno visto solo gli screenshot, con lettere casuali.
+
+| Posizione media su 4 (1 è la migliore) | Con regole | Senza regole |
+|---|---|---|
+| Landing del forno | 2,0 | 3,0 |
+| Schermata dei turni | 2,5 | 2,5 |
+
+| Turni, provata nel browser | Con regole | Senza regole |
+|---|---|---|
+| Il filtro va nell'URL | 2 su 2 | 0 su 2 |
+| Il turno assegnato resta dopo la ricarica | 2 su 2 | 0 su 2 |
+| Orari di esempio dichiarati | 2 su 2 | 1 su 2 |
+
+- La pagina migliore di entrambi gli incarichi aveva le regole, per tutti e tre i giudici. Ma anche l'ultima dei turni le aveva.
+- Anche le pagine senza regole erano curate: niente viola, emoji o numeri inventati. I giudici hanno trovato le differenze piccole.
+- Le regole non hanno evitato quattro errori: un titolo che prometteva la consegna a casa, il turno più urgente messo per secondo, testi sotto 12 px su mobile e quattro landing tutte blu notte e ambra.
+
+Dopo aver corretto le regole, due agenti nuovi hanno rifatto gli incarichi: nessuno dei quattro errori è tornato.
+
+**Limiti.** Campione piccolo, un solo modello e giudici AI, non persone. Le ultime quattro pagine le ha controllate chi ha scritto le regole, non i giudici.
 
 ## Versione corta da incollare
 

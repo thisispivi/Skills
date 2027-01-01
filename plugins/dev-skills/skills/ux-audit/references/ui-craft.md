@@ -6,7 +6,7 @@ For building, changing or reviewing a graphical interface. What the owner or bra
 
 Write down: what the product is, who uses it, the one job of this screen. Then 4–6 colors with a role each, one or two typefaces, the layout in a sentence and one memorable element, all taken from the product's own world.
 
-Default test: would the same plan suit a different product? Change the part that would. Avoiding purple is not enough, because the usual escapes are defaults too: cream with serif and terracotta, near-black with one acid accent, emerald, navy or slate, one flat vivid hero.
+Default test: would the same plan suit a different product? Change the part that would. Avoiding purple is not enough, because the usual escapes are defaults too: cream with serif and terracotta, near-black with one acid accent, emerald, navy or slate, one flat vivid hero. So is the first image the subject suggests (night → navy and amber): look for a second idea.
 
 ## 2. Defaults that need a reason
 
@@ -19,14 +19,15 @@ One of these proves nothing. Several together with no reason make a template.
 - Motion: the same fade on every section, marquees, count-up numbers, lifting cards that are not clickable, scroll hijacking.
 - Words: "seamless", "elevate", "supercharge", "not X, but Y", slogans of three, "Get started" without an object, "Something went wrong".
 
-Never, whatever the style: invented reviews, customers, numbers or ratings; fake timers or scarcity; a refusal harder than acceptance; costs shown late. Missing proof means no proof section.
+Never, whatever the style: invented reviews, customers, numbers or ratings; fake timers or scarcity; a refusal harder than acceptance; costs shown late. Missing proof means no proof section. Reread every sentence, headline included: it promises nothing the facts do not ("at your door" for a pickup-only shop). Sample data is labelled as sample on the screen.
 
 ## 3. Make it good
 
 - One primary action per screen. Three levels of emphasis, made with weight and color as well as size.
 - Group with space before boxes. Scale 4 8 12 16 24 32 48 64 96; the gap between groups at least twice the gap inside. A box only when it is the thing acted on.
-- Text scale such as 12 14 16 20 24 32 48, body 16 px, lines near 70 characters, left aligned. Larger text takes tighter spacing.
+- Text scale such as 12 14 16 20 24 32 48, body 16 px, nothing under 12 px even in charts on mobile, lines near 70 characters, left aligned. Larger text takes tighter spacing.
 - Neutrals tinted from the product color, all warm or all cool. Accent on what can be clicked.
+- Lists start with what needs attention first, the nearest deadline on top. Each value appears once.
 - One way to show depth. In dark themes raise surfaces by lightness, not shadow.
 - Outer radius = inner radius + gap. One icon family and stroke. Button side padding twice the vertical.
 - Real content, and the product itself visible early. No photo or screenshot available: ask for one and say what is missing. Never fill the gap with a fake. Each number has a comparison, target or trend. Charts answer a question; bars start at zero; scales and units are labelled.
