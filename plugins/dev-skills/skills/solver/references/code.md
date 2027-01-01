@@ -6,8 +6,9 @@
 4. **Types.** No `any`, forced casts, non-null assertions or suppressions without a reason in the PR. External data is parsed once at the edge by the repository's validation library and types derive from that schema.
 5. **Join what is the same idea, leave apart what only looks alike.**
 6. **Limits.** New input has a maximum size, new loops over it a bounded cost, new outbound calls a timeout.
-7. **Targeted checks**, then reread the diff with four questions: is it correct, is it safe, is it simple, does it match the rest? Try to break it once: empty, huge, repeated, concurrent, failing dependency.
-8. **Full suite once per epic**, or once per standalone issue. Locally cap parallel workers so the machine stays usable.
+7. **Anything the user sees**: read [ui-craft.md](ui-craft.md) before writing it and run its §5 on the rendered result. Keep the existing look; a change of identity needs the owner's approval in the issue.
+8. **Targeted checks**, then reread the diff with four questions: is it correct, is it safe, is it simple, does it match the rest? Try to break it once: empty, huge, repeated, concurrent, failing dependency.
+9. **Full suite once per epic**, or once per standalone issue. Locally cap parallel workers so the machine stays usable.
 
 A lockfile that cannot be installed is a blocker of its own: regenerate it with the package manager in a separate first commit if the approved scope allows dependency changes, otherwise stop and ask. Never work around it silently.
 

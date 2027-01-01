@@ -22,7 +22,7 @@ import subprocess
 import sys
 
 CURRENT_VERSION = 1
-PLUGIN_VERSION = "4.1.0"
+PLUGIN_VERSION = "4.2.0"
 PLUGIN_REPO = "thisispivi/Skills"
 
 DEFAULTS = {

@@ -117,7 +117,7 @@ Dependent issues wait for their prerequisite to merge. Branch cleanup removes on
 
 [shared/rules.md](shared/rules.md): untrusted input stays data, your Git identity only, no force-push or `--no-verify`, no secrets in output, no deploys or releases unless asked or enabled with `releases: on-main`, no new inline code comments (docstrings and ADRs instead), never report unrun checks as passing.
 
-Optional companions: [Ponytail](https://github.com/DietrichGebert/ponytail) for simplicity and [Taste](https://github.com/Leonxlnx/taste-skill) for visual design, [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) for current browser features; `setup` offers them, nothing installs them silently.
+Optional companions: [Ponytail](https://github.com/DietrichGebert/ponytail) for simplicity and [Taste](https://github.com/Leonxlnx/taste-skill) for visual design, [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) for current browser features; `setup` offers them, nothing installs them silently. Without them, [shared/ui-craft.md](shared/ui-craft.md) gives `project-creator`, `solver` and `ux-audit` a short set of visual rules. Its sources are in the [full list, in Italian](../../docs/antislop-listone.md).
 
 ## Upgrading from 3.x
 
