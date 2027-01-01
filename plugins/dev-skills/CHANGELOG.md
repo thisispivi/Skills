@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.2.0 (2027-01-01)
+
+- `ui-craft.md`: short visual rules for `project-creator`, `solver` and `ux-audit`. Decide from the product first, avoid unexplained defaults, never invent proof or urgency, then check the render.
+- `ux-audit` reports a group of generic patterns with its cost, never a single one, and has an honesty row.
+- `docs/antislop-listone.md`: the full list with sources, in Italian.
+
 ## 4.1.0 (2026-12-30)
 
 - `project_kind` (`personal`, `public`, `commercial`): audits leave out duties and features that do not fit the project. Security, data loss and accessibility keep their severity.

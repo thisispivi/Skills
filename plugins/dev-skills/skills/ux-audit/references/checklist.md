@@ -49,11 +49,12 @@ Check every instance in the selected scope, not one example per type.
 
 ## Independent coverage matrix
 
-Give each row separate source and rendered status, evidence, impact and limitations. Start with product identity, task, audience and design system. A repeated pattern alone is not a defect.
+Give each row separate source and rendered status, evidence, impact and limitations. Start with product identity, task, audience and design system. A repeated pattern alone is not a defect, and neither is a look the owner chose.
 
 | Area | Compare |
 |---|---|
-| AI UI slop | Generic repeated sections, nested cards, gratuitous borders, badges, gradients and explanatory filler against actual information needs |
+| AI UI slop | The defaults in [ui-craft.md](ui-craft.md) §2 against actual information needs. One is never a finding. Report a group of them, what it costs the user and the design choice it ignores |
+| Honesty | Invented proof, fake urgency, hidden costs, refusal harder than acceptance. One is enough for a finding |
 | Hierarchy | First scan and primary action against task priority |
 | Typography | Scale, line length, legibility and font fallback |
 | Color and contrast | Computed foreground and background pairs across states, themes and non-color cues |
